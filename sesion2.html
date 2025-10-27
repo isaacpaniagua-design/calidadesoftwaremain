@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sesión 2: Conceptos Fundamentales de Calidad</title>
+    <link rel="stylesheet" href="css/layout.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+      body {
+        font-family: "Inter", sans-serif;
+      }
+
+      .slide-transition {
+        transition: all 0.5s ease-in-out;
+      }
+
+      .gradient-bg {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+
+      .card-hover {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      .fade-in {
+        animation: fadeIn 0.8s ease-in;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .pulse-animation {
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+
+      .timeline-item {
+        position: relative;
+        padding-left: 2rem;
+      }
+
+      .timeline-item::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.5rem;
+        width: 1rem;
+        height: 1rem;
+        background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+        border-radius: 50%;
+        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+      }
+
+      .timeline-line {
+        position: absolute;
+        left: 0.5rem;
+        top: 2rem;
+        bottom: -2rem;
+        width: 2px;
+        background: linear-gradient(to bottom, #3b82f6, #8b5cf6);
+      }
+
+      .timeline-item:last-child .timeline-line {
+        display: none;
+      }
+
+      .factory-animation {
+        animation: factoryWork 3s ease-in-out infinite;
+      }
+
+      @keyframes factoryWork {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        50% {
+          transform: translateX(10px);
+        }
+      }
+
+      .screw-icon {
+        animation: screwRotate 2s linear infinite;
+      }
+
+      @keyframes screwRotate {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .discussion-bubble {
+        position: relative;
+        background: white;
+        border-radius: 1rem;
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .discussion-bubble::before {
+        content: "";
+        position: absolute;
+        left: -10px;
+        top: 20px;
+        width: 0;
+        height: 0;
+        border-top: 10px solid transparent;
+        border-bottom: 10px solid transparent;
+        border-right: 10px solid white;
+      }
+
+      .era-card {
+        background: linear-gradient(
+          135deg,
+          var(--era-color-1),
+          var(--era-color-2)
+        );
+        border-radius: 1rem;
+        padding: 1.5rem;
+        color: white;
+        margin-bottom: 1rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .era-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        z-index: 0;
+      }
+
+      .era-content {
+        position: relative;
+        z-index: 1;
+      }
+
+      .session-toolbar {
+
+        padding: 0.5rem 0;
+        margin-bottom: 1.5rem;
+      }
+
+
+      .session-toolbar-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.75rem 1.25rem;
+        border-radius: 1rem;
+        background: rgba(255, 255, 255, 0.94);
+        border: 1px solid rgba(148, 163, 184, 0.16);
+        box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+        backdrop-filter: saturate(130%) blur(12px);
+      }
+
+      .session-toolbar-titlegroup {
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+      }
+
+      .session-toolbar-kicker {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: #6366f1;
+        font-weight: 600;
+      }
+
+      .session-toolbar-heading {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #1f2937;
+        margin: 0;
+        line-height: 1.3;
+      }
+
+      @media (max-width: 768px) {
+        .session-toolbar-header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0.75rem;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 min-h-screen">
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 pt-4 pb-8">
+      <header class="session-toolbar" aria-label="Navegación de diapositivas de la sesión 2">
+
+        <div class="session-toolbar-header">
+          <div class="session-toolbar-titlegroup">
+            <p class="session-toolbar-kicker">Sesión 2</p>
+            <h1 class="session-toolbar-heading">
+              Conceptos Fundamentales de Calidad
+            </h1>
+          </div>
+        </div>
+      </header>
+      <!-- Slide 1: Título -->
+      <div id="slide1" class="slide-transition fade-in">
+        <div
+          class="gradient-bg rounded-2xl p-12 text-white text-center mb-8 card-hover"
+        >
+          <div class="max-w-4xl mx-auto">
+            <div class="text-6xl mb-6">🤔</div>
+            <h1 class="text-5xl font-bold mb-6 pulse-animation">
+              ¿Qué es (realmente) la Calidad?
+            </h1>
+            <p class="text-2xl mb-8 opacity-90">
+              Una exploración más allá de la superficie
+            </p>
+
+            <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 mt-12">
+              <div class="flex items-center justify-center mb-4">
+                <svg
+                  class="w-8 h-8 mr-3"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <h3 class="text-xl font-semibold">Fuente Base</h3>
+              </div>
+              <p class="text-lg opacity-90">
+                "Desarrollo de una cultura de calidad" - Humberto Cantú Delgado
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notas para el docente -->
+        <div class="bg-blue-50 border-l-4 border-blue-400 p-6 rounded-r-lg">
+          <div class="flex items-start">
+            <svg
+              class="w-6 h-6 text-blue-400 mr-3 mt-1"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+                clip-rule="evenodd"
+              />
+            </svg>
+            <div>
+              <h4 class="text-lg font-semibold text-blue-800 mb-2">
+                Notas para el docente:
+              </h4>
+              <p class="text-blue-700 leading-relaxed">
+                Introduce la sesión preguntando a los estudiantes qué entienden
+                por "calidad". Anota sus respuestas en el pizarrón. Explica que
+                hoy exploraremos si sus definiciones son completas o si hay
+                aspectos más profundos que considerar.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2: La Fábula -->
+      <div id="slide2" class="slide-transition hidden">
+        <div class="bg-white rounded-2xl shadow-xl p-8 mb-8 card-hover">
+          <div class="text-center mb-8">
+            <div class="text-6xl mb-4">🔩</div>
+            <h2 class="text-4xl font-bold text-gray-800 mb-4">
+              La Fábula: "Érase una vez una fábrica"
+            </h2>
+            <h3 class="text-2xl font-semibold text-blue-600">
+              La Historia del Tornillo Caro
+            </h3>
+          </div>
+
+          <!-- Historia paso a paso -->
+          <div class="space-y-8">
+            <!-- Solicitud del cliente -->
+            <div class="bg-green-50 rounded-2xl p-6 card-hover">
+              <div class="flex items-start">
+                <div
+                  class="w-16 h-16 bg-green-500 rounded-xl flex items-center justify-center mr-6 flex-shrink-0"
+                >
+                  <svg
+                    class="w-8 h-8 text-white"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="text-xl font-bold text-green-800 mb-3">
+                    La Solicitud
+                  </h4>
+                  <p class="text-green-700 text-lg leading-relaxed">
+                    Un cliente muy importante solicita un lote de
+                    <strong>1,000 tornillos</strong> con una medida de
+                    <strong>precisión milimétrica</strong>.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Producción -->
+            <div class="bg-blue-50 rounded-2xl p-6 card-hover">
+              <div class="flex items-start">
+                <div
+                  class="w-16 h-16 bg-blue-500 rounded-xl flex items-center justify-center mr-6 flex-shrink-0 factory-animation"
+                >
+                  <svg
+                    class="w-8 h-8 text-white"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="text-xl font-bold text-blue-800 mb-3">
+                    Producción a Toda Máquina
+                  </h4>
+                  <p class="text-blue-700 text-lg leading-relaxed">
+                    El equipo de producción ajusta sus máquinas y fabrica los
+                    1,000 tornillos <strong>lo más rápido posible</strong>. No
+                    se realizan mediciones durante el proceso; la meta es
+                    <strong>cumplir con la cantidad</strong>.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Inspección -->
+            <div class="bg-red-50 rounded-2xl p-6 card-hover">
+              <div class="flex items-start">
+                <div
+                  class="w-16 h-16 bg-red-500 rounded-xl flex items-center justify-center mr-6 flex-shrink-0"
+                >
+                  <svg
+                    class="w-8 h-8 text-white"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="text-xl font-bold text-red-800 mb-3">
+                    El Muro de la Inspección
+                  </h4>
+                  <p class="text-red-700 text-lg leading-relaxed">
+                    Al final de la línea, el departamento de inspección mide
+                    cada tornillo. <strong>¡Sorpresa!</strong> ¡500 tornillos no
+                    cumplen con las especificaciones del cliente! Son desechados
+                    como chatarra.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Resultado -->
+            <div class="bg-gray-800 rounded-2xl p-8 text-white">
+              <h4 class="text-2xl font-bold mb-6 text-center">
+                El Resultado Final
+              </h4>
+              <div class="grid md:grid-cols-3 gap-6">
+                <div class="text-center">
+                  <div class="text-4xl mb-3">💸</div>
+                  <p class="text-lg">
+                    Se gastaron recursos (material, tiempo, energía) en producir
+                    <strong>el doble</strong> de lo necesario
+                  </p>
+                </div>
+                <div class="text-center">
+                  <div class="text-4xl mb-3">📈</div>
+                  <p class="text-lg">
+                    El costo de cada tornillo bueno <strong>se duplicó</strong>
+                  </p>
+                </div>
+                <div class="text-center">
+                  <div class="text-4xl mb-3">😞</div>
+                  <p class="text-lg">
+                    El cliente recibe su pedido <strong>tarde</strong> y pierde
+                    la confianza
+                  </p>
+                </div>
+              </div>
+              <div class="text-center mt-8 p-6 bg-white/10 rounded-xl">
+                <h5 class="text-xl font-bold mb-2">La Pregunta Clave:</h5>
+                <p class="text-lg">
+                  El producto se entregó, pero...
+                  <strong>¿hubo calidad?</strong>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3: Discusión -->
+      <div id="slide3" class="slide-transition hidden">
+        <div class="bg-white rounded-2xl shadow-xl p-8 mb-8 card-hover">
+          <div class="text-center mb-8">
+            <div class="text-6xl mb-4">🔍</div>
+            <h2 class="text-4xl font-bold text-gray-800 mb-4">
+              Discusión: ¿Qué Salió Mal?
+            </h2>
+            <h3 class="text-2xl font-semibold text-blue-600">
+              Análisis de la Fábrica de Tornillos
+            </h3>
+          </div>
+
+          <div class="mb-8">
+            <p
+              class="text-lg text-gray-700 leading-relaxed text-center max-w-4xl mx-auto"
+            >
+              Pensemos en la historia que acabamos de ver. Es un reflejo de cómo
+              muchas organizaciones abordan
+              <strong>(incorrectamente)</strong> la calidad.
+            </p>
+          </div>
+
+          <!-- Preguntas y respuestas -->
+          <div class="space-y-8">
+            <h3 class="text-2xl font-bold text-gray-800 text-center mb-8">
+              Preguntas para reflexionar:
+            </h3>
+
+            <!-- Pregunta 1 -->
+            <div class="bg-blue-50 rounded-2xl p-6">
+              <div
+                class="discussion-bubble bg-blue-100 border-l-4 border-blue-500"
+              >
+                <h4 class="text-xl font-bold text-blue-800 mb-3">
+                  ¿El problema fue de los trabajadores de producción?
+                </h4>
+              </div>
+              <div class="ml-8">
+                <div class="bg-white rounded-xl p-6 shadow-sm">
+                  <p class="text-lg text-gray-700 leading-relaxed">
+                    <strong>Probablemente no.</strong> Ellos cumplieron su
+                    objetivo: fabricar 1,000 unidades. El problema es que su
+                    objetivo no estaba alineado con la calidad.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pregunta 2 -->
+            <div class="bg-green-50 rounded-2xl p-6">
+              <div
+                class="discussion-bubble bg-green-100 border-l-4 border-green-500"
+              >
+                <h4 class="text-xl font-bold text-green-800 mb-3">
+                  ¿La culpa es del sistema de gestión?
+                </h4>
+              </div>
+              <div class="ml-8">
+                <div class="bg-white rounded-xl p-6 shadow-sm">
+                  <p class="text-lg text-gray-700 leading-relaxed">
+                    <strong>¡Bingo!</strong> El sistema estaba diseñado para
+                    detectar errores al final, no para prevenirlos desde el
+                    inicio. Se enfocaba en separar lo bueno de lo malo, en lugar
+                    de producir solo bueno.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pregunta 3 -->
+            <div class="bg-purple-50 rounded-2xl p-6">
+              <div
+                class="discussion-bubble bg-purple-100 border-l-4 border-purple-500"
+              >
+                <h4 class="text-xl font-bold text-purple-800 mb-3">
+                  ¿Por qué "inspeccionar más" o contratar más inspectores no es
+                  la solución real?
+                </h4>
+              </div>
+              <div class="ml-8">
+                <div class="bg-white rounded-xl p-6 shadow-sm">
+                  <p class="text-lg text-gray-700 leading-relaxed">
+                    Inspeccionar es costoso y no agrega valor al producto. Es
+                    como contratar más gente para que revise los boletos de un
+                    cine después de que la película terminó.
+                    <strong
+                      >La verdadera solución es integrar la calidad en el
+                      proceso de fabricación desde el primer paso.</strong
+                    >
+                    La calidad no se inspecciona, se construye.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Conclusión -->
+          <div
+            class="bg-gradient-to-r from-orange-500 to-red-500 rounded-2xl p-8 text-white mt-8"
+          >
+            <div class="flex items-start">
+              <svg
+                class="w-8 h-8 mr-4 mt-1 flex-shrink-0"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
+                />
+              </svg>
+              <div>
+                <h3 class="text-2xl font-bold mb-4">La Lección Clave</h3>
+                <p class="text-lg leading-relaxed opacity-95">
+                  "Esta fábula ilustra perfectamente la diferencia entre
+                  'control de calidad' (detectar problemas) y 'aseguramiento de
+                  calidad' (prevenir problemas). La calidad verdadera se
+                  construye en el proceso, no se inspecciona al final."
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 4: Línea de Tiempo -->
+      <div id="slide4" class="slide-transition hidden">
+        <div class="bg-white rounded-2xl shadow-xl p-8 mb-8 card-hover">
+          <div class="text-center mb-8">
+            <div class="text-6xl mb-4">📈</div>
+            <h2 class="text-4xl font-bold text-gray-800 mb-4">
+              Línea de Tiempo de la Calidad
+            </h2>
+            <h3 class="text-2xl font-semibold text-blue-600">
+              La Evolución del Pensamiento sobre la Calidad
+            </h3>
+          </div>
+
+          <div class="mb-8">
+            <p
+              class="text-lg text-gray-700 leading-relaxed text-center max-w-4xl mx-auto"
+            >
+              El concepto de "calidad" no siempre significó lo mismo. Ha
+              evolucionado a lo largo del tiempo, pasando de ser un arte a una
+              ciencia de gestión.
+            </p>
+          </div>
+
+          <!-- Timeline -->
+          <div class="space-y-8">
+            <!-- Era Artesanal -->
+            <div class="timeline-item">
+              <div class="timeline-line"></div>
+              <div
+                class="era-card"
+                style="--era-color-1: #8b5a2b; --era-color-2: #d2691e"
+              >
+                <div class="era-content">
+                  <div class="flex items-center mb-4">
+                    <div class="text-4xl mr-4">🔨</div>
+                    <div>
+                      <h4 class="text-2xl font-bold">Era Artesanal</h4>
+                      <p class="text-lg opacity-90">(Hasta el Siglo XIX)</p>
+                    </div>
+                  </div>
+                  <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <h5 class="text-lg font-semibold mb-2">Concepto:</h5>
+                      <p class="leading-relaxed">
+                        El artesano lo hacía todo: diseñaba, construía y
+                        garantizaba su trabajo. La calidad era sinónimo de la
+                        habilidad y el orgullo del creador.
+                      </p>
+                    </div>
+                    <div>
+                      <h5 class="text-lg font-semibold mb-2">Enfoque:</h5>
+                      <p class="leading-relaxed font-semibold">
+                        Hacerlo bien a la primera.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Era de la Inspección -->
+            <div class="timeline-item">
+              <div class="timeline-line"></div>
+              <div
+                class="era-card"
+                style="--era-color-1: #dc2626; --era-color-2: #f87171"
+              >
+                <div class="era-content">
+                  <div class="flex items-center mb-4">
+                    <div class="text-4xl mr-4">🔍</div>
+                    <div>
+                      <h4 class="text-2xl font-bold">Era de la Inspección</h4>
+                      <p class="text-lg opacity-90">
+                        (Principios del Siglo XX)
+                      </p>
+                    </div>
+                  </div>
+                  <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <h5 class="text-lg font-semibold mb-2">Concepto:</h5>
+                      <p class="leading-relaxed">
+                        Con la producción en masa, surgen los "inspectores". Su
+                        trabajo era separar los productos buenos de los malos al
+                        final de la línea.
+                      </p>
+                    </div>
+                    <div>
+                      <h5 class="text-lg font-semibold mb-2">Enfoque:</h5>
+                      <p class="leading-relaxed font-semibold">
+                        Detectar los errores.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Era del Control Estadístico -->
+            <div class="timeline-item">
+              <div class="timeline-line"></div>
+              <div
+                class="era-card"
+                style="--era-color-1: #2563eb; --era-color-2: #60a5fa"
+              >
+                <div class="era-content">
+                  <div class="flex items-center mb-4">
+                    <div class="text-4xl mr-4">📊</div>
+                    <div>
+                      <h4 class="text-2xl font-bold">
+                        Era del Control Estadístico del Proceso
+                      </h4>
+                      <p class="text-lg opacity-90">(1930s - 1950s)</p>
+                    </div>
+                  </div>
+                  <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <h5 class="text-lg font-semibold mb-2">Concepto:</h5>
+                      <p class="leading-relaxed">
+                        Se introducen gráficos y herramientas estadísticas para
+                        monitorear el proceso y predecir cuándo algo podría
+                        salir mal.
+                      </p>
+                    </div>
+                    <div>
+                      <h5 class="text-lg font-semibold mb-2">Enfoque:</h5>
+                      <p class="leading-relaxed font-semibold">
+                        Controlar el proceso para prevenir errores.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Era del Aseguramiento -->
+            <div class="timeline-item">
+              <div class="timeline-line"></div>
+              <div
+                class="era-card"
+                style="--era-color-1: #059669; --era-color-2: #34d399"
+              >
+                <div class="era-content">
+                  <div class="flex items-center mb-4">
+                    <div class="text-4xl mr-4">🛡️</div>
+                    <div>
+                      <h4 class="text-2xl font-bold">
+                        Era del Aseguramiento de la Calidad
+                      </h4>
+                      <p class="text-lg opacity-90">(1950s - 1980s)</p>
+                    </div>
+                  </div>
+                  <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <h5 class="text-lg font-semibold mb-2">Concepto:</h5>
+                      <p class="leading-relaxed">
+                        La calidad se expande a toda la organización, no solo a
+                        la fábrica. Se crean sistemas y procedimientos
+                        documentados para "asegurar" que se cumplan los
+                        estándares.
+                      </p>
+                    </div>
+                    <div>
+                      <h5 class="text-lg font-semibold mb-2">Enfoque:</h5>
+                      <p class="leading-relaxed font-semibold">
+                        Crear y seguir un sistema.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Era de la Calidad Total -->
+            <div class="timeline-item">
+              <div
+                class="era-card"
+                style="--era-color-1: #7c3aed; --era-color-2: #a78bfa"
+              >
+                <div class="era-content">
+                  <div class="flex items-center mb-4">
+                    <div class="text-4xl mr-4">🌟</div>
+                    <div>
+                      <h4 class="text-2xl font-bold">
+                        Era de la Calidad Total (TQM) / Gestión Estratégica
+                      </h4>
+                      <p class="text-lg opacity-90">(1980s - Hoy)</p>
+                    </div>
+                  </div>
+                  <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <h5 class="text-lg font-semibold mb-2">Concepto:</h5>
+                      <p class="leading-relaxed">
+                        La calidad es una filosofía que impregna toda la cultura
+                        de la empresa, desde la alta dirección hasta el último
+                        empleado. El foco está en la satisfacción del cliente y
+                        la mejora continua.
+                      </p>
+                    </div>
+                    <div>
+                      <h5 class="text-lg font-semibold mb-2">Enfoque:</h5>
+                      <p class="leading-relaxed font-semibold">
+                        Mejora continua y satisfacción del cliente como
+                        estrategia central.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reflexión final -->
+          <div
+            class="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-2xl p-8 text-white mt-8"
+          >
+            <div class="flex items-start">
+              <svg
+                class="w-8 h-8 mr-4 mt-1 flex-shrink-0"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+              <div>
+                <h3 class="text-2xl font-bold mb-4">Reflexión</h3>
+                <p class="text-lg leading-relaxed opacity-95">
+                  "Observen cómo hemos pasado de 'arreglar lo que está roto' a
+                  'construir para que no se rompa' y finalmente a 'mejorar
+                  continuamente para superar las expectativas'. Esta evolución
+                  nos muestra que la calidad no es un destino, sino un viaje de
+                  mejora constante."
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 5: Los Gurús y sus Definiciones -->
+      <div id="slide5" class="slide-transition hidden">
+        <div class="bg-white rounded-2xl shadow-xl p-8 mb-8 card-hover">
+          <div class="text-center mb-8">
+            <div class="text-6xl mb-4">🧠</div>
+            <h2 class="text-4xl font-bold text-gray-800 mb-4">
+              Los Gurús y sus Definiciones
+            </h2>
+            <h3 class="text-2xl font-semibold text-blue-600">
+              Tres Mentes, Una Obsesión: La Calidad
+            </h3>
+          </div>
+
+          <div class="mb-8">
+            <p
+              class="text-lg text-gray-700 leading-relaxed text-center max-w-4xl mx-auto"
+            >
+              Diferentes pioneros definieron la calidad desde ángulos
+              complementarios. Entender sus perspectivas nos da una
+              <strong>visión 360°</strong>.
+            </p>
+          </div>
+
+          <!-- Los tres gurús -->
+          <div class="space-y-8">
+            <!-- Joseph Juran -->
+            <div class="bg-blue-50 rounded-2xl p-8 card-hover">
+              <div class="flex items-start">
+                <div
+                  class="w-20 h-20 bg-blue-500 rounded-full flex items-center justify-center mr-6 flex-shrink-0"
+                >
+                  <span class="text-white font-bold text-2xl">JJ</span>
+                </div>
+                <div class="flex-1">
+                  <h4 class="text-2xl font-bold text-blue-800 mb-3">
+                    Joseph Juran
+                  </h4>
+                  <div class="bg-blue-100 rounded-xl p-4 mb-4">
+                    <p class="text-xl font-semibold text-blue-900 italic">
+                      "Calidad es la adecuación al uso."
+                    </p>
+                  </div>
+                  <div class="space-y-3">
+                    <p class="text-blue-700 text-lg leading-relaxed">
+                      <strong>En otras palabras:</strong> ¿El producto o
+                      servicio resuelve el problema del cliente de manera
+                      efectiva? No importa cuán bien hecho esté un paraguas si
+                      vives en el desierto; no es "adecuado para tu uso".
+                    </p>
+                    <div class="bg-blue-200 rounded-lg p-3">
+                      <p class="text-blue-800 font-semibold">
+                        Se centra en la perspectiva del cliente.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Philip Crosby -->
+            <div class="bg-green-50 rounded-2xl p-8 card-hover">
+              <div class="flex items-start">
+                <div
+                  class="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mr-6 flex-shrink-0"
+                >
+                  <span class="text-white font-bold text-2xl">PC</span>
+                </div>
+                <div class="flex-1">
+                  <h4 class="text-2xl font-bold text-green-800 mb-3">
+                    Philip Crosby
+                  </h4>
+                  <div class="bg-green-100 rounded-xl p-4 mb-4">
+                    <p class="text-xl font-semibold text-green-900 italic">
+                      "Calidad es el cumplimiento de los requisitos."
+                    </p>
+                  </div>
+                  <div class="space-y-3">
+                    <p class="text-green-700 text-lg leading-relaxed">
+                      <strong>En otras palabras:</strong> ¿El producto hace
+                      exactamente lo que se especificó que haría, sin
+                      desviaciones? Si el plano dice que un tornillo debe medir
+                      5.00mm, la calidad es que mida 5.00mm.
+                    </p>
+                    <div class="bg-green-200 rounded-lg p-3">
+                      <p class="text-green-800 font-semibold">
+                        Se centra en la perspectiva del diseño y la
+                        especificación.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- W. Edwards Deming -->
+            <div class="bg-purple-50 rounded-2xl p-8 card-hover">
+              <div class="flex items-start">
+                <div
+                  class="w-20 h-20 bg-purple-500 rounded-full flex items-center justify-center mr-6 flex-shrink-0"
+                >
+                  <span class="text-white font-bold text-2xl">WD</span>
+                </div>
+                <div class="flex-1">
+                  <h4 class="text-2xl font-bold text-purple-800 mb-3">
+                    W. Edwards Deming
+                  </h4>
+                  <div class="bg-purple-100 rounded-xl p-4 mb-4">
+                    <p class="text-xl font-semibold text-purple-900 italic">
+                      "Calidad es un grado predecible de uniformidad y
+                      fiabilidad a bajo costo y adecuado al mercado."
+                    </p>
+                  </div>
+                  <div class="space-y-3">
+                    <p class="text-purple-700 text-lg leading-relaxed">
+                      <strong>En otras palabras:</strong> ¿Podemos producir
+                      consistentemente un producto fiable, reduciendo la
+                      variación y el desperdicio? Deming se enfoca en la mejora
+                      del proceso para lograr resultados estables y predecibles.
+                    </p>
+                    <div class="bg-purple-200 rounded-lg p-3">
+                      <p class="text-purple-800 font-semibold">
+                        Se centra en la perspectiva del proceso y la mejora
+                        continua.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Síntesis -->
+          <div
+            class="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-2xl p-8 text-white mt-8"
+          >
+            <div class="flex items-start">
+              <svg
+                class="w-8 h-8 mr-4 mt-1 flex-shrink-0"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M3 6a3 3 0 013-3h10a1 1 0 01.8 1.6L14.25 8l2.55 3.4A1 1 0 0116 13H6a1 1 0 00-1 1v3a1 1 0 11-2 0V6z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+              <div>
+                <h3 class="text-2xl font-bold mb-4">La Síntesis</h3>
+                <p class="text-lg leading-relaxed opacity-95">
+                  "Estas tres definiciones no compiten entre sí, se
+                  complementan. Una visión completa de la calidad debe
+                  considerar: ¿satisface al cliente? (Juran), ¿cumple las
+                  especificaciones? (Crosby), y ¿es consistente y mejorable?
+                  (Deming). La calidad verdadera abraza las tres perspectivas."
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 6: La Trilogía de Juran -->
+      <div id="slide6" class="slide-transition hidden">
+        <div class="bg-white rounded-2xl shadow-xl p-8 mb-8 card-hover">
+          <div class="text-center mb-8">
+            <div class="text-6xl mb-4">🔄</div>
+            <h2 class="text-4xl font-bold text-gray-800 mb-4">
+              La Trilogía de Juran
+            </h2>
+            <h3 class="text-2xl font-semibold text-blue-600">
+              El Ciclo Virtuoso de la Gestión de Calidad
+            </h3>
+          </div>
+
+          <div class="mb-8">
+            <p
+              class="text-lg text-gray-700 leading-relaxed text-center max-w-4xl mx-auto"
+            >
+              Joseph Juran propuso que la gestión de la calidad no es un evento
+              único, sino un <strong>ciclo continuo</strong> compuesto por tres
+              procesos fundamentales.
+            </p>
+          </div>
+
+          <!-- Diagrama circular de la trilogía -->
+          <div class="flex justify-center mb-12">
+            <div class="relative w-80 h-80">
+              <!-- Círculo central -->
+              <div
+                class="absolute inset-0 rounded-full border-8 border-gray-200"
+              ></div>
+
+              <!-- Planificación -->
+              <div
+                class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
+              >
+                <div
+                  class="w-24 h-24 bg-blue-500 rounded-full flex items-center justify-center shadow-lg"
+                >
+                  <svg
+                    class="w-10 h-10 text-white"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M3 4a1 1 0 011-1h4a1 1 0 010 2H6.414l2.293 2.293a1 1 0 01-1.414 1.414L5 6.414V8a1 1 0 01-2 0V4zm9 1a1 1 0 010-2h4a1 1 0 011 1v4a1 1 0 01-2 0V6.414l-2.293 2.293a1 1 0 11-1.414-1.414L13.586 5H12zm-9 7a1 1 0 012 0v1.586l2.293-2.293a1 1 0 111.414 1.414L6.414 15H8a1 1 0 010 2H4a1 1 0 01-1-1v-4zm13-1a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 010-2h1.586l-2.293-2.293a1 1 0 111.414-1.414L15 13.586V12a1 1 0 011-1z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </div>
+                <p class="text-center mt-2 font-semibold text-blue-600">
+                  Planificación
+                </p>
+              </div>
+
+              <!-- Control -->
+              <div class="absolute bottom-4 right-4">
+                <div
+                  class="w-24 h-24 bg-green-500 rounded-full flex items-center justify-center shadow-lg"
+                >
+                  <svg
+                    class="w-10 h-10 text-white"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </div>
+                <p class="text-center mt-2 font-semibold text-green-600">
+                  Control
+                </p>
+              </div>
+
+              <!-- Mejora -->
+              <div class="absolute bottom-4 left-4">
+                <div
+                  class="w-24 h-24 bg-purple-500 rounded-full flex items-center justify-center shadow-lg"
+                >
+                  <svg
+                    class="w-10 h-10 text-white"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M12 7a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0V8.414l-4.293 4.293a1 1 0 01-1.414 0L8 10.414l-4.293 4.293a1 1 0 01-1.414-1.414l5-5a1 1 0 011.414 0L11 10.586 14.586 7H12z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </div>
+                <p class="text-center mt-2 font-semibold text-purple-600">
+                  Mejora
+                </p>
+              </div>
+
+              <!-- Flechas de conexión -->
+              <div class="absolute inset-0 flex items-center justify-center">
+                <div class="text-gray-400 text-4xl">⟲</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Descripción de cada proceso -->
+          <div class="space-y-8">
+            <!-- Planificación de la Calidad -->
+            <div class="bg-blue-50 rounded-2xl p-8 card-hover">
+              <div class="flex items-start">
+                <div
+                  class="w-16 h-16 bg-blue-500 rounded-xl flex items-center justify-center mr-6 flex-shrink-0"
+                >
+                  <svg
+                    class="w-8 h-8 text-white"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M3 4a1 1 0 011-1h4a1 1 0 010 2H6.414l2.293 2.293a1 1 0 01-1.414 1.414L5 6.414V8a1 1 0 01-2 0V4zm9 1a1 1 0 010-2h4a1 1 0 011 1v4a1 1 0 01-2 0V6.414l-2.293 2.293a1 1 0 11-1.414-1.414L13.586 5H12zm-9 7a1 1 0 012 0v1.586l2.293-2.293a1 1 0 111.414 1.414L6.414 15H8a1 1 0 010 2H4a1 1 0 01-1-1v-4zm13-1a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 010-2h1.586l-2.293-2.293a1 1 0 111.414-1.414L15 13.586V12a1 1 0 011-1z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="text-2xl font-bold text-blue-800 mb-4">
+                    Planificación de la Calidad (Quality Planning)
+                  </h4>
+                  <div class="space-y-3">
+                    <div>
+                      <h5 class="text-lg font-semibold text-blue-700 mb-2">
+                        ¿Qué es?
+                      </h5>
+                      <p class="text-blue-600 leading-relaxed">
+                        Es la fase de diseño. Aquí definimos quiénes son los
+                        clientes, cuáles son sus necesidades y cómo diseñaremos
+                        un producto y un proceso que pueda satisfacer esas
+                        necesidades sin fallos.
+                      </p>
+                    </div>
+                    <div class="bg-blue-100 rounded-lg p-3">
+                      <h5 class="text-lg font-semibold text-blue-800 mb-1">
+                        Objetivo:
+                      </h5>
+                      <p class="text-blue-700 font-semibold">
+                        Diseñar para prevenir.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Control de la Calidad -->
+            <div class="bg-green-50 rounded-2xl p-8 card-hover">
+              <div class="flex items-start">
+                <div
+                  class="w-16 h-16 bg-green-500 rounded-xl flex items-center justify-center mr-6 flex-shrink-0"
+                >
+                  <svg
+                    class="w-8 h-8 text-white"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="text-2xl font-bold text-green-800 mb-4">
+                    Control de la Calidad (Quality Control)
+                  </h4>
+                  <div class="space-y-3">
+                    <div>
+                      <h5 class="text-lg font-semibold text-green-700 mb-2">
+                        ¿Qué es?
+                      </h5>
+                      <p class="text-green-600 leading-relaxed">
+                        Es la fase de ejecución y monitoreo. Aquí medimos el
+                        desempeño real del proceso, lo comparamos con las metas
+                        establecidas y actuamos sobre las diferencias.
+                      </p>
+                    </div>
+                    <div class="bg-green-100 rounded-lg p-3">
+                      <h5 class="text-lg font-semibold text-green-800 mb-1">
+                        Objetivo:
+                      </h5>
+                      <p class="text-green-700 font-semibold">
+                        Mantener el proceso bajo control y corregir
+                        desviaciones.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mejora de la Calidad -->
+            <div class="bg-purple-50 rounded-2xl p-8 card-hover">
+              <div class="flex items-start">
+                <div
+                  class="w-16 h-16 bg-purple-500 rounded-xl flex items-center justify-center mr-6 flex-shrink-0"
+                >
+                  <svg
+                    class="w-8 h-8 text-white"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M12 7a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0V8.414l-4.293 4.293a1 1 0 01-1.414 0L8 10.414l-4.293 4.293a1 1 0 01-1.414-1.414l5-5a1 1 0 011.414 0L11 10.586 14.586 7H12z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="text-2xl font-bold text-purple-800 mb-4">
+                    Mejora de la Calidad (Quality Improvement)
+                  </h4>
+                  <div class="space-y-3">
+                    <div>
+                      <h5 class="text-lg font-semibold text-purple-700 mb-2">
+                        ¿Qué es?
+                      </h5>
+                      <p class="text-purple-600 leading-relaxed">
+                        Es la fase de evolución. Aquí analizamos los problemas
+                        crónicos y las oportunidades para llevar el desempeño a
+                        niveles nunca antes alcanzados. Se trata de optimizar y
+                        romper con los límites anteriores.
+                      </p>
+                    </div>
+                    <div class="bg-purple-100 rounded-lg p-3">
+                      <h5 class="text-lg font-semibold text-purple-800 mb-1">
+                        Objetivo:
+                      </h5>
+                      <p class="text-purple-700 font-semibold">
+                        Alcanzar nuevos niveles de rendimiento.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reflexión final -->
+          <div
+            class="bg-gradient-to-r from-orange-500 to-red-500 rounded-2xl p-8 text-white mt-8"
+          >
+            <div class="flex items-start">
+              <svg
+                class="w-8 h-8 mr-4 mt-1 flex-shrink-0"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
+                />
+              </svg>
+              <div>
+                <h3 class="text-2xl font-bold mb-4">La Clave del Éxito</h3>
+                <p class="text-lg leading-relaxed opacity-95">
+                  "La trilogía de Juran nos enseña que la calidad no es un
+                  proyecto con fecha de fin, sino un ciclo perpetuo.
+                  Planificamos bien, controlamos constantemente y mejoramos
+                  continuamente. Cada vuelta del ciclo nos lleva a un nivel
+                  superior de excelencia."
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+    </main>
+
+    <div class="qs-slide-fab">
+      <button
+        type="button"
+        class="qs-slide-fab__btn is-prev"
+        data-slide-direction="prev"
+        aria-label="Diapositiva anterior"
+      >
+        <span aria-hidden="true">←</span>
+      </button>
+      <button
+        type="button"
+        class="qs-slide-fab__btn is-next"
+        data-slide-direction="next"
+        aria-label="Diapositiva siguiente"
+      >
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
+
+    <script>
+      const slideButtons = Array.from(
+        document.querySelectorAll('.slide-toolbar [id$="-btn"]')
+      );
+      const slides = Array.from(
+        document.querySelectorAll('main [id^="slide"]')
+      ).filter((element) => /^slide\d+$/i.test(element.id));
+
+      const mainContent = document.querySelector('main');
+
+      const fabButtons = Array.from(
+        document.querySelectorAll('.qs-slide-fab__btn')
+      );
+      const prevFab =
+        fabButtons.find((button) => button.dataset.slideDirection === 'prev') ||
+        null;
+      const nextFab =
+        fabButtons.find((button) => button.dataset.slideDirection === 'next') ||
+        null;
+      const totalSlides = Math.max(slides.length, slideButtons.length);
+      const prefersReducedMotion = (() => {
+        try {
+          return (
+            window.matchMedia &&
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          );
+        } catch (_) {
+          return false;
+        }
+      })();
+      let currentSlide = 1;
+
+      function updateFabState() {
+        if (!prevFab && !nextFab) return;
+        const isSingleSlide = totalSlides <= 1;
+        const atStart = isSingleSlide || currentSlide <= 1;
+        const atEnd = isSingleSlide || currentSlide >= totalSlides;
+
+        if (prevFab) {
+          prevFab.disabled = atStart;
+          prevFab.classList.toggle('is-disabled', atStart);
+          if (atStart) {
+            prevFab.setAttribute('aria-disabled', 'true');
+          } else {
+            prevFab.removeAttribute('aria-disabled');
+          }
+        }
+
+        if (nextFab) {
+          nextFab.disabled = atEnd;
+          nextFab.classList.toggle('is-disabled', atEnd);
+          if (atEnd) {
+            nextFab.setAttribute('aria-disabled', 'true');
+          } else {
+            nextFab.removeAttribute('aria-disabled');
+          }
+        }
+      }
+
+      function showSlide(slideNumber) {
+        if (totalSlides === 0) {
+          updateFabState();
+          return;
+        }
+
+        const targetSlide = Math.min(Math.max(slideNumber, 1), totalSlides);
+
+        slides.forEach(function (slide, index) {
+          if (!slide) return;
+          const isActive = index + 1 === targetSlide;
+          slide.classList.toggle('hidden', !isActive);
+        });
+
+        slideButtons.forEach(function (button, index) {
+          const displayIndex = index + 1;
+          const isActive = displayIndex === targetSlide;
+          const slideElement = slides[index] ||
+            document.getElementById('slide' + displayIndex);
+
+          if (slideElement) {
+            slideElement.classList.toggle('hidden', !isActive);
+          }
+
+          button.classList.toggle('slide-tab-active', isActive);
+          button.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          button.setAttribute('tabindex', isActive ? '0' : '-1');
+        });
+
+        const activeButton = document.getElementById(
+          'slide' + targetSlide + '-btn'
+        );
+
+        if (activeButton) {
+          const behavior = prefersReducedMotion ? 'auto' : 'smooth';
+          try {
+            requestAnimationFrame(function () {
+              activeButton.scrollIntoView({
+                behavior,
+                block: 'nearest',
+                inline: 'center',
+              });
+            });
+          } catch (_) {
+            if (!prefersReducedMotion) {
+              activeButton.scrollIntoView();
+            }
+          }
+        }
+
+        currentSlide = targetSlide;
+        updateFabState();
+
+
+        if (mainContent) {
+          const behavior = prefersReducedMotion ? 'auto' : 'smooth';
+          const rect = mainContent.getBoundingClientRect();
+          const scrollTop =
+            typeof window.scrollY === 'number'
+              ? window.scrollY
+              : window.pageYOffset || 0;
+
+          const resolveAnchorOffset = () => {
+            let computedOffset = 0;
+            try {
+              const docEl = document.documentElement;
+              if (docEl && typeof window.getComputedStyle === 'function') {
+                const value = window
+                  .getComputedStyle(docEl)
+                  .getPropertyValue('--anchor-offset');
+                const parsed = parseFloat(value);
+                if (!Number.isNaN(parsed) && Number.isFinite(parsed)) {
+                  computedOffset = Math.max(0, parsed);
+                }
+              }
+            } catch (_) {}
+
+            if (computedOffset) return computedOffset;
+
+            try {
+              const nav = document.querySelector('.qs-nav');
+              if (nav) {
+                const navRect = nav.getBoundingClientRect();
+                if (navRect && navRect.height) {
+                  computedOffset = Math.max(0, Math.round(navRect.height) + 12);
+                }
+              }
+            } catch (_) {}
+
+            return computedOffset;
+          };
+
+          const anchorOffset = resolveAnchorOffset();
+          const targetTop = Math.max(0, rect.top + scrollTop - anchorOffset);
+
+          if (typeof window.scrollTo === 'function') {
+            try {
+              window.scrollTo({ top: targetTop, behavior });
+            } catch (_) {
+              window.scrollTo(0, targetTop);
+            }
+          } else {
+            window.scrollTo(0, targetTop);
+          }
+        }
+
+      }
+
+      function nextSlide() {
+        if (totalSlides === 0) return;
+        showSlide(currentSlide + 1);
+      }
+
+      function previousSlide() {
+        if (totalSlides === 0) return;
+        showSlide(currentSlide - 1);
+      }
+
+      function goToSlide(slideNumber) {
+        showSlide(slideNumber);
+      }
+
+      // Keyboard navigation
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') {
+          previousSlide();
+        } else if (e.key === 'ArrowRight') {
+          nextSlide();
+        }
+      });
+
+      fabButtons.forEach(function (button) {
+        const direction = button.dataset.slideDirection;
+        if (direction === 'prev') {
+          button.addEventListener('click', function () {
+            previousSlide();
+          });
+        } else if (direction === 'next') {
+          button.addEventListener('click', function () {
+            nextSlide();
+          });
+        }
+      });
+
+      if (totalSlides > 0) {
+        showSlide(1);
+      } else {
+        updateFabState();
+      }
+
+      window.showSlide = showSlide;
+      window.nextSlide = nextSlide;
+      window.previousSlide = previousSlide;
+      window.goToSlide = goToSlide;
+    </script>
+
+    <script defer src="js/back-home.js"></script>
+    <script defer src="js/nav-inject.js"></script>
+    <script type="module" src="js/layout.js"></script>
+  </body>
+</html>
+

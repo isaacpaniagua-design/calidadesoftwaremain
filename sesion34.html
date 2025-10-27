@@ -1,0 +1,2180 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <title>Sesión 34 - Importancia de la Documentación en QA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+      body {
+        font-family: "Inter", sans-serif;
+      }
+
+      .slide {
+        display: none;
+        animation: slideIn 0.5s ease-in-out;
+      }
+
+      .slide.active {
+        display: block;
+      }
+
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateX(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+
+      @keyframes bounce {
+        0%,
+        20%,
+        50%,
+        80%,
+        100% {
+          transform: translateY(0);
+        }
+        40% {
+          transform: translateY(-10px);
+        }
+        60% {
+          transform: translateY(-5px);
+        }
+      }
+
+      @keyframes rotate {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes glow {
+        0%,
+        100% {
+          box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+        }
+        50% {
+          box-shadow: 0 0 30px rgba(59, 130, 246, 0.6);
+        }
+      }
+
+      @keyframes typewriter {
+        from {
+          width: 0;
+        }
+        to {
+          width: 100%;
+        }
+      }
+
+      @keyframes shimmer {
+        0% {
+          background-position: -200px 0;
+        }
+        100% {
+          background-position: calc(200px + 100%) 0;
+        }
+      }
+
+      @keyframes heartbeat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        25% {
+          transform: scale(1.1);
+        }
+        50% {
+          transform: scale(1);
+        }
+        75% {
+          transform: scale(1.05);
+        }
+      }
+
+      @keyframes wave {
+        0%,
+        100% {
+          transform: rotate(0deg);
+        }
+        25% {
+          transform: rotate(5deg);
+        }
+        75% {
+          transform: rotate(-5deg);
+        }
+      }
+
+      .float-animation {
+        animation: float 3s ease-in-out infinite;
+      }
+
+      .pulse-animation {
+        animation: pulse 2s infinite;
+      }
+
+      .bounce-animation {
+        animation: bounce 2s infinite;
+      }
+
+      .rotate-animation {
+        animation: rotate 4s linear infinite;
+      }
+
+      .glow-animation {
+        animation: glow 2s infinite;
+      }
+
+      .typewriter {
+        overflow: hidden;
+        white-space: nowrap;
+        animation: typewriter 3s steps(40, end);
+      }
+
+      .shimmer {
+        background: linear-gradient(
+          90deg,
+          #f0f0f0 25%,
+          #e0e0e0 50%,
+          #f0f0f0 75%
+        );
+        background-size: 200px 100%;
+        animation: shimmer 2s infinite;
+      }
+
+      .heartbeat-animation {
+        animation: heartbeat 2s infinite;
+      }
+
+      .wave-animation {
+        animation: wave 2s ease-in-out infinite;
+      }
+
+      .slide-bg-1 {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+
+      .slide-bg-2 {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      }
+
+      .slide-bg-3 {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      }
+
+      .slide-bg-4 {
+        background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+      }
+
+      .reason-card {
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .reason-card:hover {
+        transform: translateY(-5px) scale(1.02);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+      }
+
+      .document-card {
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .document-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      .debate-side {
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .debate-side:hover {
+        transform: scale(1.02);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      .debate-side.selected {
+        outline: 4px solid;
+        transform: scale(1.05);
+      }
+
+      .debate-side.pro-selected {
+        outline-color: #10b981;
+      }
+
+      .debate-side.con-selected {
+        outline-color: #ef4444;
+      }
+
+      .memory-flow {
+        position: relative;
+      }
+
+      .memory-arrow {
+        font-size: 2rem;
+        color: #3b82f6;
+        animation: pulse 2s infinite;
+      }
+
+      .debate-timer {
+        font-size: 3rem;
+        font-weight: bold;
+        color: #10b981;
+      }
+
+      .argument-area {
+        min-height: 200px;
+        transition: all 0.3s ease;
+      }
+
+      .argument-item {
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .argument-item:hover {
+        transform: translateX(5px);
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+
+      .traceability-flow {
+        position: relative;
+      }
+
+      .flow-connector {
+        position: absolute;
+        width: 2px;
+        background: linear-gradient(to bottom, #3b82f6, #10b981);
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1;
+      }
+
+      .flow-step {
+        position: relative;
+        z-index: 2;
+        background: white;
+      }
+
+      .knowledge-loss {
+        background: linear-gradient(45deg, #ff6b6b, #feca57);
+        animation: pulse 3s infinite;
+      }
+
+      .audit-ready {
+        background: linear-gradient(45deg, #48cae4, #023e8a);
+        animation: glow 2s infinite;
+      }
+
+      .document-showcase {
+        transition: all 0.3s ease;
+      }
+
+      .document-showcase:hover {
+        transform: rotateY(5deg) rotateX(5deg);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 min-h-screen">
+<!-- Navigation -->
+    <div class="fixed top-0 left-0 right-0 bg-white shadow-lg z-50 px-6 py-4">
+      <div class="flex justify-between items-center max-w-6xl mx-auto">
+        <div class="flex items-center space-x-4">
+          <h1 class="text-xl font-bold text-gray-800">
+            Sesión 34 - Importancia de la Documentación en QA
+          </h1>
+          <span
+            class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium"
+          >
+            Diapositiva <span id="currentSlide">1</span> de 4
+          </span>
+        </div>
+        <div class="flex space-x-2" hidden aria-hidden="true">
+          <button
+            onclick="previousSlide()"
+            id="prevBtn"
+            class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded-lg transition-colors"
+          >
+            ← Anterior
+          </button>
+          <button
+            onclick="nextSlide()"
+            id="nextBtn"
+            class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors"
+          >
+            Siguiente →
+          </button>
+        </div>
+      </div>
+      <div class="w-full bg-gray-200 rounded-full h-2 mt-3">
+        <div
+          id="progressBar"
+          class="bg-blue-600 h-2 rounded-full transition-all duration-300"
+          style="width: 25%"
+        ></div>
+      </div>
+    </div>
+
+    <!-- Slides Container -->
+    <div class="pt-24 pb-8 px-6">
+      <div class="max-w-6xl mx-auto">
+        <!-- Slide 1: Título -->
+        <div class="slide active" id="slide1">
+          <div
+            class="slide-bg-1 rounded-3xl p-12 text-center text-white min-h-[600px] flex flex-col justify-center items-center"
+          >
+            <!-- Memory Icons -->
+            <div class="flex items-center justify-center mb-8">
+              <div class="text-6xl mr-6 heartbeat-animation">📚</div>
+              <div class="memory-arrow">➡️</div>
+              <div class="text-6xl mx-4 pulse-animation">🧠</div>
+              <div class="memory-arrow">➡️</div>
+              <div class="text-6xl ml-6 glow-animation">✨</div>
+            </div>
+
+            <h1 class="text-6xl font-bold mb-6 leading-tight drop-shadow-lg">
+              <span class="text-blue-300">Documentación:</span><br />
+              <span class="text-yellow-300 pulse-animation">La Memoria</span
+              ><br />
+              <span class="text-green-300">de la Calidad</span>
+            </h1>
+
+            <h2 class="text-3xl font-semibold mb-8 text-purple-200">
+              Preservando el Conocimiento para la Excelencia Sostenible
+            </h2>
+
+            <!-- Memory Metaphor -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mb-8">
+              <div class="reason-card bg-white bg-opacity-10 rounded-lg p-6">
+                <div class="text-4xl mb-3">🧠</div>
+                <div class="text-lg font-bold text-blue-300 mb-2">
+                  Memoria Individual
+                </div>
+                <div class="text-sm opacity-80 mb-3">Conocimiento Personal</div>
+                <ul class="text-xs space-y-1 text-left">
+                  <li>• Experiencia limitada</li>
+                  <li>• Se pierde con rotación</li>
+                  <li>• Subjetiva y parcial</li>
+                  <li>• Difícil de transferir</li>
+                </ul>
+              </div>
+
+              <div class="reason-card bg-white bg-opacity-10 rounded-lg p-6">
+                <div class="text-4xl mb-3">📝</div>
+                <div class="text-lg font-bold text-green-300 mb-2">
+                  Memoria Documentada
+                </div>
+                <div class="text-sm opacity-80 mb-3">
+                  Conocimiento Estructurado
+                </div>
+                <ul class="text-xs space-y-1 text-left">
+                  <li>• Experiencia colectiva</li>
+                  <li>• Permanente y accesible</li>
+                  <li>• Objetiva y verificable</li>
+                  <li>• Fácil de compartir</li>
+                </ul>
+              </div>
+
+              <div class="reason-card bg-white bg-opacity-10 rounded-lg p-6">
+                <div class="text-4xl mb-3">🏛️</div>
+                <div class="text-lg font-bold text-pink-300 mb-2">
+                  Memoria Institucional
+                </div>
+                <div class="text-sm opacity-80 mb-3">
+                  Conocimiento Organizacional
+                </div>
+                <ul class="text-xs space-y-1 text-left">
+                  <li>• Lecciones aprendidas</li>
+                  <li>• Mejores prácticas</li>
+                  <li>• Estándares establecidos</li>
+                  <li>• Cultura de calidad</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Documentation Impact -->
+            <div class="bg-white bg-opacity-20 rounded-2xl p-6 max-w-4xl">
+              <h3 class="text-2xl font-bold mb-4">
+                📊 El Impacto de la Documentación
+              </h3>
+              <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                <div>
+                  <div class="text-3xl font-bold text-yellow-300">85%</div>
+                  <div class="text-sm opacity-90">
+                    Reducción en tiempo de onboarding
+                  </div>
+                </div>
+                <div>
+                  <div class="text-3xl font-bold text-blue-300">60%</div>
+                  <div class="text-sm opacity-90">
+                    Menos errores repetitivos
+                  </div>
+                </div>
+                <div>
+                  <div class="text-3xl font-bold text-green-300">40%</div>
+                  <div class="text-sm opacity-90">Mejora en auditorías</div>
+                </div>
+                <div>
+                  <div class="text-3xl font-bold text-pink-300">∞</div>
+                  <div class="text-sm opacity-90">
+                    Valor del conocimiento preservado
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-8 bg-white bg-opacity-20 rounded-2xl p-6 max-w-3xl">
+              <p class="text-xl font-medium text-purple-200 mb-2 typewriter">
+                "La documentación es el ADN de la calidad organizacional"
+              </p>
+              <p class="text-lg opacity-90">
+                Transformando experiencias individuales en sabiduría colectiva
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2: ¿Por qué documentar? -->
+        <div class="slide" id="slide2">
+          <div class="slide-bg-2 rounded-3xl p-12 min-h-[600px]">
+            <div class="text-center mb-8">
+              <h2 class="text-4xl font-bold text-white mb-4 drop-shadow-lg">
+                🤔 ¿Por Qué Documentar?
+              </h2>
+              <div
+                class="bg-white bg-opacity-20 rounded-full px-6 py-2 inline-block"
+              >
+                <span class="text-white font-semibold"
+                  >Los Pilares Fundamentales de la Documentación en QA</span
+                >
+              </div>
+            </div>
+
+            <!-- Main Reasons Grid -->
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+              <!-- Traceability -->
+              <div class="reason-card bg-white bg-opacity-90 rounded-2xl p-6">
+                <div class="text-center mb-4">
+                  <div class="text-4xl mb-3">🔗</div>
+                  <h3 class="text-xl font-bold text-blue-600">
+                    Garantiza Trazabilidad
+                  </h3>
+                  <p class="text-sm text-gray-600">
+                    Conectando cada punto del proceso
+                  </p>
+                </div>
+
+                <div class="traceability-flow space-y-4 relative">
+                  <div class="flow-connector h-64"></div>
+
+                  <div
+                    class="flow-step bg-blue-50 border-l-4 border-blue-500 rounded-lg p-3"
+                  >
+                    <h4 class="font-bold text-blue-700 text-sm mb-2">
+                      📋 Requisitos
+                    </h4>
+                    <p class="text-xs text-blue-600">
+                      Especificaciones del cliente
+                    </p>
+                  </div>
+
+                  <div
+                    class="flow-step bg-purple-50 border-l-4 border-purple-500 rounded-lg p-3"
+                  >
+                    <h4 class="font-bold text-purple-700 text-sm mb-2">
+                      🎯 Casos de Prueba
+                    </h4>
+                    <p class="text-xs text-purple-600">
+                      Validación de requisitos
+                    </p>
+                  </div>
+
+                  <div
+                    class="flow-step bg-green-50 border-l-4 border-green-500 rounded-lg p-3"
+                  >
+                    <h4 class="font-bold text-green-700 text-sm mb-2">
+                      🧪 Ejecución
+                    </h4>
+                    <p class="text-xs text-green-600">
+                      Resultados y evidencias
+                    </p>
+                  </div>
+
+                  <div
+                    class="flow-step bg-orange-50 border-l-4 border-orange-500 rounded-lg p-3"
+                  >
+                    <h4 class="font-bold text-orange-700 text-sm mb-2">
+                      🐛 Defectos
+                    </h4>
+                    <p class="text-xs text-orange-600">
+                      Problemas identificados
+                    </p>
+                  </div>
+
+                  <div
+                    class="flow-step bg-pink-50 border-l-4 border-pink-500 rounded-lg p-3"
+                  >
+                    <h4 class="font-bold text-pink-700 text-sm mb-2">
+                      ✅ Resolución
+                    </h4>
+                    <p class="text-xs text-pink-600">
+                      Correcciones implementadas
+                    </p>
+                  </div>
+                </div>
+
+                <div
+                  class="mt-4 bg-gradient-to-r from-blue-100 to-indigo-100 rounded-lg p-3 text-center"
+                >
+                  <div class="text-sm font-bold text-blue-700">
+                    🎯 Beneficio Clave
+                  </div>
+                  <div class="text-xs text-blue-600">
+                    Responder "¿Por qué?" en cada decisión
+                  </div>
+                </div>
+              </div>
+
+              <!-- Knowledge Preservation -->
+              <div class="reason-card bg-white bg-opacity-90 rounded-2xl p-6">
+                <div class="text-center mb-4">
+                  <div class="text-4xl mb-3">🧠</div>
+                  <h3 class="text-xl font-bold text-red-600">
+                    Evita Pérdida de Conocimiento
+                  </h3>
+                  <p class="text-sm text-gray-600">
+                    Preservando la sabiduría organizacional
+                  </p>
+                </div>
+
+                <div class="space-y-4">
+                  <div class="knowledge-loss rounded-lg p-4 text-white">
+                    <h4 class="font-bold text-white text-sm mb-2">
+                      ⚠️ Sin Documentación:
+                    </h4>
+                    <ul class="text-xs space-y-1">
+                      <li>• Conocimiento se va con las personas</li>
+                      <li>• Errores se repiten constantemente</li>
+                      <li>• Onboarding lento y costoso</li>
+                      <li>• Dependencia de "expertos"</li>
+                      <li>• Pérdida de lecciones aprendidas</li>
+                    </ul>
+                  </div>
+
+                  <div
+                    class="bg-green-50 border-l-4 border-green-500 rounded-lg p-3"
+                  >
+                    <h4 class="font-bold text-green-700 text-sm mb-2">
+                      ✅ Con Documentación:
+                    </h4>
+                    <ul class="text-xs text-green-600 space-y-1">
+                      <li>• Conocimiento institucional permanente</li>
+                      <li>• Prevención de errores recurrentes</li>
+                      <li>• Onboarding eficiente y estructurado</li>
+                      <li>• Autonomía de equipos</li>
+                      <li>• Mejora continua basada en historia</li>
+                    </ul>
+                  </div>
+
+                  <div class="bg-white border border-red-200 rounded-lg p-3">
+                    <h5 class="font-semibold text-red-700 text-sm mb-2">
+                      📊 Estadísticas Alarmantes:
+                    </h5>
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                      <div class="text-center">
+                        <div class="text-lg font-bold text-red-600">42%</div>
+                        <div class="text-red-500">
+                          Conocimiento perdido por rotación
+                        </div>
+                      </div>
+                      <div class="text-center">
+                        <div class="text-lg font-bold text-orange-600">
+                          6 meses
+                        </div>
+                        <div class="text-orange-500">
+                          Tiempo promedio para reemplazar expertise
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="mt-4 bg-gradient-to-r from-red-100 to-pink-100 rounded-lg p-3 text-center"
+                >
+                  <div class="text-sm font-bold text-red-700">
+                    🎯 Beneficio Clave
+                  </div>
+                  <div class="text-xs text-red-600">
+                    Continuidad operacional garantizada
+                  </div>
+                </div>
+              </div>
+
+              <!-- Audits & Certifications -->
+              <div class="reason-card bg-white bg-opacity-90 rounded-2xl p-6">
+                <div class="text-center mb-4">
+                  <div class="text-4xl mb-3">🏆</div>
+                  <h3 class="text-xl font-bold text-green-600">
+                    Permite Auditorías y Certificaciones
+                  </h3>
+                  <p class="text-sm text-gray-600">
+                    Cumplimiento y reconocimiento formal
+                  </p>
+                </div>
+
+                <div class="space-y-4">
+                  <div class="audit-ready rounded-lg p-4 text-white">
+                    <h4 class="font-bold text-white text-sm mb-2">
+                      🎖️ Estándares Soportados:
+                    </h4>
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                      <div class="bg-white bg-opacity-20 rounded p-2">
+                        <strong>ISO 9001</strong><br />
+                        Gestión de Calidad
+                      </div>
+                      <div class="bg-white bg-opacity-20 rounded p-2">
+                        <strong>CMMI</strong><br />
+                        Madurez de Procesos
+                      </div>
+                      <div class="bg-white bg-opacity-20 rounded p-2">
+                        <strong>IEEE 829</strong><br />
+                        Documentación de Pruebas
+                      </div>
+                      <div class="bg-white bg-opacity-20 rounded p-2">
+                        <strong>ISTQB</strong><br />
+                        Mejores Prácticas QA
+                      </div>
+                    </div>
+                  </div>
+
+                  <div
+                    class="bg-blue-50 border-l-4 border-blue-500 rounded-lg p-3"
+                  >
+                    <h4 class="font-bold text-blue-700 text-sm mb-2">
+                      📋 Elementos Auditables:
+                    </h4>
+                    <ul class="text-xs text-blue-600 space-y-1">
+                      <li>
+                        • <strong>Procesos documentados:</strong> Procedimientos
+                        claros
+                      </li>
+                      <li>
+                        • <strong>Registros de ejecución:</strong> Evidencia de
+                        cumplimiento
+                      </li>
+                      <li>
+                        • <strong>Métricas de calidad:</strong> Indicadores
+                        medibles
+                      </li>
+                      <li>
+                        • <strong>Acciones correctivas:</strong> Mejora continua
+                      </li>
+                      <li>
+                        • <strong>Capacitación:</strong> Competencias del equipo
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div class="bg-white border border-green-200 rounded-lg p-3">
+                    <h5 class="font-semibold text-green-700 text-sm mb-2">
+                      💰 ROI de Certificaciones:
+                    </h5>
+                    <div class="space-y-1 text-xs">
+                      <div class="flex justify-between">
+                        <span>Incremento en ventas:</span>
+                        <span class="text-green-600 font-bold">15-25%</span>
+                      </div>
+                      <div class="flex justify-between">
+                        <span>Reducción de costos:</span>
+                        <span class="text-blue-600 font-bold">10-20%</span>
+                      </div>
+                      <div class="flex justify-between">
+                        <span>Satisfacción del cliente:</span>
+                        <span class="text-purple-600 font-bold">+30%</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="mt-4 bg-gradient-to-r from-green-100 to-teal-100 rounded-lg p-3 text-center"
+                >
+                  <div class="text-sm font-bold text-green-700">
+                    🎯 Beneficio Clave
+                  </div>
+                  <div class="text-xs text-green-600">
+                    Credibilidad y ventaja competitiva
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pressman Reference -->
+            <div class="bg-white bg-opacity-90 rounded-2xl p-6">
+              <div class="flex items-center justify-center mb-4">
+                <div class="text-3xl mr-4">📚</div>
+                <h3 class="text-xl font-bold text-gray-800">
+                  Fundamento Académico
+                </h3>
+              </div>
+
+              <div
+                class="bg-gradient-to-r from-blue-100 via-purple-100 to-pink-100 rounded-lg p-6"
+              >
+                <div class="text-center mb-4">
+                  <h4 class="text-lg font-bold text-gray-800">
+                    📖 Fuente: Pressman, Capítulo 15
+                  </h4>
+                  <p class="text-sm text-gray-600 italic">
+                    "Software Engineering: A Practitioner's Approach"
+                  </p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-4">
+                  <div class="bg-white rounded-lg p-4 text-center">
+                    <div class="text-2xl mb-2">🎯</div>
+                    <div class="text-sm font-bold text-blue-700">
+                      Principio 1
+                    </div>
+                    <div class="text-xs text-blue-600">
+                      "La documentación debe ser parte integral del proceso, no
+                      un añadido"
+                    </div>
+                  </div>
+
+                  <div class="bg-white rounded-lg p-4 text-center">
+                    <div class="text-2xl mb-2">⚖️</div>
+                    <div class="text-sm font-bold text-purple-700">
+                      Principio 2
+                    </div>
+                    <div class="text-xs text-purple-600">
+                      "Balance entre documentación suficiente y exceso
+                      burocrático"
+                    </div>
+                  </div>
+
+                  <div class="bg-white rounded-lg p-4 text-center">
+                    <div class="text-2xl mb-2">🔄</div>
+                    <div class="text-sm font-bold text-green-700">
+                      Principio 3
+                    </div>
+                    <div class="text-xs text-green-600">
+                      "Documentación viva que evoluciona con el proyecto"
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-4 text-center">
+                  <div
+                    class="bg-white rounded-full px-6 py-3 inline-block shadow-sm"
+                  >
+                    <span class="text-lg font-bold text-gray-800">
+                      💡 "La documentación es la diferencia entre un proyecto y
+                      un producto"
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3: Documentos clave en QA -->
+        <div class="slide" id="slide3">
+          <div class="slide-bg-3 rounded-3xl p-12 min-h-[600px]">
+            <div class="text-center mb-8">
+              <h2 class="text-4xl font-bold text-white mb-4 drop-shadow-lg">
+                📋 Documentos Clave en QA
+              </h2>
+              <div
+                class="bg-white bg-opacity-20 rounded-full px-6 py-2 inline-block"
+              >
+                <span class="text-white font-semibold"
+                  >Los Cuatro Pilares de la Documentación de Calidad</span
+                >
+              </div>
+            </div>
+
+            <!-- Key Documents Grid -->
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+              <!-- Test Plan -->
+              <div
+                class="document-card document-showcase bg-white bg-opacity-90 rounded-2xl p-6"
+              >
+                <div class="text-center mb-4">
+                  <div class="text-4xl mb-3">📋</div>
+                  <h3 class="text-xl font-bold text-blue-600">
+                    Plan de Pruebas
+                  </h3>
+                  <p class="text-sm text-gray-600">
+                    La estrategia maestra de testing
+                  </p>
+                </div>
+
+                <div class="space-y-4">
+                  <div
+                    class="bg-blue-50 border-l-4 border-blue-500 rounded-lg p-4"
+                  >
+                    <h4 class="font-bold text-blue-700 mb-2">🎯 Propósito:</h4>
+                    <p class="text-sm text-blue-600 mb-3">
+                      Define la estrategia completa de testing, estableciendo
+                      qué, cómo, cuándo y quién realizará las pruebas.
+                    </p>
+
+                    <h5 class="font-semibold text-blue-700 text-sm mb-2">
+                      📝 Contenido Esencial:
+                    </h5>
+                    <ul class="text-xs text-blue-600 space-y-1">
+                      <li>
+                        • <strong>Alcance:</strong> Funcionalidades a probar y
+                        excluidas
+                      </li>
+                      <li>
+                        • <strong>Estrategia:</strong> Niveles de prueba y
+                        técnicas
+                      </li>
+                      <li>
+                        • <strong>Recursos:</strong> Equipo, herramientas,
+                        ambiente
+                      </li>
+                      <li>
+                        • <strong>Cronograma:</strong> Hitos y entregables
+                      </li>
+                      <li>
+                        • <strong>Criterios:</strong> Entrada, salida,
+                        suspensión
+                      </li>
+                      <li>
+                        • <strong>Riesgos:</strong> Identificación y mitigación
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div class="bg-white border border-blue-200 rounded-lg p-3">
+                    <h5 class="font-semibold text-blue-700 text-sm mb-2">
+                      🔄 Ciclo de Vida:
+                    </h5>
+                    <div class="grid grid-cols-3 gap-2 text-xs text-center">
+                      <div class="bg-blue-100 rounded p-2">
+                        <div class="font-bold">Creación</div>
+                        <div>Inicio del proyecto</div>
+                      </div>
+                      <div class="bg-purple-100 rounded p-2">
+                        <div class="font-bold">Evolución</div>
+                        <div>Durante desarrollo</div>
+                      </div>
+                      <div class="bg-green-100 rounded p-2">
+                        <div class="font-bold">Cierre</div>
+                        <div>Lecciones aprendidas</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div
+                    class="bg-gradient-to-r from-blue-100 to-indigo-100 rounded-lg p-3 text-center"
+                  >
+                    <div class="text-sm font-bold text-blue-700 mb-2">
+                      🎖️ Estándar IEEE 829
+                    </div>
+                    <div class="text-xs text-blue-600 mb-3">
+                      Formato internacionalmente reconocido
+                    </div>
+                    <button
+                      onclick="downloadTestPlanTemplate()"
+                      class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm transition-colors"
+                    >
+                      📥 Descargar Plantilla
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Test Cases -->
+              <div
+                class="document-card document-showcase bg-white bg-opacity-90 rounded-2xl p-6"
+              >
+                <div class="text-center mb-4">
+                  <div class="text-4xl mb-3">🧪</div>
+                  <h3 class="text-xl font-bold text-purple-600">
+                    Casos de Prueba
+                  </h3>
+                  <p class="text-sm text-gray-600">
+                    Las instrucciones precisas de validación
+                  </p>
+                </div>
+
+                <div class="space-y-4">
+                  <div
+                    class="bg-purple-50 border-l-4 border-purple-500 rounded-lg p-4"
+                  >
+                    <h4 class="font-bold text-purple-700 mb-2">
+                      🎯 Propósito:
+                    </h4>
+                    <p class="text-sm text-purple-600 mb-3">
+                      Especifican paso a paso cómo validar cada funcionalidad,
+                      garantizando pruebas repetibles y consistentes.
+                    </p>
+
+                    <h5 class="font-semibold text-purple-700 text-sm mb-2">
+                      📝 Estructura Típica:
+                    </h5>
+                    <ul class="text-xs text-purple-600 space-y-1">
+                      <li>
+                        • <strong>ID único:</strong> Identificación y
+                        trazabilidad
+                      </li>
+                      <li>
+                        • <strong>Descripción:</strong> Qué se está probando
+                      </li>
+                      <li>
+                        • <strong>Precondiciones:</strong> Estado inicial
+                        requerido
+                      </li>
+                      <li>
+                        • <strong>Pasos:</strong> Acciones detalladas a ejecutar
+                      </li>
+                      <li>
+                        • <strong>Datos de entrada:</strong> Valores específicos
+                      </li>
+                      <li>
+                        • <strong>Resultado esperado:</strong> Comportamiento
+                        correcto
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div class="bg-white border border-purple-200 rounded-lg p-3">
+                    <h5 class="font-semibold text-purple-700 text-sm mb-2">
+                      🎨 Tipos de Casos:
+                    </h5>
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                      <div class="bg-green-100 rounded p-2">
+                        <div class="font-bold text-green-700">Positivos</div>
+                        <div>Flujo normal esperado</div>
+                      </div>
+                      <div class="bg-red-100 rounded p-2">
+                        <div class="font-bold text-red-700">Negativos</div>
+                        <div>Manejo de errores</div>
+                      </div>
+                      <div class="bg-blue-100 rounded p-2">
+                        <div class="font-bold text-blue-700">Límite</div>
+                        <div>Valores extremos</div>
+                      </div>
+                      <div class="bg-yellow-100 rounded p-2">
+                        <div class="font-bold text-yellow-700">Integración</div>
+                        <div>Interacción entre módulos</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div
+                    class="bg-gradient-to-r from-purple-100 to-pink-100 rounded-lg p-3 text-center"
+                  >
+                    <div class="text-sm font-bold text-purple-700">
+                      ⚡ Automatización
+                    </div>
+                    <div class="text-xs text-purple-600">
+                      Base para scripts automatizados
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Defect Registry -->
+              <div
+                class="document-card document-showcase bg-white bg-opacity-90 rounded-2xl p-6"
+              >
+                <div class="text-center mb-4">
+                  <div class="text-4xl mb-3">🐛</div>
+                  <h3 class="text-xl font-bold text-red-600">
+                    Registro de Defectos
+                  </h3>
+                  <p class="text-sm text-gray-600">
+                    El historial de problemas y soluciones
+                  </p>
+                </div>
+
+                <div class="space-y-4">
+                  <div
+                    class="bg-red-50 border-l-4 border-red-500 rounded-lg p-4"
+                  >
+                    <h4 class="font-bold text-red-700 mb-2">🎯 Propósito:</h4>
+                    <p class="text-sm text-red-600 mb-3">
+                      Documenta todos los defectos encontrados, su ciclo de vida
+                      y resolución para análisis y mejora.
+                    </p>
+
+                    <h5 class="font-semibold text-red-700 text-sm mb-2">
+                      📝 Información Crítica:
+                    </h5>
+                    <ul class="text-xs text-red-600 space-y-1">
+                      <li>
+                        • <strong>ID y título:</strong> Identificación única
+                      </li>
+                      <li>
+                        • <strong>Descripción:</strong> Comportamiento observado
+                      </li>
+                      <li>
+                        • <strong>Pasos para reproducir:</strong> Cómo replicar
+                      </li>
+                      <li>
+                        • <strong>Severidad/Prioridad:</strong> Impacto y
+                        urgencia
+                      </li>
+                      <li>
+                        • <strong>Ambiente:</strong> Contexto de ocurrencia
+                      </li>
+                      <li>
+                        • <strong>Evidencias:</strong> Screenshots, logs, videos
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div class="bg-white border border-red-200 rounded-lg p-3">
+                    <h5 class="font-semibold text-red-700 text-sm mb-2">
+                      🔄 Estados del Defecto:
+                    </h5>
+                    <div class="space-y-1 text-xs">
+                      <div class="flex justify-between items-center">
+                        <span>🆕 Nuevo</span>
+                        <span class="bg-red-100 px-2 py-1 rounded"
+                          >Reportado</span
+                        >
+                      </div>
+                      <div class="flex justify-between items-center">
+                        <span>👀 Asignado</span>
+                        <span class="bg-yellow-100 px-2 py-1 rounded"
+                          >En análisis</span
+                        >
+                      </div>
+                      <div class="flex justify-between items-center">
+                        <span>🔧 En progreso</span>
+                        <span class="bg-blue-100 px-2 py-1 rounded"
+                          >Desarrollando fix</span
+                        >
+                      </div>
+                      <div class="flex justify-between items-center">
+                        <span>✅ Resuelto</span>
+                        <span class="bg-green-100 px-2 py-1 rounded"
+                          >Listo para verificar</span
+                        >
+                      </div>
+                      <div class="flex justify-between items-center">
+                        <span>🎯 Cerrado</span>
+                        <span class="bg-gray-100 px-2 py-1 rounded"
+                          >Verificado y cerrado</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+
+                  <div
+                    class="bg-gradient-to-r from-red-100 to-orange-100 rounded-lg p-3 text-center"
+                  >
+                    <div class="text-sm font-bold text-red-700">
+                      📊 Análisis de Tendencias
+                    </div>
+                    <div class="text-xs text-red-600">
+                      Patrones para mejora de procesos
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Final Test Report -->
+              <div
+                class="document-card document-showcase bg-white bg-opacity-90 rounded-2xl p-6"
+              >
+                <div class="text-center mb-4">
+                  <div class="text-4xl mb-3">📊</div>
+                  <h3 class="text-xl font-bold text-green-600">
+                    Reporte Final de Pruebas
+                  </h3>
+                  <p class="text-sm text-gray-600">
+                    El veredicto de calidad del producto
+                  </p>
+                </div>
+
+                <div class="space-y-4">
+                  <div
+                    class="bg-green-50 border-l-4 border-green-500 rounded-lg p-4"
+                  >
+                    <h4 class="font-bold text-green-700 mb-2">🎯 Propósito:</h4>
+                    <p class="text-sm text-green-600 mb-3">
+                      Consolida todos los resultados de testing y proporciona
+                      una evaluación final de la calidad del producto.
+                    </p>
+
+                    <h5 class="font-semibold text-green-700 text-sm mb-2">
+                      📝 Secciones Principales:
+                    </h5>
+                    <ul class="text-xs text-green-600 space-y-1">
+                      <li>
+                        • <strong>Resumen ejecutivo:</strong> Conclusiones clave
+                      </li>
+                      <li>
+                        • <strong>Cobertura de pruebas:</strong> Qué se probó
+                      </li>
+                      <li>
+                        • <strong>Resultados:</strong> Casos pasados/fallidos
+                      </li>
+                      <li>• <strong>Defectos:</strong> Encontrados y estado</li>
+                      <li>
+                        • <strong>Métricas:</strong> Indicadores de calidad
+                      </li>
+                      <li>
+                        • <strong>Recomendaciones:</strong> Go/No-go y mejoras
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div class="bg-white border border-green-200 rounded-lg p-3">
+                    <h5 class="font-semibold text-green-700 text-sm mb-2">
+                      📈 Métricas Típicas:
+                    </h5>
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                      <div class="bg-blue-100 rounded p-2 text-center">
+                        <div class="font-bold text-blue-700">Test Coverage</div>
+                        <div>% de requisitos probados</div>
+                      </div>
+                      <div class="bg-purple-100 rounded p-2 text-center">
+                        <div class="font-bold text-purple-700">Pass Rate</div>
+                        <div>% de casos exitosos</div>
+                      </div>
+                      <div class="bg-red-100 rounded p-2 text-center">
+                        <div class="font-bold text-red-700">Defect Density</div>
+                        <div>Defectos por módulo</div>
+                      </div>
+                      <div class="bg-yellow-100 rounded p-2 text-center">
+                        <div class="font-bold text-yellow-700">
+                          Test Efficiency
+                        </div>
+                        <div>Defectos encontrados vs total</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div
+                    class="bg-gradient-to-r from-green-100 to-teal-100 rounded-lg p-3 text-center"
+                  >
+                    <div class="text-sm font-bold text-green-700">
+                      🎯 Decisión Final
+                    </div>
+                    <div class="text-xs text-green-600">
+                      Recomendación de liberación
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Document Ecosystem -->
+            <div class="bg-white bg-opacity-90 rounded-2xl p-6">
+              <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">
+                🔗 Ecosistema de Documentación QA
+              </h3>
+
+              <div
+                class="bg-gradient-to-r from-blue-100 via-purple-100 to-green-100 rounded-lg p-6"
+              >
+                <div class="text-center mb-4">
+                  <h4 class="text-lg font-bold text-gray-800">
+                    🌊 Flujo de Información
+                  </h4>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+                  <div class="text-center">
+                    <div
+                      class="bg-blue-200 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-2"
+                    >
+                      <span class="text-2xl">📋</span>
+                    </div>
+                    <div class="text-sm font-bold text-blue-700">Plan</div>
+                    <div class="text-xs text-blue-600">Define estrategia</div>
+                  </div>
+
+                  <div class="text-center">
+                    <div
+                      class="bg-purple-200 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-2"
+                    >
+                      <span class="text-2xl">🧪</span>
+                    </div>
+                    <div class="text-sm font-bold text-purple-700">Casos</div>
+                    <div class="text-xs text-purple-600">
+                      Ejecutan estrategia
+                    </div>
+                  </div>
+
+                  <div class="text-center">
+                    <div
+                      class="bg-red-200 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-2"
+                    >
+                      <span class="text-2xl">🐛</span>
+                    </div>
+                    <div class="text-sm font-bold text-red-700">Defectos</div>
+                    <div class="text-xs text-red-600">Capturan problemas</div>
+                  </div>
+
+                  <div class="text-center">
+                    <div
+                      class="bg-green-200 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-2"
+                    >
+                      <span class="text-2xl">📊</span>
+                    </div>
+                    <div class="text-sm font-bold text-green-700">Reporte</div>
+                    <div class="text-xs text-green-600">
+                      Consolida resultados
+                    </div>
+                  </div>
+                </div>
+
+                <div class="text-center">
+                  <div
+                    class="bg-white rounded-full px-6 py-3 inline-block shadow-sm"
+                  >
+                    <span class="text-lg font-bold text-gray-800">
+                      💡 "Cada documento alimenta al siguiente, creando un ciclo
+                      virtuoso de calidad"
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 4: Actividad - Debate -->
+        <div class="slide" id="slide4">
+          <div class="slide-bg-4 rounded-3xl p-12 min-h-[600px]">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center">
+              🎭 Actividad - Debate (10 min)
+            </h2>
+
+            <!-- Debate Question -->
+            <div class="bg-white rounded-2xl p-8 mb-8 shadow-lg">
+              <div class="text-center mb-6">
+                <div class="text-6xl mb-4 pulse-animation">⚖️</div>
+                <h3 class="text-3xl font-bold text-gray-800">
+                  La Gran Pregunta
+                </h3>
+              </div>
+
+              <div
+                class="bg-gradient-to-r from-orange-100 to-red-100 rounded-2xl p-6 mb-6"
+              >
+                <h4 class="text-2xl font-bold text-gray-800 mb-4 text-center">
+                  🤔 ¿Documentar retrasa o acelera el desarrollo en el largo
+                  plazo?
+                </h4>
+
+                <div class="text-center text-gray-600 mb-4">
+                  <p class="text-lg">Considera el impacto en:</p>
+                  <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3">
+                    <div class="bg-white rounded-lg p-3">
+                      <div class="text-2xl mb-1">⏱️</div>
+                      <div class="text-sm font-semibold">
+                        Tiempo de desarrollo
+                      </div>
+                    </div>
+                    <div class="bg-white rounded-lg p-3">
+                      <div class="text-2xl mb-1">👥</div>
+                      <div class="text-sm font-semibold">
+                        Onboarding de equipo
+                      </div>
+                    </div>
+                    <div class="bg-white rounded-lg p-3">
+                      <div class="text-2xl mb-1">🐛</div>
+                      <div class="text-sm font-semibold">Mantenimiento</div>
+                    </div>
+                    <div class="bg-white rounded-lg p-3">
+                      <div class="text-2xl mb-1">📈</div>
+                      <div class="text-sm font-semibold">Escalabilidad</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Timer -->
+              <div class="text-center mb-6">
+                <div id="debateTimer" class="debate-timer mb-4">10:00</div>
+                <button
+                  onclick="startDebateTimer()"
+                  class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg transition-colors"
+                >
+                  🚀 Iniciar Debate
+                </button>
+              </div>
+            </div>
+
+            <!-- Debate Sides -->
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+              <!-- Pro Documentation -->
+              <div
+                class="debate-side bg-white rounded-2xl p-6 shadow-lg"
+                onclick="selectDebateSide('pro')"
+              >
+                <div class="text-center mb-4">
+                  <div class="text-4xl mb-3">🚀</div>
+                  <h3 class="text-xl font-bold text-green-600">
+                    ACELERA el Desarrollo
+                  </h3>
+                  <p class="text-sm text-gray-600">
+                    La documentación como catalizador
+                  </p>
+                </div>
+
+                <div class="space-y-4">
+                  <div
+                    class="bg-green-50 border-l-4 border-green-500 rounded-lg p-4"
+                  >
+                    <h4 class="font-bold text-green-700 mb-2">
+                      ✅ Argumentos a Favor:
+                    </h4>
+                    <ul class="text-sm text-green-600 space-y-2">
+                      <li class="flex items-start">
+                        <span class="text-green-500 mr-2 mt-1">•</span>
+                        <span
+                          ><strong>Onboarding rápido:</strong> Nuevos miembros
+                          se integran 3x más rápido</span
+                        >
+                      </li>
+                      <li class="flex items-start">
+                        <span class="text-green-500 mr-2 mt-1">•</span>
+                        <span
+                          ><strong>Menos reuniones:</strong> Información
+                          disponible 24/7</span
+                        >
+                      </li>
+                      <li class="flex items-start">
+                        <span class="text-green-500 mr-2 mt-1">•</span>
+                        <span
+                          ><strong>Prevención de errores:</strong> Evita repetir
+                          errores del pasado</span
+                        >
+                      </li>
+                      <li class="flex items-start">
+                        <span class="text-green-500 mr-2 mt-1">•</span>
+                        <span
+                          ><strong>Paralelización:</strong> Equipos trabajan
+                          independientemente</span
+                        >
+                      </li>
+                      <li class="flex items-start">
+                        <span class="text-green-500 mr-2 mt-1">•</span>
+                        <span
+                          ><strong>Mantenimiento eficiente:</strong> Cambios más
+                          rápidos y seguros</span
+                        >
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div class="bg-white border border-green-200 rounded-lg p-3">
+                    <h5 class="font-semibold text-green-700 text-sm mb-2">
+                      📊 Evidencia Cuantitativa:
+                    </h5>
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                      <div class="text-center">
+                        <div class="text-lg font-bold text-green-600">-40%</div>
+                        <div class="text-green-500">Tiempo de debugging</div>
+                      </div>
+                      <div class="text-center">
+                        <div class="text-lg font-bold text-blue-600">-60%</div>
+                        <div class="text-blue-500">Tiempo de onboarding</div>
+                      </div>
+                      <div class="text-center">
+                        <div class="text-lg font-bold text-purple-600">
+                          +25%
+                        </div>
+                        <div class="text-purple-500">
+                          Velocidad de desarrollo
+                        </div>
+                      </div>
+                      <div class="text-center">
+                        <div class="text-lg font-bold text-orange-600">
+                          -50%
+                        </div>
+                        <div class="text-orange-500">Errores en producción</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div
+                    id="proArguments"
+                    class="argument-area space-y-2 bg-green-50 rounded-lg p-4"
+                  >
+                    <h5 class="font-semibold text-green-700 text-sm mb-2">
+                      💡 Argumentos del Equipo:
+                    </h5>
+                    <div
+                      class="bg-white rounded-lg p-3 border-l-4 border-green-500"
+                    >
+                      <p class="text-sm text-green-700">
+                        <strong>Ejemplo:</strong> "Con documentación clara, los
+                        desarrolladores no pierden tiempo preguntando cómo
+                        funciona el código legacy"
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="mt-3">
+                    <input
+                      type="text"
+                      id="proInput"
+                      placeholder="Añadir argumento a favor..."
+                      class="w-full px-3 py-2 border border-green-300 rounded-lg text-sm"
+                    />
+                    <button
+                      onclick="addArgument('pro')"
+                      class="mt-2 bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg text-sm transition-colors"
+                    >
+                      ➕ Añadir Argumento
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Against Documentation -->
+              <div
+                class="debate-side bg-white rounded-2xl p-6 shadow-lg"
+                onclick="selectDebateSide('con')"
+              >
+                <div class="text-center mb-4">
+                  <div class="text-4xl mb-3">🐌</div>
+                  <h3 class="text-xl font-bold text-red-600">
+                    RETRASA el Desarrollo
+                  </h3>
+                  <p class="text-sm text-gray-600">
+                    La documentación como obstáculo
+                  </p>
+                </div>
+
+                <div class="space-y-4">
+                  <div
+                    class="bg-red-50 border-l-4 border-red-500 rounded-lg p-4"
+                  >
+                    <h4 class="font-bold text-red-700 mb-2">
+                      ❌ Argumentos en Contra:
+                    </h4>
+                    <ul class="text-sm text-red-600 space-y-2">
+                      <li class="flex items-start">
+                        <span class="text-red-500 mr-2 mt-1">•</span>
+                        <span
+                          ><strong>Overhead inmediato:</strong> Tiempo que no se
+                          invierte en código</span
+                        >
+                      </li>
+                      <li class="flex items-start">
+                        <span class="text-red-500 mr-2 mt-1">•</span>
+                        <span
+                          ><strong>Documentación obsoleta:</strong> Se
+                          desactualiza rápidamente</span
+                        >
+                      </li>
+                      <li class="flex items-start">
+                        <span class="text-red-500 mr-2 mt-1">•</span>
+                        <span
+                          ><strong>Burocracia:</strong> Procesos que frenan la
+                          agilidad</span
+                        >
+                      </li>
+                      <li class="flex items-start">
+                        <span class="text-red-500 mr-2 mt-1">•</span>
+                        <span
+                          ><strong>Falsa seguridad:</strong> Confianza en docs
+                          incorrectos</span
+                        >
+                      </li>
+                      <li class="flex items-start">
+                        <span class="text-red-500 mr-2 mt-1">•</span>
+                        <span
+                          ><strong>Costo de mantenimiento:</strong> Doble
+                          trabajo constante</span
+                        >
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div class="bg-white border border-red-200 rounded-lg p-3">
+                    <h5 class="font-semibold text-red-700 text-sm mb-2">
+                      📊 Evidencia Cuantitativa:
+                    </h5>
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                      <div class="text-center">
+                        <div class="text-lg font-bold text-red-600">+30%</div>
+                        <div class="text-red-500">
+                          Tiempo inicial de desarrollo
+                        </div>
+                      </div>
+                      <div class="text-center">
+                        <div class="text-lg font-bold text-orange-600">70%</div>
+                        <div class="text-orange-500">Docs desactualizados</div>
+                      </div>
+                      <div class="text-center">
+                        <div class="text-lg font-bold text-purple-600">
+                          -20%
+                        </div>
+                        <div class="text-purple-500">Tiempo en features</div>
+                      </div>
+                      <div class="text-center">
+                        <div class="text-lg font-bold text-blue-600">+15%</div>
+                        <div class="text-blue-500">Overhead administrativo</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div
+                    id="conArguments"
+                    class="argument-area space-y-2 bg-red-50 rounded-lg p-4"
+                  >
+                    <h5 class="font-semibold text-red-700 text-sm mb-2">
+                      💡 Argumentos del Equipo:
+                    </h5>
+                    <div
+                      class="bg-white rounded-lg p-3 border-l-4 border-red-500"
+                    >
+                      <p class="text-sm text-red-700">
+                        <strong>Ejemplo:</strong> "En proyectos ágiles, el
+                        código cambia tan rápido que la documentación siempre
+                        está desactualizada"
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="mt-3">
+                    <input
+                      type="text"
+                      id="conInput"
+                      placeholder="Añadir argumento en contra..."
+                      class="w-full px-3 py-2 border border-red-300 rounded-lg text-sm"
+                    />
+                    <button
+                      onclick="addArgument('con')"
+                      class="mt-2 bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg text-sm transition-colors"
+                    >
+                      ➕ Añadir Argumento
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Synthesis Area -->
+            <div class="bg-white rounded-2xl p-6 shadow-lg">
+              <h3 class="text-xl font-bold text-gray-800 mb-4 text-center">
+                🎯 Síntesis y Conclusiones
+              </h3>
+
+              <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-blue-50 rounded-lg p-4">
+                  <h4 class="font-bold text-blue-700 mb-3 text-center">
+                    🔍 Factores Clave
+                  </h4>
+                  <ul class="text-sm text-blue-600 space-y-2">
+                    <li>
+                      • <strong>Tamaño del proyecto:</strong> Más grande = más
+                      beneficio
+                    </li>
+                    <li>
+                      • <strong>Duración:</strong> Proyectos largos necesitan
+                      más docs
+                    </li>
+                    <li>
+                      • <strong>Rotación del equipo:</strong> Alta rotación =
+                      docs críticos
+                    </li>
+                    <li>
+                      • <strong>Complejidad:</strong> Sistemas complejos
+                      requieren documentación
+                    </li>
+                    <li>
+                      • <strong>Regulación:</strong> Industrias reguladas
+                      necesitan compliance
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="bg-purple-50 rounded-lg p-4">
+                  <h4 class="font-bold text-purple-700 mb-3 text-center">
+                    ⚖️ Balance Óptimo
+                  </h4>
+                  <ul class="text-sm text-purple-600 space-y-2">
+                    <li>
+                      • <strong>Documentación viva:</strong> Que evoluciona con
+                      el código
+                    </li>
+                    <li>
+                      • <strong>Automatización:</strong> Generar docs desde
+                      código
+                    </li>
+                    <li>
+                      • <strong>Documentación selectiva:</strong> Solo lo
+                      esencial
+                    </li>
+                    <li>
+                      • <strong>Formatos ágiles:</strong> Wikis, diagramas,
+                      videos
+                    </li>
+                    <li>
+                      • <strong>Cultura de equipo:</strong> Todos contribuyen
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="bg-green-50 rounded-lg p-4">
+                  <h4 class="font-bold text-green-700 mb-3 text-center">
+                    🎯 Mejores Prácticas
+                  </h4>
+                  <ul class="text-sm text-green-600 space-y-2">
+                    <li>
+                      • <strong>Just enough:</strong> Documentar lo necesario
+                    </li>
+                    <li>
+                      • <strong>Living documentation:</strong> Integrada en el
+                      workflow
+                    </li>
+                    <li>
+                      • <strong>Múltiples formatos:</strong> Código, diagramas,
+                      videos
+                    </li>
+                    <li>
+                      • <strong>Revisión regular:</strong> Mantener actualizada
+                    </li>
+                    <li>
+                      • <strong>Herramientas adecuadas:</strong> Facilitar
+                      creación y mantenimiento
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Final Reflection -->
+              <div
+                class="mt-6 bg-gradient-to-r from-blue-100 via-purple-100 to-green-100 rounded-lg p-4"
+              >
+                <h4 class="font-bold text-gray-700 mb-2 text-center">
+                  🤔 Pregunta de Reflexión Final:
+                </h4>
+                <p class="text-center text-gray-600 text-sm mb-3">
+                  "¿Cómo podemos crear una cultura donde la documentación sea
+                  vista como una inversión, no como un costo?"
+                </p>
+
+                <div
+                  class="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs text-center"
+                >
+                  <div class="bg-white rounded p-2">
+                    <div class="font-bold text-blue-600">Herramientas</div>
+                    <div>Facilitar creación</div>
+                  </div>
+                  <div class="bg-white rounded p-2">
+                    <div class="font-bold text-purple-600">Incentivos</div>
+                    <div>Reconocer contribuciones</div>
+                  </div>
+                  <div class="bg-white rounded p-2">
+                    <div class="font-bold text-green-600">Integración</div>
+                    <div>Parte del workflow</div>
+                  </div>
+                  <div class="bg-white rounded p-2">
+                    <div class="font-bold text-orange-600">Valor visible</div>
+                    <div>Mostrar beneficios</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let currentSlideIndex = 0;
+      const totalSlides = 4;
+      let debateTimerInterval = null;
+      let debateTimeLeft = 600; // 10 minutes in seconds
+      let selectedDebateSide = null;
+
+      function showSlide(index) {
+        document.querySelectorAll(".slide").forEach((slide) => {
+          slide.classList.remove("active");
+        });
+
+        document.getElementById(`slide${index + 1}`).classList.add("active");
+
+        document.getElementById("currentSlide").textContent = index + 1;
+        document.getElementById("prevBtn").disabled = index === 0;
+        document.getElementById("nextBtn").disabled = index === totalSlides - 1;
+
+        const progress = ((index + 1) / totalSlides) * 100;
+        document.getElementById("progressBar").style.width = progress + "%";
+
+        if (index === 0) {
+          document
+            .getElementById("prevBtn")
+            .classList.add("opacity-50", "cursor-not-allowed");
+        } else {
+          document
+            .getElementById("prevBtn")
+            .classList.remove("opacity-50", "cursor-not-allowed");
+        }
+
+        if (index === totalSlides - 1) {
+          document
+            .getElementById("nextBtn")
+            .classList.add("opacity-50", "cursor-not-allowed");
+        } else {
+          document
+            .getElementById("nextBtn")
+            .classList.remove("opacity-50", "cursor-not-allowed");
+        }
+      }
+
+      function nextSlide() {
+        if (currentSlideIndex < totalSlides - 1) {
+          currentSlideIndex++;
+          showSlide(currentSlideIndex);
+        }
+      }
+
+      function previousSlide() {
+        if (currentSlideIndex > 0) {
+          currentSlideIndex--;
+          showSlide(currentSlideIndex);
+        }
+      }
+
+      function selectDebateSide(side) {
+        // Remove previous selection
+        document.querySelectorAll(".debate-side").forEach((el) => {
+          el.classList.remove(
+            "selected",
+            "pro-selected",
+            "con-selected",
+            "ring-4"
+          );
+        });
+
+        // Add selection to clicked side
+        const sideElement = event.currentTarget;
+        sideElement.classList.add("selected", "ring-4");
+
+        if (side === "pro") {
+          sideElement.classList.add("pro-selected");
+        } else {
+          sideElement.classList.add("con-selected");
+        }
+
+        selectedDebateSide = side;
+      }
+
+      function startDebateTimer() {
+        if (debateTimerInterval) {
+          clearInterval(debateTimerInterval);
+        }
+
+        debateTimeLeft = 600; // Reset to 10 minutes
+
+        debateTimerInterval = setInterval(() => {
+          debateTimeLeft--;
+
+          const minutes = Math.floor(debateTimeLeft / 60);
+          const seconds = debateTimeLeft % 60;
+
+          document.getElementById("debateTimer").textContent = `${minutes
+            .toString()
+            .padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`;
+
+          // Change color as time runs out
+          const timerElement = document.getElementById("debateTimer");
+          if (debateTimeLeft <= 120) {
+            // Last 2 minutes
+            timerElement.classList.remove("text-green-600");
+            timerElement.classList.add("text-red-600");
+          } else if (debateTimeLeft <= 300) {
+            // Last 5 minutes
+            timerElement.classList.remove("text-green-600");
+            timerElement.classList.add("text-yellow-600");
+          }
+
+          if (debateTimeLeft <= 0) {
+            clearInterval(debateTimerInterval);
+            alert(
+              "¡Tiempo del debate terminado! Procedan con la síntesis de conclusiones."
+            );
+          }
+        }, 1000);
+      }
+
+      function addArgument(side) {
+        const inputId = side === "pro" ? "proInput" : "conInput";
+        const areaId = side === "pro" ? "proArguments" : "conArguments";
+        const input = document.getElementById(inputId);
+        const area = document.getElementById(areaId);
+
+        if (input.value.trim()) {
+          const argumentItem = document.createElement("div");
+          const borderColor =
+            side === "pro" ? "border-green-500" : "border-red-500";
+          const textColor = side === "pro" ? "text-green-700" : "text-red-700";
+
+          argumentItem.className = `bg-white rounded-lg p-3 border-l-4 ${borderColor}`;
+          argumentItem.innerHTML = `
+                    <p class="text-sm ${textColor}">
+                        <strong>Argumento:</strong> ${input.value.trim()}
+                    </p>
+                `;
+
+          area.appendChild(argumentItem);
+          input.value = "";
+
+          // Add animation
+          argumentItem.style.opacity = "0";
+          argumentItem.style.transform = "translateY(10px)";
+          setTimeout(() => {
+            argumentItem.style.transition = "all 0.3s ease";
+            argumentItem.style.opacity = "1";
+            argumentItem.style.transform = "translateY(0)";
+          }, 10);
+        }
+      }
+
+      // Initialize
+      showSlide(0);
+
+      // Keyboard navigation
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") nextSlide();
+        if (e.key === "ArrowLeft") previousSlide();
+      });
+
+      // Enter key for adding arguments
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          if (e.target.id === "proInput") {
+            addArgument("pro");
+          } else if (e.target.id === "conInput") {
+            addArgument("con");
+          }
+        }
+      });
+
+      // Test Plan Template Download Function
+      function downloadTestPlanTemplate() {
+        const testPlanTemplate = `# PLAN DE PRUEBAS
+## Proyecto: [Nombre del Proyecto]
+## Versión: 1.0
+## Fecha: ${new Date().toLocaleDateString("es-ES")}
+
+---
+
+## 1. INTRODUCCIÓN
+
+### 1.1 Propósito
+Este documento describe la estrategia, alcance, recursos y cronograma para las actividades de prueba del proyecto [Nombre del Proyecto].
+
+### 1.2 Alcance
+- **Funcionalidades incluidas:** [Listar módulos/funcionalidades a probar]
+- **Funcionalidades excluidas:** [Listar lo que NO se probará]
+
+### 1.3 Referencias
+- Documento de Requisitos: [Referencia]
+- Especificaciones Técnicas: [Referencia]
+- Estándar IEEE 829
+
+---
+
+## 2. ELEMENTOS DE PRUEBA
+
+### 2.1 Módulos/Componentes a Probar
+| Módulo | Versión | Responsable | Prioridad |
+|--------|---------|-------------|-----------|
+| [Módulo 1] | [v1.0] | [Nombre] | Alta |
+| [Módulo 2] | [v1.0] | [Nombre] | Media |
+
+### 2.2 Funcionalidades Clave
+- [ ] Autenticación y autorización
+- [ ] Gestión de usuarios
+- [ ] Procesamiento de datos
+- [ ] Reportes y consultas
+- [ ] Integración con sistemas externos
+
+---
+
+## 3. CARACTERÍSTICAS A PROBAR
+
+### 3.1 Pruebas Funcionales
+- **Casos de uso principales:** [Describir]
+- **Flujos de trabajo críticos:** [Describir]
+- **Validación de reglas de negocio:** [Describir]
+
+### 3.2 Pruebas No Funcionales
+- **Rendimiento:** Tiempo de respuesta < 3 segundos
+- **Usabilidad:** Interfaz intuitiva y accesible
+- **Seguridad:** Protección de datos sensibles
+- **Compatibilidad:** Navegadores soportados
+
+---
+
+## 4. CARACTERÍSTICAS NO PROBADAS
+
+### 4.1 Exclusiones
+- [Funcionalidad 1]: Razón de exclusión
+- [Funcionalidad 2]: Razón de exclusión
+
+### 4.2 Limitaciones
+- Datos de producción no disponibles
+- Ambiente de pruebas con limitaciones de hardware
+
+---
+
+## 5. ESTRATEGIA DE PRUEBAS
+
+### 5.1 Niveles de Prueba
+| Nivel | Responsable | Herramientas | % Cobertura |
+|-------|-------------|--------------|-------------|
+| Unitarias | Desarrolladores | JUnit, Jest | 80% |
+| Integración | QA Team | Postman, REST Assured | 70% |
+| Sistema | QA Team | Selenium, Manual | 90% |
+| Aceptación | Usuario Final | Manual | 100% |
+
+### 5.2 Tipos de Prueba
+- **Funcionales:** Caja negra, casos de uso
+- **Regresión:** Automatizadas en CI/CD
+- **Rendimiento:** Carga, estrés, volumen
+- **Seguridad:** Vulnerabilidades, autenticación
+
+---
+
+## 6. CRITERIOS DE ENTRADA Y SALIDA
+
+### 6.1 Criterios de Entrada
+- [ ] Código completado y revisado
+- [ ] Ambiente de pruebas configurado
+- [ ] Datos de prueba preparados
+- [ ] Casos de prueba aprobados
+
+### 6.2 Criterios de Salida
+- [ ] 95% de casos de prueba ejecutados
+- [ ] 0 defectos críticos abiertos
+- [ ] ≤ 2 defectos altos abiertos
+- [ ] Reporte de pruebas completado
+
+### 6.3 Criterios de Suspensión
+- Más de 5 defectos críticos
+- Ambiente de pruebas no disponible > 4 horas
+- Cambios mayores en requisitos
+
+---
+
+## 7. RECURSOS
+
+### 7.1 Recursos Humanos
+| Rol | Nombre | Responsabilidades | Disponibilidad |
+|-----|--------|-------------------|----------------|
+| Test Manager | [Nombre] | Planificación y coordinación | 100% |
+| QA Analyst | [Nombre] | Diseño y ejecución de casos | 100% |
+| Automation Engineer | [Nombre] | Automatización | 50% |
+
+### 7.2 Recursos Técnicos
+- **Hardware:** Servidores de prueba, dispositivos móviles
+- **Software:** Herramientas de testing, navegadores
+- **Ambiente:** URLs, bases de datos, servicios
+
+### 7.3 Recursos de Datos
+- Datos sintéticos para pruebas funcionales
+- Datasets de volumen para pruebas de rendimiento
+- Casos límite y datos de error
+
+---
+
+## 8. CRONOGRAMA
+
+### 8.1 Hitos Principales
+| Actividad | Inicio | Fin | Responsable |
+|-----------|--------|-----|-------------|
+| Diseño de casos de prueba | [Fecha] | [Fecha] | QA Team |
+| Preparación de ambiente | [Fecha] | [Fecha] | DevOps |
+| Ejecución de pruebas | [Fecha] | [Fecha] | QA Team |
+| Reporte final | [Fecha] | [Fecha] | Test Manager |
+
+### 8.2 Dependencias Críticas
+- Disponibilidad del ambiente de desarrollo
+- Completitud de funcionalidades core
+- Acceso a datos de prueba
+
+---
+
+## 9. GESTIÓN DE RIESGOS
+
+### 9.1 Riesgos Identificados
+| Riesgo | Probabilidad | Impacto | Mitigación |
+|--------|--------------|---------|------------|
+| Retrasos en desarrollo | Media | Alto | Buffer de tiempo, pruebas paralelas |
+| Falta de datos de prueba | Baja | Medio | Generación automática de datos |
+| Indisponibilidad de ambiente | Media | Alto | Ambiente de respaldo |
+
+### 9.2 Plan de Contingencia
+- Escalación a management si > 2 días de retraso
+- Pruebas en ambiente local como backup
+- Comunicación diaria de estado
+
+---
+
+## 10. ENTREGABLES
+
+### 10.1 Documentos de Prueba
+- [ ] Casos de prueba detallados
+- [ ] Scripts de automatización
+- [ ] Datos de prueba
+- [ ] Reporte de ejecución
+- [ ] Reporte de defectos
+- [ ] Reporte final de pruebas
+
+### 10.2 Evidencias
+- Screenshots de casos ejecutados
+- Logs de sistema durante pruebas
+- Videos de flujos críticos
+- Métricas de rendimiento
+
+---
+
+## 11. APROBACIONES
+
+| Rol | Nombre | Firma | Fecha |
+|-----|--------|-------|-------|
+| Project Manager | [Nombre] | _________ | _______ |
+| QA Manager | [Nombre] | _________ | _______ |
+| Technical Lead | [Nombre] | _________ | _______ |
+| Product Owner | [Nombre] | _________ | _______ |
+
+---
+
+## ANEXOS
+
+### Anexo A: Matriz de Trazabilidad
+[Vincular requisitos con casos de prueba]
+
+### Anexo B: Configuración de Ambiente
+[Detalles técnicos del ambiente de pruebas]
+
+### Anexo C: Glosario
+[Términos técnicos y definiciones]
+
+---
+
+**Documento generado por:** Canva Code - Sesión 34
+**Basado en:** Estándar IEEE 829
+**Última actualización:** ${new Date().toLocaleDateString("es-ES")}
+`;
+
+        // Create and download the file
+        const blob = new Blob([testPlanTemplate], {
+          type: "text/markdown;charset=utf-8",
+        });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `Plan_de_Pruebas_Plantilla_${
+          new Date().toISOString().split("T")[0]
+        }.md`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+
+        // Show success message
+        showDownloadSuccess();
+      }
+
+      function showDownloadSuccess() {
+        const successMessage = document.createElement("div");
+        successMessage.className =
+          "fixed top-20 right-6 bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg z-50 transform translate-x-full transition-transform duration-300";
+        successMessage.innerHTML = `
+                <div class="flex items-center space-x-2">
+                    <span class="text-xl">✅</span>
+                    <span class="font-semibold">¡Plantilla descargada exitosamente!</span>
+                </div>
+                <div class="text-sm opacity-90 mt-1">Revisa tu carpeta de descargas</div>
+            `;
+
+        document.body.appendChild(successMessage);
+
+        // Animate in
+        setTimeout(() => {
+          successMessage.style.transform = "translateX(0)";
+        }, 100);
+
+        // Animate out and remove
+        setTimeout(() => {
+          successMessage.style.transform = "translateX(full)";
+          setTimeout(() => {
+            document.body.removeChild(successMessage);
+          }, 300);
+        }, 3000);
+      }
+
+      // Add some interactive hover effects for document cards
+      document.addEventListener("DOMContentLoaded", () => {
+        const documentCards = document.querySelectorAll(".document-showcase");
+
+        documentCards.forEach((card) => {
+          card.addEventListener("mouseenter", () => {
+            card.style.transform =
+              "perspective(1000px) rotateY(5deg) rotateX(5deg) scale(1.02)";
+          });
+
+          card.addEventListener("mouseleave", () => {
+            card.style.transform =
+              "perspective(1000px) rotateY(0deg) rotateX(0deg) scale(1)";
+          });
+        });
+      });
+    </script>
+
+
+
+
+
+  <script defer src="js/back-home.js"></script>
+  <script defer src="js/nav-inject.js"></script>
+  
+<script type="module" src="js/layout.js"></script>
+</body>
+</html>

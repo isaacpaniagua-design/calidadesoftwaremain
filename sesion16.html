@@ -1,0 +1,1962 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sesión 16: Origen y Estructura de CMMI</title>
+    <link rel="stylesheet" href="css/layout.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+      body {
+        padding-top: calc(var(--nav-h, 60px) + 24px);
+        font-family: "Inter", sans-serif;
+        background: #764ba2;
+      }
+
+      .slide-transition {
+        transition: all 0.5s ease-in-out;
+      }
+
+      .gradient-bg {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+
+      .card-hover {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      .fade-in {
+        animation: fadeIn 0.8s ease-in;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .pulse-animation {
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+
+      .slide-counter {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 10px 15px;
+        border-radius: 20px;
+        font-weight: 600;
+        color: #374151;
+        z-index: 1000;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .highlight-box {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        border-radius: 1rem;
+        padding: 1.5rem;
+        margin: 1rem 0;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .compass-icon {
+        width: 120px;
+        height: 120px;
+        background: linear-gradient(135deg, #059669, #047857);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 2rem;
+        color: white;
+        font-size: 3rem;
+        box-shadow: 0 8px 25px rgba(5, 150, 105, 0.3);
+      }
+
+      .history-container {
+        background: white;
+        border-radius: 2rem;
+        padding: 3rem;
+        margin: 2rem 0;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .problem-card {
+        background: white;
+        border-radius: 1.5rem;
+        padding: 2.5rem;
+        margin: 2rem 0;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        border-left: 8px solid;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        cursor: pointer;
+      }
+
+      .problem-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+      }
+
+      .time-card {
+        border-left-color: #dc2626;
+        background: linear-gradient(135deg, #fef2f2, #fee2e2);
+      }
+
+      .cost-card {
+        border-left-color: #f59e0b;
+        background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      }
+
+      .scope-card {
+        border-left-color: #7c3aed;
+        background: linear-gradient(135deg, #faf5ff, #e9d5ff);
+      }
+
+      .representations-container {
+        background: white;
+        border-radius: 2rem;
+        padding: 3rem;
+        margin: 2rem 0;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .representation-card {
+        background: white;
+        border-radius: 1.5rem;
+        padding: 2.5rem;
+        margin: 2rem 0;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        border: 4px solid;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        cursor: pointer;
+      }
+
+      .representation-card:hover {
+        transform: translateY(-10px) scale(1.03);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+      }
+
+      .staged-card {
+        border-color: #dc2626;
+        background: linear-gradient(135deg, #fef2f2, #fee2e2);
+      }
+
+      .continuous-card {
+        border-color: #059669;
+        background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+      }
+
+      .compass-animation {
+        animation: compassGlow 3s ease-in-out infinite;
+      }
+
+      @keyframes compassGlow {
+        0%,
+        100% {
+          box-shadow: 0 8px 25px rgba(5, 150, 105, 0.3);
+          transform: rotate(0deg);
+        }
+        50% {
+          box-shadow: 0 8px 35px rgba(5, 150, 105, 0.5);
+          transform: rotate(5deg);
+        }
+      }
+
+      .origin-story {
+        background: linear-gradient(135deg, #1f2937, #374151);
+        border-radius: 1.5rem;
+        padding: 2rem;
+        margin: 2rem 0;
+        color: white;
+      }
+
+      .iron-triangle {
+        background: linear-gradient(135deg, #dc2626, #991b1b);
+        border-radius: 1.5rem;
+        padding: 2rem;
+        margin: 2rem 0;
+        color: white;
+      }
+
+      .evolution-timeline {
+        background: linear-gradient(135deg, #059669, #047857);
+        border-radius: 1.5rem;
+        padding: 2rem;
+        margin: 2rem 0;
+        color: white;
+      }
+
+      .analogy-highlight {
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        border-radius: 1rem;
+        padding: 1.5rem;
+        margin: 1rem 0;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .karate-analogy {
+        background: linear-gradient(135deg, #dc2626, #991b1b);
+        border-radius: 1.5rem;
+        padding: 2rem;
+        margin: 2rem 0;
+        color: white;
+      }
+
+      .videogame-analogy {
+        background: linear-gradient(135deg, #059669, #047857);
+        border-radius: 1.5rem;
+        padding: 2rem;
+        margin: 2rem 0;
+        color: white;
+      }
+
+      .advantage-box {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        border-radius: 1rem;
+        padding: 1.5rem;
+        margin: 1rem 0;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+
+      /* Maturity Levels Styles */
+      .maturity-container {
+        background: white;
+        border-radius: 2rem;
+        padding: 3rem;
+        margin: 2rem 0;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .level-card {
+        background: white;
+        border-radius: 1.5rem;
+        padding: 2.5rem;
+        margin: 2rem 0;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        border-left: 8px solid;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        cursor: pointer;
+      }
+
+      .level-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+      }
+
+      .level-1 {
+        border-left-color: #dc2626;
+        background: linear-gradient(135deg, #fef2f2, #fee2e2);
+      }
+
+      .level-2 {
+        border-left-color: #f59e0b;
+        background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      }
+
+      .level-3 {
+        border-left-color: #3b82f6;
+        background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      }
+
+      .level-4 {
+        border-left-color: #7c3aed;
+        background: linear-gradient(135deg, #faf5ff, #e9d5ff);
+      }
+
+      .level-5 {
+        border-left-color: #059669;
+        background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+      }
+
+      .maturity-ladder {
+        background: linear-gradient(135deg, #1f2937, #374151);
+        border-radius: 2rem;
+        padding: 3rem;
+        margin: 2rem 0;
+        color: white;
+      }
+
+      .ladder-step {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 1rem;
+        padding: 1.5rem;
+        margin: 1rem 0;
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        transition: all 0.3s ease;
+      }
+
+      .ladder-step:hover {
+        background: rgba(255, 255, 255, 0.2);
+        border-color: rgba(255, 255, 255, 0.4);
+        transform: translateX(10px);
+      }
+
+      /* Discussion Styles */
+      .discussion-container {
+        background: white;
+        border-radius: 2rem;
+        padding: 3rem;
+        margin: 2rem 0;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .question-card {
+        background: white;
+        border-radius: 1.5rem;
+        padding: 2.5rem;
+        margin: 2rem 0;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        border-left: 8px solid;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        cursor: pointer;
+      }
+
+      .question-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+      }
+
+      .question-1 {
+        border-left-color: #3b82f6;
+        background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      }
+
+      .question-2 {
+        border-left-color: #dc2626;
+        background: linear-gradient(135deg, #fef2f2, #fee2e2);
+      }
+
+      .question-3 {
+        border-left-color: #059669;
+        background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+      }
+
+      .reflection-box {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        border-radius: 1.5rem;
+        padding: 2rem;
+        margin: 2rem 0;
+        color: white;
+      }
+
+      .symptoms-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin: 2rem 0;
+      }
+
+      .symptom-card {
+        background: rgba(220, 38, 38, 0.1);
+        border: 2px solid #dc2626;
+        border-radius: 1rem;
+        padding: 1.5rem;
+        transition: all 0.3s ease;
+      }
+
+      .symptom-card:hover {
+        background: rgba(220, 38, 38, 0.2);
+        transform: translateY(-5px);
+      }
+
+      @media (max-width: 768px) {
+        .grid-responsive {
+          grid-template-columns: 1fr;
+          gap: 1rem;
+        }
+
+        .history-container,
+        .representations-container,
+        .maturity-container,
+        .discussion-container {
+          padding: 2rem 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body class="min-h-screen">
+    <!-- Slide Counter -->
+    <div class="slide-counter">
+      <span id="current-slide">1</span> / <span id="total-slides">5</span>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 py-8 pb-32">
+      <header class="session-toolbar" aria-label="Navegación de la sesión 16">
+        <div class="session-toolbar-card">
+          <div class="session-toolbar-info">
+            <div class="session-toolbar-badge">16</div>
+            <div>
+              <p class="session-toolbar-kicker">Sesión 16</p>
+              <h1 class="session-toolbar-title">Origen y Estructura de CMMI</h1>
+            </div>
+          </div>
+        </div>
+      </header>
+
+<!-- Slide 1: Título -->
+      <div id="slide1" class="slide-transition fade-in">
+        <div
+          class="gradient-bg rounded-2xl p-12 text-white text-center mb-8 card-hover"
+        >
+          <div class="max-w-4xl mx-auto">
+            <div class="compass-icon compass-animation">🧭</div>
+            <h1 class="text-5xl font-bold mb-6 pulse-animation">
+              CMMI: El Mapa para la Madurez del Software
+            </h1>
+            <h2 class="text-3xl font-semibold mb-8 opacity-90">
+              De la gestión de crisis a la optimización continua
+            </h2>
+
+            <div class="highlight-box">
+              <div class="flex items-center justify-center mb-4">
+                <svg
+                  class="w-8 h-8 mr-3"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <h3 class="text-xl font-semibold">
+                  El Camino hacia la Excelencia
+                </h3>
+              </div>
+              <div class="text-lg opacity-90">
+                <p>
+                  "CMMI no es solo un modelo, es una filosofía de mejora
+                  continua"
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fuente -->
+        <div
+          class="bg-white bg-opacity-95 border-l-4 border-green-500 p-6 rounded-r-lg shadow-lg"
+        >
+          <div class="flex items-start">
+            <svg
+              class="w-6 h-6 text-green-500 mr-3 mt-1"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+            >
+              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <div>
+              <h4 class="text-lg font-semibold text-green-800 mb-2">
+                Fuente principal:
+              </h4>
+              <p class="text-green-700 leading-relaxed">
+                <strong>"CMMI® para Desarrollo, Versión 1.3"</strong> - Software
+                Engineering Institute (SEI), Carnegie Mellon University
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2: La Historia -->
+      <div id="slide2" class="slide-transition hidden">
+        <div
+          class="bg-white bg-opacity-95 rounded-2xl shadow-xl p-8 mb-8 card-hover"
+        >
+          <div class="text-center mb-8">
+            <div class="text-6xl mb-4">📚</div>
+            <h2 class="text-4xl font-bold text-gray-800 mb-4">
+              La Historia: ¿De Dónde Viene CMMI?
+            </h2>
+            <h3 class="text-2xl text-red-600 font-semibold">
+              La Necesidad de Orden en el Caos
+            </h3>
+          </div>
+
+          <!-- Container de Historia -->
+          <div class="history-container">
+            <!-- Origen -->
+            <div class="origin-story">
+              <div class="flex items-center justify-center mb-6">
+                <div class="text-4xl mr-4">🏛️</div>
+                <h3 class="text-2xl font-bold">Origen</h3>
+              </div>
+              <p class="text-xl text-center leading-relaxed opacity-95 mb-6">
+                CMMI fue creado por el
+                <strong>Software Engineering Institute (SEI)</strong> en la
+                Universidad Carnegie Mellon. No nació de la academia, sino de
+                una <strong>necesidad crítica</strong>
+                del Departamento de Defensa de los EE.UU. en la década de los
+                80.
+              </p>
+              <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                <p class="text-lg text-center opacity-90">
+                  💡 <strong>Dato clave:</strong> CMMI surgió de problemas
+                  reales, no de teorías abstractas.
+                </p>
+              </div>
+            </div>
+
+            <!-- El Problema: Triángulo de Hierro -->
+            <div class="iron-triangle">
+              <div class="flex items-center justify-center mb-6">
+                <div class="text-4xl mr-4">⚠️</div>
+                <h3 class="text-2xl font-bold">
+                  El Problema a Resolver: El "Triángulo de Hierro" Roto
+                </h3>
+              </div>
+              <p class="text-xl text-center leading-relaxed opacity-95 mb-6">
+                Los proyectos de software militar eran un
+                <strong>desastre</strong>. Sufrían crónicamente de los mismos
+                problemas:
+              </p>
+            </div>
+
+            <!-- Problemas Específicos -->
+            <div class="text-center mb-6">
+              <h3 class="text-2xl font-bold text-gray-800 mb-4">
+                Los Tres Problemas Críticos
+              </h3>
+              <p class="text-gray-600">
+                Haz clic en cada problema para explorar su impacto
+              </p>
+            </div>
+
+            <!-- Tiempo -->
+            <div
+              class="problem-card time-card"
+              onclick="highlightProblem(this)"
+            >
+              <div class="flex items-start">
+                <div
+                  class="w-20 h-20 bg-red-500 rounded-xl flex items-center justify-center mr-6 flex-shrink-0"
+                >
+                  <span class="text-white font-bold text-2xl">⏰</span>
+                </div>
+                <div class="flex-1">
+                  <h4 class="text-2xl font-bold text-red-800 mb-4">
+                    Tiempo: Retrasos Crónicos
+                  </h4>
+
+                  <div class="space-y-4">
+                    <div class="bg-red-50 rounded-lg p-4">
+                      <h5 class="font-bold text-red-800 mb-2">
+                        🎯 El Problema:
+                      </h5>
+                      <p class="text-red-700 text-lg">
+                        Se entregaban con
+                        <strong>meses o años de retraso</strong>.
+                      </p>
+                    </div>
+
+                    <div class="bg-red-100 rounded-lg p-4">
+                      <h5 class="font-bold text-red-800 mb-2">
+                        💥 El Impacto:
+                      </h5>
+                      <p class="text-red-700">
+                        Sistemas críticos de defensa llegaban
+                        <strong>obsoletos</strong> antes de ser implementados.
+                        La ventaja estratégica se perdía por la
+                        <strong>incapacidad de predecir</strong> cuándo estaría
+                        listo el software.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Costo -->
+            <div
+              class="problem-card cost-card"
+              onclick="highlightProblem(this)"
+            >
+              <div class="flex items-start">
+                <div
+                  class="w-20 h-20 bg-yellow-500 rounded-xl flex items-center justify-center mr-6 flex-shrink-0"
+                >
+                  <span class="text-white font-bold text-2xl">💰</span>
+                </div>
+                <div class="flex-1">
+                  <h4 class="text-2xl font-bold text-yellow-800 mb-4">
+                    Costo: Excesos Masivos de Presupuesto
+                  </h4>
+
+                  <div class="space-y-4">
+                    <div class="bg-yellow-50 rounded-lg p-4">
+                      <h5 class="font-bold text-yellow-800 mb-2">
+                        🎯 El Problema:
+                      </h5>
+                      <p class="text-yellow-700 text-lg">
+                        Excedían <strong>masivamente el presupuesto</strong>.
+                      </p>
+                    </div>
+
+                    <div class="bg-yellow-100 rounded-lg p-4">
+                      <h5 class="font-bold text-yellow-800 mb-2">
+                        💥 El Impacto:
+                      </h5>
+                      <p class="text-yellow-700">
+                        Proyectos que costaban <strong>2-3 veces más</strong> de
+                        lo estimado. El gobierno no podía planificar
+                        presupuestos porque no había forma de
+                        <strong>predecir el costo real</strong> del desarrollo
+                        de software.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Alcance -->
+            <div
+              class="problem-card scope-card"
+              onclick="highlightProblem(this)"
+            >
+              <div class="flex items-start">
+                <div
+                  class="w-20 h-20 bg-purple-500 rounded-xl flex items-center justify-center mr-6 flex-shrink-0"
+                >
+                  <span class="text-white font-bold text-2xl">🎯</span>
+                </div>
+                <div class="flex-1">
+                  <h4 class="text-2xl font-bold text-purple-800 mb-4">
+                    Alcance: Productos Deficientes
+                  </h4>
+
+                  <div class="space-y-4">
+                    <div class="bg-purple-50 rounded-lg p-4">
+                      <h5 class="font-bold text-purple-800 mb-2">
+                        🎯 El Problema:
+                      </h5>
+                      <p class="text-purple-700 text-lg">
+                        El producto final
+                        <strong>no cumplía con los requisitos</strong> o era de
+                        <strong>baja calidad</strong>.
+                      </p>
+                    </div>
+
+                    <div class="bg-purple-100 rounded-lg p-4">
+                      <h5 class="font-bold text-purple-800 mb-2">
+                        💥 El Impacto:
+                      </h5>
+                      <p class="text-purple-700">
+                        Software que <strong>no funcionaba</strong> en
+                        condiciones reales, sistemas que
+                        <strong>fallaban en momentos críticos</strong>, y
+                        productos que requerían
+                        <strong>costosos rediseños</strong> después de la
+                        entrega.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- La Necesidad -->
+            <div
+              class="bg-gradient-to-r from-blue-500 to-indigo-600 rounded-2xl p-8 text-white mb-8"
+            >
+              <div class="flex items-center justify-center mb-6">
+                <div class="text-4xl mr-4">🔍</div>
+                <h3 class="text-2xl font-bold">La Necesidad Crítica</h3>
+              </div>
+              <p class="text-xl text-center leading-relaxed opacity-95">
+                El gobierno de EE.UU. necesitaba desesperadamente una forma
+                <strong>objetiva</strong> de evaluar la
+                <strong>capacidad y el riesgo</strong> de las empresas a las que
+                contrataba para desarrollar software crítico.
+              </p>
+            </div>
+
+            <!-- La Evolución -->
+            <div class="evolution-timeline">
+              <div class="flex items-center justify-center mb-6">
+                <div class="text-4xl mr-4">🔄</div>
+                <h3 class="text-2xl font-bold">La Evolución</h3>
+              </div>
+              <div class="space-y-4">
+                <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                  <div class="flex items-center mb-3">
+                    <div class="text-2xl mr-3">1️⃣</div>
+                    <h4 class="font-bold text-lg">Primera Generación</h4>
+                  </div>
+                  <p class="opacity-90">
+                    El primer modelo fue el <strong>CMM</strong> (Capability
+                    Maturity Model).
+                  </p>
+                </div>
+                <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                  <div class="flex items-center mb-3">
+                    <div class="text-2xl mr-3">2️⃣</div>
+                    <h4 class="font-bold text-lg">Evolución Actual</h4>
+                  </div>
+                  <p class="opacity-90">
+                    Con el tiempo, evolucionó a
+                    <strong>CMMI</strong> (Capability Maturity Model
+                    Integration), que integra diferentes disciplinas bajo un
+                    mismo marco (Desarrollo de Software, Prestación de
+                    Servicios, Adquisición de Productos, etc.).
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Conclusión -->
+          <div
+            class="bg-gradient-to-r from-green-500 to-emerald-600 rounded-2xl p-8 text-white"
+          >
+            <div class="flex items-center justify-center mb-4">
+              <div class="text-4xl mr-4">💡</div>
+              <h3 class="text-2xl font-bold">La Lección Fundamental</h3>
+            </div>
+            <p class="text-xl text-center leading-relaxed opacity-95">
+              CMMI no es un <strong>ejercicio académico</strong>. Es una
+              respuesta práctica a problemas reales que costaron
+              <strong>miles de millones de dólares</strong> y pusieron en riesgo
+              la seguridad nacional.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3: Dos Formas de Ver la Mejora -->
+      <div id="slide3" class="slide-transition hidden">
+        <div
+          class="bg-white bg-opacity-95 rounded-2xl shadow-xl p-8 mb-8 card-hover"
+        >
+          <div class="text-center mb-8">
+            <div class="text-6xl mb-4">🔄</div>
+            <h2 class="text-4xl font-bold text-gray-800 mb-4">
+              Dos Formas de Ver la Mejora
+            </h2>
+            <h3 class="text-2xl text-indigo-600 font-semibold">
+              Representaciones: Por Etapas vs. Continua
+            </h3>
+          </div>
+
+          <!-- Introducción -->
+          <div
+            class="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-2xl p-8 text-white mb-8"
+          >
+            <div class="flex items-center justify-center mb-6">
+              <div class="text-4xl mr-4">🎯</div>
+              <h3 class="text-2xl font-bold">
+                Flexibilidad en la Implementación
+              </h3>
+            </div>
+            <p class="text-xl text-center leading-relaxed opacity-95">
+              CMMI ofrece dos <strong>"sabores"</strong> o formas de implementar
+              la mejora, dependiendo de los
+              <strong>objetivos de la organización</strong>.
+            </p>
+          </div>
+
+          <!-- Container de Representaciones -->
+          <div class="representations-container">
+            <div class="text-center mb-8">
+              <h3 class="text-3xl font-bold text-gray-800 mb-4">
+                Dos Enfoques, Dos Filosofías
+              </h3>
+              <p class="text-gray-600">
+                Haz clic en cada representación para explorar su enfoque
+              </p>
+            </div>
+
+            <!-- Por Etapas (Staged) -->
+            <div
+              class="representation-card staged-card"
+              onclick="highlightRepresentation(this)"
+            >
+              <div class="text-center mb-6">
+                <div class="text-4xl mb-4">🥋</div>
+                <h4 class="text-3xl font-bold text-red-800 mb-2">
+                  Por Etapas (Staged)
+                </h4>
+                <p class="text-xl text-red-700 font-semibold">
+                  El Enfoque Holístico
+                </p>
+              </div>
+
+              <div class="space-y-6">
+                <div class="bg-red-50 rounded-lg p-6">
+                  <h5 class="font-bold text-red-800 text-xl mb-4">
+                    🎯 ¿Cómo Funciona?
+                  </h5>
+                  <p class="text-red-700 text-lg leading-relaxed">
+                    La organización entera se enfoca en alcanzar un
+                    <strong>nivel de madurez general</strong> (del 1 al 5).
+                    <strong>Todas las áreas de proceso</strong> de un nivel
+                    deben ser dominadas antes de pasar al siguiente.
+                  </p>
+                </div>
+
+                <!-- Analogía del Karate -->
+                <div class="karate-analogy">
+                  <div class="flex items-center justify-center mb-6">
+                    <div class="text-4xl mr-4">🥋</div>
+                    <h5 class="text-2xl font-bold">
+                      Analogía: Obtener cinturones en Karate
+                    </h5>
+                  </div>
+                  <p
+                    class="text-xl text-center leading-relaxed opacity-95 mb-6"
+                  >
+                    No puedes ser <strong>cinturón negro (Nivel 5)</strong> sin
+                    antes haber dominado las habilidades de los cinturones
+                    blanco, amarillo, verde y marrón
+                    <strong>(Niveles 1-4)</strong>.
+                  </p>
+                  <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                    <div class="analogy-highlight text-center">
+                      <div class="text-2xl mb-2">⚪</div>
+                      <p class="text-sm font-bold">Nivel 1</p>
+                      <p class="text-xs opacity-80">Inicial</p>
+                    </div>
+                    <div class="analogy-highlight text-center">
+                      <div class="text-2xl mb-2">🟡</div>
+                      <p class="text-sm font-bold">Nivel 2</p>
+                      <p class="text-xs opacity-80">Gestionado</p>
+                    </div>
+                    <div class="analogy-highlight text-center">
+                      <div class="text-2xl mb-2">🟢</div>
+                      <p class="text-sm font-bold">Nivel 3</p>
+                      <p class="text-xs opacity-80">Definido</p>
+                    </div>
+                    <div class="analogy-highlight text-center">
+                      <div class="text-2xl mb-2">🟤</div>
+                      <p class="text-sm font-bold">Nivel 4</p>
+                      <p class="text-xs opacity-80">Cuantitativo</p>
+                    </div>
+                    <div class="analogy-highlight text-center">
+                      <div class="text-2xl mb-2">⚫</div>
+                      <p class="text-sm font-bold">Nivel 5</p>
+                      <p class="text-xs opacity-80">Optimizado</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bg-red-100 rounded-lg p-6">
+                  <div class="flex items-center mb-4">
+                    <div class="text-2xl mr-3">✅</div>
+                    <h5 class="font-bold text-red-800 text-xl">
+                      Ventaja Principal
+                    </h5>
+                  </div>
+                  <p class="text-red-700 text-lg">
+                    <strong>Fácil de comunicar al mercado.</strong> Decir "Somos
+                    una empresa Nivel 3" es un indicador claro y potente de la
+                    <strong>madurez general</strong> de la organización.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Continua (Continuous) -->
+            <div
+              class="representation-card continuous-card"
+              onclick="highlightRepresentation(this)"
+            >
+              <div class="text-center mb-6">
+                <div class="text-4xl mb-4">🎮</div>
+                <h4 class="text-3xl font-bold text-green-800 mb-2">
+                  Continua (Continuous)
+                </h4>
+                <p class="text-xl text-green-700 font-semibold">
+                  El Enfoque Especializado
+                </p>
+              </div>
+
+              <div class="space-y-6">
+                <div class="bg-green-50 rounded-lg p-6">
+                  <h5 class="font-bold text-green-800 text-xl mb-4">
+                    🎯 ¿Cómo Funciona?
+                  </h5>
+                  <p class="text-green-700 text-lg leading-relaxed">
+                    Cada <strong>Área de Proceso (PA)</strong>, como "Gestión de
+                    Requisitos" o "Verificación", tiene su propio
+                    <strong>nivel de capacidad</strong> (del 0 al 3),
+                    <strong>independientemente de las demás</strong>.
+                  </p>
+                </div>
+
+                <!-- Analogía del Videojuego -->
+                <div class="videogame-analogy">
+                  <div class="flex items-center justify-center mb-6">
+                    <div class="text-4xl mr-4">🎮</div>
+                    <h5 class="text-2xl font-bold">
+                      Analogía: Mejorar habilidades en un videojuego
+                    </h5>
+                  </div>
+                  <p
+                    class="text-xl text-center leading-relaxed opacity-95 mb-6"
+                  >
+                    Puedes ser <strong>Nivel 3 (experto)</strong> en "puntería"
+                    (Verificación) porque es crítico para tu rol, pero ser
+                    <strong>Nivel 1 (novato)</strong> en "gestión de inventario"
+                    (Gestión de la Configuración).
+                  </p>
+                  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="analogy-highlight text-center">
+                      <div class="text-3xl mb-3">🎯</div>
+                      <h6 class="font-bold text-lg mb-2">Puntería</h6>
+                      <p class="text-sm opacity-80">Nivel 3 - Experto</p>
+                      <p class="text-xs opacity-70">(Verificación)</p>
+                    </div>
+                    <div class="analogy-highlight text-center">
+                      <div class="text-3xl mb-3">🏃</div>
+                      <h6 class="font-bold text-lg mb-2">Velocidad</h6>
+                      <p class="text-sm opacity-80">Nivel 2 - Intermedio</p>
+                      <p class="text-xs opacity-70">(Gestión de Proyectos)</p>
+                    </div>
+                    <div class="analogy-highlight text-center">
+                      <div class="text-3xl mb-3">🎒</div>
+                      <h6 class="font-bold text-lg mb-2">Inventario</h6>
+                      <p class="text-sm opacity-80">Nivel 1 - Novato</p>
+                      <p class="text-xs opacity-70">
+                        (Gestión de Configuración)
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bg-green-100 rounded-lg p-6">
+                  <div class="flex items-center mb-4">
+                    <div class="text-2xl mr-3">✅</div>
+                    <h5 class="font-bold text-green-800 text-xl">
+                      Ventaja Principal
+                    </h5>
+                  </div>
+                  <p class="text-green-700 text-lg">
+                    <strong>Flexible.</strong> Permite a la organización enfocar
+                    sus recursos en mejorar los procesos que
+                    <strong>más le duelen</strong> o que le darán un
+                    <strong>mayor retorno de inversión</strong>, sin tener que
+                    mejorar todo al mismo tiempo.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Comparación Final -->
+          <div
+            class="bg-gradient-to-r from-gray-700 to-gray-900 rounded-2xl p-8 text-white"
+          >
+            <div class="flex items-center justify-center mb-6">
+              <div class="text-4xl mr-4">⚖️</div>
+              <h3 class="text-2xl font-bold">¿Cuál Elegir?</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="advantage-box">
+                <div class="text-center">
+                  <div class="text-3xl mb-3">🏢</div>
+                  <h4 class="font-bold text-lg mb-3">
+                    Elige "Por Etapas" si...
+                  </h4>
+                  <ul class="text-sm space-y-2 opacity-90">
+                    <li>
+                      • Necesitas <strong>credibilidad en el mercado</strong>
+                    </li>
+                    <li>
+                      • Quieres <strong>mejora organizacional completa</strong>
+                    </li>
+                    <li>
+                      • Tienes <strong>recursos para mejorar todo</strong>
+                    </li>
+                    <li>• Buscas <strong>certificación oficial</strong></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="advantage-box">
+                <div class="text-center">
+                  <div class="text-3xl mb-3">🎯</div>
+                  <h4 class="font-bold text-lg mb-3">Elige "Continua" si...</h4>
+                  <ul class="text-sm space-y-2 opacity-90">
+                    <li>
+                      • Tienes <strong>problemas específicos</strong> que
+                      resolver
+                    </li>
+                    <li>• Recursos <strong>limitados</strong> para mejora</li>
+                    <li>
+                      • Quieres <strong>resultados rápidos</strong> en áreas
+                      críticas
+                    </li>
+                    <li>
+                      • Prefieres <strong>flexibilidad</strong> en la
+                      implementación
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="text-center mt-6">
+              <p class="text-xl opacity-95">
+                Ambos enfoques llevan al mismo destino:
+                <strong>organizaciones más maduras y efectivas</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 4: Los 5 Niveles de Madurez -->
+      <div id="slide4" class="slide-transition hidden">
+        <div
+          class="bg-white bg-opacity-95 rounded-2xl shadow-xl p-8 mb-8 card-hover"
+        >
+          <div class="text-center mb-8">
+            <div class="text-6xl mb-4">🏔️</div>
+            <h2 class="text-4xl font-bold text-gray-800 mb-4">
+              Los 5 Niveles de Madurez
+            </h2>
+            <h3 class="text-2xl text-indigo-600 font-semibold">
+              El Camino a la Excelencia (Visión por Etapas)
+            </h3>
+          </div>
+
+          <!-- Introducción -->
+          <div
+            class="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-2xl p-8 text-white mb-8"
+          >
+            <div class="flex items-center justify-center mb-6">
+              <div class="text-4xl mr-4">🎯</div>
+              <h3 class="text-2xl font-bold">La Escalera de la Madurez</h3>
+            </div>
+            <p class="text-xl text-center leading-relaxed opacity-95">
+              Cada nivel representa un <strong>salto cualitativo</strong> en la
+              capacidad de la organización para entregar software de manera
+              <strong>predecible, controlada y optimizada</strong>.
+            </p>
+          </div>
+
+          <!-- Container de Niveles -->
+          <div class="maturity-container">
+            <div class="text-center mb-8">
+              <h3 class="text-3xl font-bold text-gray-800 mb-4">
+                Del Caos a la Excelencia
+              </h3>
+              <p class="text-gray-600">
+                Haz clic en cada nivel para explorar sus características
+              </p>
+            </div>
+
+            <!-- Nivel 1: Inicial -->
+            <div class="level-card level-1" onclick="highlightLevel(this)">
+              <div class="flex items-start">
+                <div
+                  class="w-20 h-20 bg-red-500 rounded-xl flex items-center justify-center mr-6 flex-shrink-0"
+                >
+                  <span class="text-white font-bold text-2xl">1️⃣</span>
+                </div>
+                <div class="flex-1">
+                  <h4 class="text-3xl font-bold text-red-800 mb-4">
+                    Nivel 1: Inicial
+                  </h4>
+                  <div class="text-xl text-red-700 font-semibold mb-4">
+                    🔥 "Apagar Incendios"
+                  </div>
+
+                  <div class="space-y-4">
+                    <div class="bg-red-50 rounded-lg p-4">
+                      <h5 class="font-bold text-red-800 mb-2">🎯 Proceso:</h5>
+                      <p class="text-red-700 text-lg">
+                        <strong>Impredecible y reactivo.</strong> No hay
+                        procesos estables. El trabajo se saca adelante por el
+                        <strong>esfuerzo heroico de individuos</strong>. Apagar
+                        incendios es el día a día.
+                      </p>
+                    </div>
+
+                    <div class="bg-red-100 rounded-lg p-4">
+                      <h5 class="font-bold text-red-800 mb-2">
+                        💥 Características Típicas:
+                      </h5>
+                      <ul class="text-red-700 space-y-2">
+                        <li>
+                          • <strong>Crisis constante:</strong> "Todo es urgente"
+                        </li>
+                        <li>
+                          • <strong>Dependencia de héroes:</strong> Si Juan se
+                          va, el proyecto colapsa
+                        </li>
+                        <li>
+                          • <strong>Fechas imposibles:</strong> Promesas sin
+                          base en la realidad
+                        </li>
+                        <li>
+                          • <strong>Calidad impredecible:</strong> A veces
+                          funciona, a veces no
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Nivel 2: Gestionado -->
+            <div class="level-card level-2" onclick="highlightLevel(this)">
+              <div class="flex items-start">
+                <div
+                  class="w-20 h-20 bg-yellow-500 rounded-xl flex items-center justify-center mr-6 flex-shrink-0"
+                >
+                  <span class="text-white font-bold text-2xl">2️⃣</span>
+                </div>
+                <div class="flex-1">
+                  <h4 class="text-3xl font-bold text-yellow-800 mb-4">
+                    Nivel 2: Gestionado
+                  </h4>
+                  <div class="text-xl text-yellow-700 font-semibold mb-4">
+                    📋 "Disciplina Básica"
+                  </div>
+
+                  <div class="space-y-4">
+                    <div class="bg-yellow-50 rounded-lg p-4">
+                      <h5 class="font-bold text-yellow-800 mb-2">
+                        🎯 Proceso:
+                      </h5>
+                      <p class="text-yellow-700 text-lg">
+                        Se aplican
+                        <strong
+                          >prácticas básicas de gestión a nivel de
+                          proyecto</strong
+                        >. Se planifica el trabajo, se miden los resultados, se
+                        gestionan los requisitos y se controlan los compromisos.
+                        <strong>El proyecto deja de ser caótico.</strong>
+                      </p>
+                    </div>
+
+                    <div class="bg-yellow-100 rounded-lg p-4">
+                      <h5 class="font-bold text-yellow-800 mb-2">
+                        ✅ Logros Clave:
+                      </h5>
+                      <ul class="text-yellow-700 space-y-2">
+                        <li>
+                          •
+                          <strong>Planificación realista:</strong> Estimaciones
+                          basadas en datos históricos
+                        </li>
+                        <li>
+                          • <strong>Control de cambios:</strong> Los requisitos
+                          no cambian cada día
+                        </li>
+                        <li>
+                          • <strong>Seguimiento del progreso:</strong> Sabemos
+                          dónde estamos
+                        </li>
+                        <li>
+                          • <strong>Gestión de proveedores:</strong> Contratos y
+                          acuerdos claros
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Nivel 3: Definido -->
+            <div class="level-card level-3" onclick="highlightLevel(this)">
+              <div class="flex items-start">
+                <div
+                  class="w-20 h-20 bg-blue-500 rounded-xl flex items-center justify-center mr-6 flex-shrink-0"
+                >
+                  <span class="text-white font-bold text-2xl">3️⃣</span>
+                </div>
+                <div class="flex-1">
+                  <h4 class="text-3xl font-bold text-blue-800 mb-4">
+                    Nivel 3: Definido
+                  </h4>
+                  <div class="text-xl text-blue-700 font-semibold mb-4">
+                    📚 "Estandarización"
+                  </div>
+
+                  <div class="space-y-4">
+                    <div class="bg-blue-50 rounded-lg p-4">
+                      <h5 class="font-bold text-blue-800 mb-2">🎯 Proceso:</h5>
+                      <p class="text-blue-700 text-lg">
+                        Los procesos se
+                        <strong
+                          >estandarizan y documentan a nivel de
+                          organización</strong
+                        >. Se crea una
+                        <strong>"forma estándar de hacer las cosas"</strong>
+                        (plantillas, guías, etc.) que todos los proyectos deben
+                        adaptar a sus necesidades.
+                        <strong>La calidad se vuelve consistente.</strong>
+                      </p>
+                    </div>
+
+                    <div class="bg-blue-100 rounded-lg p-4">
+                      <h5 class="font-bold text-blue-800 mb-2">
+                        🏗️ Características:
+                      </h5>
+                      <ul class="text-blue-700 space-y-2">
+                        <li>
+                          • <strong>Procesos organizacionales:</strong> Todos
+                          los equipos siguen el mismo marco
+                        </li>
+                        <li>
+                          • <strong>Formación sistemática:</strong> Los nuevos
+                          aprenden "la forma correcta"
+                        </li>
+                        <li>
+                          • <strong>Revisiones por pares:</strong> El código se
+                          revisa antes de integrarse
+                        </li>
+                        <li>
+                          • <strong>Gestión integrada:</strong> Ingeniería y
+                          gestión trabajan coordinadamente
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Nivel 4: Cuantitativamente Gestionado -->
+            <div class="level-card level-4" onclick="highlightLevel(this)">
+              <div class="flex items-start">
+                <div
+                  class="w-20 h-20 bg-purple-500 rounded-xl flex items-center justify-center mr-6 flex-shrink-0"
+                >
+                  <span class="text-white font-bold text-2xl">4️⃣</span>
+                </div>
+                <div class="flex-1">
+                  <h4 class="text-3xl font-bold text-purple-800 mb-4">
+                    Nivel 4: Cuantitativamente Gestionado
+                  </h4>
+                  <div class="text-xl text-purple-700 font-semibold mb-4">
+                    📊 "Decisiones Basadas en Datos"
+                  </div>
+
+                  <div class="space-y-4">
+                    <div class="bg-purple-50 rounded-lg p-4">
+                      <h5 class="font-bold text-purple-800 mb-2">
+                        🎯 Proceso:
+                      </h5>
+                      <p class="text-purple-700 text-lg">
+                        La organización
+                        <strong
+                          >controla sus procesos usando medición y análisis
+                          estadístico</strong
+                        >. Se establecen
+                        <strong>objetivos cuantitativos de calidad</strong>
+                        (ej. "reducir los defectos en un 15%") y las decisiones
+                        se basan en
+                        <strong>datos, no en intuición</strong>.
+                      </p>
+                    </div>
+
+                    <div class="bg-purple-100 rounded-lg p-4">
+                      <h5 class="font-bold text-purple-800 mb-2">
+                        📈 Capacidades:
+                      </h5>
+                      <ul class="text-purple-700 space-y-2">
+                        <li>
+                          • <strong>Métricas predictivas:</strong> "Con 95% de
+                          confianza, entregaremos el 15 de marzo"
+                        </li>
+                        <li>
+                          • <strong>Control estadístico:</strong> Los procesos
+                          están bajo control estadístico
+                        </li>
+                        <li>
+                          • <strong>Objetivos cuantitativos:</strong> Metas
+                          numéricas específicas y medibles
+                        </li>
+                        <li>
+                          • <strong>Análisis de causas:</strong> Identificación
+                          científica de problemas
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Nivel 5: En Optimización -->
+            <div class="level-card level-5" onclick="highlightLevel(this)">
+              <div class="flex items-start">
+                <div
+                  class="w-20 h-20 bg-green-500 rounded-xl flex items-center justify-center mr-6 flex-shrink-0"
+                >
+                  <span class="text-white font-bold text-2xl">5️⃣</span>
+                </div>
+                <div class="flex-1">
+                  <h4 class="text-3xl font-bold text-green-800 mb-4">
+                    Nivel 5: En Optimización
+                  </h4>
+                  <div class="text-xl text-green-700 font-semibold mb-4">
+                    🚀 "Mejora Continua Proactiva"
+                  </div>
+
+                  <div class="space-y-4">
+                    <div class="bg-green-50 rounded-lg p-4">
+                      <h5 class="font-bold text-green-800 mb-2">🎯 Proceso:</h5>
+                      <p class="text-green-700 text-lg">
+                        La organización se enfoca en la
+                        <strong>mejora continua proactiva</strong>. No solo
+                        sigue sus procesos, sino que busca constantemente formas
+                        <strong>innovadoras de optimizarlos</strong>, analizando
+                        las causas raíz de los defectos y probando
+                        <strong>nuevas tecnologías y métodos</strong>.
+                      </p>
+                    </div>
+
+                    <div class="bg-green-100 rounded-lg p-4">
+                      <h5 class="font-bold text-green-800 mb-2">
+                        🌟 Excelencia:
+                      </h5>
+                      <ul class="text-green-700 space-y-2">
+                        <li>
+                          •
+                          <strong>Innovación sistemática:</strong>
+                          Experimentación controlada con nuevas prácticas
+                        </li>
+                        <li>
+                          • <strong>Prevención de defectos:</strong> Se eliminan
+                          las causas, no solo los síntomas
+                        </li>
+                        <li>
+                          • <strong>Análisis causal:</strong> Investigación
+                          profunda de problemas recurrentes
+                        </li>
+                        <li>
+                          • <strong>Transferencia de mejoras:</strong> Las
+                          innovaciones se extienden a toda la organización
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- La Escalera Visual -->
+          <div class="maturity-ladder">
+            <div class="flex items-center justify-center mb-6">
+              <div class="text-4xl mr-4">🏔️</div>
+              <h3 class="text-2xl font-bold">La Escalera de la Madurez</h3>
+            </div>
+
+            <div class="space-y-4">
+              <div class="ladder-step">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center">
+                    <div class="text-3xl mr-4">🚀</div>
+                    <div>
+                      <h4 class="font-bold text-lg">
+                        Nivel 5: En Optimización
+                      </h4>
+                      <p class="text-sm opacity-80">
+                        Mejora continua e innovación
+                      </p>
+                    </div>
+                  </div>
+                  <div class="text-green-400 font-bold">EXCELENCIA</div>
+                </div>
+              </div>
+
+              <div class="ladder-step">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center">
+                    <div class="text-3xl mr-4">📊</div>
+                    <div>
+                      <h4 class="font-bold text-lg">
+                        Nivel 4: Cuantitativamente Gestionado
+                      </h4>
+                      <p class="text-sm opacity-80">
+                        Control estadístico y predictibilidad
+                      </p>
+                    </div>
+                  </div>
+                  <div class="text-purple-400 font-bold">PREDICTIBLE</div>
+                </div>
+              </div>
+
+              <div class="ladder-step">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center">
+                    <div class="text-3xl mr-4">📚</div>
+                    <div>
+                      <h4 class="font-bold text-lg">Nivel 3: Definido</h4>
+                      <p class="text-sm opacity-80">
+                        Procesos estandarizados y consistentes
+                      </p>
+                    </div>
+                  </div>
+                  <div class="text-blue-400 font-bold">CONSISTENTE</div>
+                </div>
+              </div>
+
+              <div class="ladder-step">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center">
+                    <div class="text-3xl mr-4">📋</div>
+                    <div>
+                      <h4 class="font-bold text-lg">Nivel 2: Gestionado</h4>
+                      <p class="text-sm opacity-80">
+                        Disciplina básica de proyecto
+                      </p>
+                    </div>
+                  </div>
+                  <div class="text-yellow-400 font-bold">DISCIPLINADO</div>
+                </div>
+              </div>
+
+              <div class="ladder-step">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center">
+                    <div class="text-3xl mr-4">🔥</div>
+                    <div>
+                      <h4 class="font-bold text-lg">Nivel 1: Inicial</h4>
+                      <p class="text-sm opacity-80">
+                        Caótico y dependiente de héroes
+                      </p>
+                    </div>
+                  </div>
+                  <div class="text-red-400 font-bold">CAÓTICO</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="text-center mt-8">
+              <p class="text-xl opacity-95">
+                Cada nivel es un <strong>prerequisito</strong> para el
+                siguiente. No puedes saltar escalones sin construir bases
+                sólidas.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 5: Discusión Abierta -->
+      <div id="slide5" class="slide-transition hidden">
+        <div
+          class="bg-white bg-opacity-95 rounded-2xl shadow-xl p-8 mb-8 card-hover"
+        >
+          <div class="text-center mb-8">
+            <div class="text-6xl mb-4">💬</div>
+            <h2 class="text-4xl font-bold text-gray-800 mb-4">
+              Discusión Abierta
+            </h2>
+            <h3 class="text-2xl text-indigo-600 font-semibold">
+              Reflexionando sobre Nuestra Realidad (15 min)
+            </h3>
+          </div>
+
+          <!-- Introducción -->
+          <div class="reflection-box">
+            <div class="flex items-center justify-center mb-6">
+              <div class="text-4xl mr-4">🤔</div>
+              <h3 class="text-2xl font-bold">Momento de Reflexión</h3>
+            </div>
+            <p class="text-xl text-center leading-relaxed opacity-95">
+              Ahora que conocemos los niveles de CMMI, es momento de
+              <strong>conectar la teoría con la realidad</strong>. Reflexionemos
+              sobre nuestras experiencias y observaciones del mundo del
+              desarrollo de software.
+            </p>
+          </div>
+
+          <!-- Container de Preguntas -->
+          <div class="discussion-container">
+            <div class="text-center mb-8">
+              <h3 class="text-3xl font-bold text-gray-800 mb-4">
+                Preguntas para el Debate
+              </h3>
+              <p class="text-gray-600">
+                Haz clic en cada pregunta para explorar y reflexionar
+              </p>
+            </div>
+
+            <!-- Pregunta 1 -->
+            <div
+              class="question-card question-1"
+              onclick="highlightQuestion(this)"
+            >
+              <div class="flex items-start">
+                <div
+                  class="w-16 h-16 bg-blue-500 rounded-xl flex items-center justify-center mr-6 flex-shrink-0"
+                >
+                  <span class="text-white font-bold text-xl">1️⃣</span>
+                </div>
+                <div class="flex-1">
+                  <h4 class="text-2xl font-bold text-blue-800 mb-4">
+                    Evaluación de la Realidad
+                  </h4>
+
+                  <div class="space-y-4">
+                    <div class="bg-blue-50 rounded-lg p-4">
+                      <h5 class="font-bold text-blue-800 mb-3">🎯 Pregunta:</h5>
+                      <p class="text-blue-700 text-lg leading-relaxed">
+                        Basado en sus experiencias laborales, de prácticas o
+                        proyectos académicos,
+                        <strong
+                          >¿en qué nivel de madurez creen que se encuentran la
+                          mayoría de las empresas de software que
+                          conocen?</strong
+                        >
+                      </p>
+                    </div>
+
+                    <div class="bg-blue-100 rounded-lg p-4">
+                      <h5 class="font-bold text-blue-800 mb-3">
+                        💭 Para reflexionar:
+                      </h5>
+                      <ul class="text-blue-700 space-y-2">
+                        <li>
+                          • ¿Qué evidencias has observado que te hacen pensar en
+                          ese nivel?
+                        </li>
+                        <li>
+                          • ¿Hay diferencias entre empresas grandes y pequeñas?
+                        </li>
+                        <li>• ¿Qué sectores parecen más maduros que otros?</li>
+                        <li>
+                          • ¿Has visto organizaciones que claramente están en
+                          Nivel 1?
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pregunta 2 -->
+            <div
+              class="question-card question-2"
+              onclick="highlightQuestion(this)"
+            >
+              <div class="flex items-start">
+                <div
+                  class="w-16 h-16 bg-red-500 rounded-xl flex items-center justify-center mr-6 flex-shrink-0"
+                >
+                  <span class="text-white font-bold text-xl">2️⃣</span>
+                </div>
+                <div class="flex-1">
+                  <h4 class="text-2xl font-bold text-red-800 mb-4">
+                    Síntomas del Nivel 1
+                  </h4>
+
+                  <div class="space-y-4">
+                    <div class="bg-red-50 rounded-lg p-4">
+                      <h5 class="font-bold text-red-800 mb-3">🎯 Pregunta:</h5>
+                      <p class="text-red-700 text-lg leading-relaxed">
+                        <strong
+                          >¿Cuáles son los "síntomas" típicos de una
+                          organización que opera en Nivel 1?</strong
+                        >
+                        (Pensemos en el estrés, las fechas de entrega, la
+                        calidad final).
+                      </p>
+                    </div>
+
+                    <div class="bg-red-100 rounded-lg p-4">
+                      <h5 class="font-bold text-red-800 mb-3">
+                        🔍 Síntomas Comunes del Nivel 1:
+                      </h5>
+                      <div class="symptoms-grid">
+                        <div class="symptom-card">
+                          <div class="text-2xl mb-2">😰</div>
+                          <h6 class="font-bold mb-2">Estrés Crónico</h6>
+                          <p class="text-sm">
+                            Burnout, rotación alta, "siempre en crisis"
+                          </p>
+                        </div>
+                        <div class="symptom-card">
+                          <div class="text-2xl mb-2">⏰</div>
+                          <h6 class="font-bold mb-2">Fechas Irreales</h6>
+                          <p class="text-sm">
+                            "Lo necesito para ayer", estimaciones sin base
+                          </p>
+                        </div>
+                        <div class="symptom-card">
+                          <div class="text-2xl mb-2">🦸</div>
+                          <h6 class="font-bold mb-2">Dependencia de Héroes</h6>
+                          <p class="text-sm">
+                            Una persona clave mantiene todo funcionando
+                          </p>
+                        </div>
+                        <div class="symptom-card">
+                          <div class="text-2xl mb-2">🎲</div>
+                          <h6 class="font-bold mb-2">Calidad Impredecible</h6>
+                          <p class="text-sm">
+                            A veces funciona bien, a veces es un desastre
+                          </p>
+                        </div>
+                        <div class="symptom-card">
+                          <div class="text-2xl mb-2">🔄</div>
+                          <h6 class="font-bold mb-2">Rehacer Constante</h6>
+                          <p class="text-sm">"Mejor empezamos de nuevo"</p>
+                        </div>
+                        <div class="symptom-card">
+                          <div class="text-2xl mb-2">📞</div>
+                          <h6 class="font-bold mb-2">Comunicación Caótica</h6>
+                          <p class="text-sm">
+                            Información contradictoria, rumores
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="bg-red-200 rounded-lg p-4">
+                      <h5 class="font-bold text-red-800 mb-3">
+                        💬 Para discutir:
+                      </h5>
+                      <ul class="text-red-700 space-y-2">
+                        <li>• ¿Han experimentado alguno de estos síntomas?</li>
+                        <li>• ¿Cuál creen que es el síntoma más dañino?</li>
+                        <li>
+                          • ¿Qué impacto tiene esto en los desarrolladores?
+                        </li>
+                        <li>• ¿Y en los clientes o usuarios finales?</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pregunta 3 -->
+            <div
+              class="question-card question-3"
+              onclick="highlightQuestion(this)"
+            >
+              <div class="flex items-start">
+                <div
+                  class="w-16 h-16 bg-green-500 rounded-xl flex items-center justify-center mr-6 flex-shrink-0"
+                >
+                  <span class="text-white font-bold text-xl">3️⃣</span>
+                </div>
+                <div class="flex-1">
+                  <h4 class="text-2xl font-bold text-green-800 mb-4">
+                    El Primer Paso hacia la Mejora
+                  </h4>
+
+                  <div class="space-y-4">
+                    <div class="bg-green-50 rounded-lg p-4">
+                      <h5 class="font-bold text-green-800 mb-3">
+                        🎯 Pregunta:
+                      </h5>
+                      <p class="text-green-700 text-lg leading-relaxed">
+                        <strong
+                          >¿Qué pequeño cambio o práctica creen que podría
+                          ayudar a una organización a empezar a moverse del
+                          Nivel 1 al Nivel 2?</strong
+                        >
+                      </p>
+                    </div>
+
+                    <div class="bg-green-100 rounded-lg p-4">
+                      <h5 class="font-bold text-green-800 mb-3">
+                        💡 Ideas para considerar:
+                      </h5>
+                      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div
+                          class="bg-white rounded-lg p-4 border-l-4 border-green-500"
+                        >
+                          <h6 class="font-bold text-green-800 mb-2">
+                            📋 Planificación Básica
+                          </h6>
+                          <p class="text-green-700 text-sm">
+                            Empezar a estimar tareas y hacer planes simples,
+                            aunque no sean perfectos.
+                          </p>
+                        </div>
+                        <div
+                          class="bg-white rounded-lg p-4 border-l-4 border-green-500"
+                        >
+                          <h6 class="font-bold text-green-800 mb-2">
+                            📝 Documentar Requisitos
+                          </h6>
+                          <p class="text-green-700 text-sm">
+                            Escribir lo que realmente quiere el cliente antes de
+                            empezar a programar.
+                          </p>
+                        </div>
+                        <div
+                          class="bg-white rounded-lg p-4 border-l-4 border-green-500"
+                        >
+                          <h6 class="font-bold text-green-800 mb-2">
+                            🔄 Reuniones Regulares
+                          </h6>
+                          <p class="text-green-700 text-sm">
+                            Establecer check-ins semanales para ver el progreso
+                            real vs. el planeado.
+                          </p>
+                        </div>
+                        <div
+                          class="bg-white rounded-lg p-4 border-l-4 border-green-500"
+                        >
+                          <h6 class="font-bold text-green-800 mb-2">
+                            📊 Métricas Simples
+                          </h6>
+                          <p class="text-green-700 text-sm">
+                            Empezar a medir cosas básicas: bugs encontrados,
+                            tiempo real vs. estimado.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="bg-green-200 rounded-lg p-4">
+                      <h5 class="font-bold text-green-800 mb-3">
+                        💬 Para discutir:
+                      </h5>
+                      <ul class="text-green-700 space-y-2">
+                        <li>
+                          • ¿Cuál de estos cambios sería más fácil de
+                          implementar?
+                        </li>
+                        <li>• ¿Cuál tendría mayor impacto inmediato?</li>
+                        <li>• ¿Qué resistencias podrían encontrar?</li>
+                        <li>
+                          • ¿Han visto organizaciones hacer estos cambios
+                          exitosamente?
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Conclusión de la Discusión -->
+          <div
+            class="bg-gradient-to-r from-gray-700 to-gray-900 rounded-2xl p-8 text-white"
+          >
+            <div class="flex items-center justify-center mb-6">
+              <div class="text-4xl mr-4">🎯</div>
+              <h3 class="text-2xl font-bold">Reflexión Final</h3>
+            </div>
+
+            <div class="text-center">
+              <p class="text-xl opacity-95 mb-6">
+                CMMI no es solo un modelo teórico. Es un
+                <strong>espejo</strong> que nos ayuda a ver dónde estamos y un
+                <strong>mapa</strong> que nos muestra hacia dónde podemos ir.
+              </p>
+
+              <div class="bg-white bg-opacity-10 rounded-lg p-6">
+                <p class="text-lg opacity-90">
+                  💡 <strong>Recuerden:</strong> El objetivo no es alcanzar el
+                  Nivel 5 de inmediato. El objetivo es
+                  <strong>mejorar continuamente</strong>, paso a paso,
+                  construyendo bases sólidas para un desarrollo de software más
+                  predecible y de mayor calidad.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      let currentSlide = 1;
+      const totalSlides = 5;
+
+      function updateSlideCounter() {
+        document.getElementById("current-slide").textContent = currentSlide;
+        document.getElementById("total-slides").textContent = totalSlides;
+      }
+
+      function showSlide(slideNumber) {
+        // Hide all slides
+        for (let i = 1; i <= totalSlides; i++) {
+          document.getElementById("slide" + i).classList.add("hidden");
+        }
+
+        // Show selected slide
+        document
+          .getElementById("slide" + slideNumber)
+          .classList.remove("hidden");
+
+        currentSlide = slideNumber;
+        updateSlideCounter();
+        updateNavigationButtons();
+
+        // Auto-scroll to top when changing slides
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        });
+      }
+
+      function updateNavigationButtons() {
+        const navigation = document.querySelector(".navigation");
+        if (!navigation) {
+          return;
+        }
+
+        const prevButton = navigation.querySelector("button:first-child");
+        const nextButton = navigation.querySelector("button:last-child");
+
+        if (prevButton) {
+          prevButton.disabled = currentSlide === 1;
+        }
+        if (nextButton) {
+          nextButton.disabled = currentSlide === totalSlides;
+        }
+      }
+
+      function previousSlide() {
+        if (currentSlide > 1) {
+          showSlide(currentSlide - 1);
+        }
+      }
+
+      function nextSlide() {
+        if (currentSlide < totalSlides) {
+          showSlide(currentSlide + 1);
+        }
+      }
+
+      function resetAll() {
+        showSlide(1);
+      }
+
+      function highlightProblem(element) {
+        // Remove highlight from all problem cards
+        const cards = document.querySelectorAll(".problem-card");
+        cards.forEach((card) => {
+          card.style.transform = "translateY(0) scale(1)";
+          card.style.boxShadow = "0 8px 25px rgba(0, 0, 0, 0.1)";
+        });
+
+        // Highlight the clicked card
+        element.style.transform = "translateY(-8px) scale(1.02)";
+        element.style.boxShadow = "0 15px 40px rgba(0, 0, 0, 0.2)";
+
+        // Add a subtle pulse effect
+        element.style.animation = "none";
+        setTimeout(() => {
+          element.style.animation = "pulse 1s ease-in-out";
+        }, 10);
+      }
+
+      function highlightRepresentation(element) {
+        // Remove highlight from all representation cards
+        const representationCards = document.querySelectorAll(
+          ".representation-card"
+        );
+        representationCards.forEach((card) => {
+          card.style.transform = "translateY(0) scale(1)";
+          card.style.boxShadow = "0 8px 25px rgba(0, 0, 0, 0.1)";
+        });
+
+        // Highlight the clicked card
+        element.style.transform = "translateY(-10px) scale(1.03)";
+        element.style.boxShadow = "0 20px 50px rgba(0, 0, 0, 0.2)";
+
+        // Add a subtle glow effect
+        element.style.animation = "none";
+        setTimeout(() => {
+          element.style.animation = "pulse 1.5s ease-in-out";
+        }, 10);
+      }
+
+      function highlightLevel(element) {
+        // Remove highlight from all level cards
+        const levelCards = document.querySelectorAll(".level-card");
+        levelCards.forEach((card) => {
+          card.style.transform = "translateY(0) scale(1)";
+          card.style.boxShadow = "0 8px 25px rgba(0, 0, 0, 0.1)";
+        });
+
+        // Highlight the clicked card
+        element.style.transform = "translateY(-8px) scale(1.02)";
+        element.style.boxShadow = "0 15px 40px rgba(0, 0, 0, 0.2)";
+
+        // Add a subtle pulse effect
+        element.style.animation = "none";
+        setTimeout(() => {
+          element.style.animation = "pulse 1s ease-in-out";
+        }, 10);
+      }
+
+      function highlightQuestion(element) {
+        // Remove highlight from all question cards
+        const questionCards = document.querySelectorAll(".question-card");
+        questionCards.forEach((card) => {
+          card.style.transform = "translateY(0) scale(1)";
+          card.style.boxShadow = "0 8px 25px rgba(0, 0, 0, 0.1)";
+        });
+
+        // Highlight the clicked card
+        element.style.transform = "translateY(-8px) scale(1.02)";
+        element.style.boxShadow = "0 15px 40px rgba(0, 0, 0, 0.2)";
+
+        // Add a subtle pulse effect
+        element.style.animation = "none";
+        setTimeout(() => {
+          element.style.animation = "pulse 1s ease-in-out";
+        }, 10);
+      }
+
+      // Keyboard navigation
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") {
+          previousSlide();
+        } else if (e.key === "ArrowRight") {
+          nextSlide();
+        } else if (e.key === "Home") {
+          resetAll();
+        }
+      });
+
+      // Initialize
+      showSlide(1);
+    </script>
+
+
+
+
+
+  <script defer src="js/back-home.js"></script>
+  <script defer src="js/nav-inject.js"></script>
+  
+<script type="module" src="js/layout.js"></script>
+</body>
+</html>

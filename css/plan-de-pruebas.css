@@ -1,0 +1,169 @@
+/* css/plan-de-pruebas.css */
+
+/* Variables de la plataforma */
+:root {
+    --accent: #6366f1;
+    --surface: #ffffff;
+    --text-primary: #111827;
+}
+
+.plan-container {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 32px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.plan-sidebar {
+    position: sticky;
+    top: calc(var(--nav-h) + 24px);
+    height: fit-content;
+}
+
+.plan-sidebar h2, .plan-sidebar h3 {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+}
+
+/* Botones */
+.btn {
+    width: 100%;
+    text-align: left;
+    padding: 10px 14px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+.btn-primary { background-color: var(--accent); color: white; }
+.btn-primary:hover { background-color: #4f46e5; }
+.btn-secondary { background-color: #e5e7eb; color: #1f2937; }
+.btn-secondary:hover { background-color: #d1d5db; }
+.btn-outline-secondary { border-color: #d1d5db; color: #374151; }
+.btn-outline-secondary:hover { background-color: #f3f4f6; }
+
+.plan-document {
+    background: var(--surface);
+    padding: clamp(20px, 4vw, 50px);
+    border-radius: 12px;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.05);
+}
+
+.plan-document .header {
+    text-align: center;
+    margin-bottom: 40px;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 20px;
+}
+
+.section { margin-bottom: 30px; }
+.section h2 { font-size: 1.3rem; margin-bottom: 12px; color: var(--accent); }
+
+.input-area {
+    width: 100%;
+    min-height: 120px;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 1rem;
+    line-height: 1.6;
+    resize: vertical;
+}
+.input-area:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    outline: none;
+}
+
+/* Estilos para el Modal */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(15, 23, 42, 0.6);
+    display: flex; align-items: center; justify-content: center; z-index: 2000;
+    backdrop-filter: blur(4px);
+}
+.modal-content {
+    background: white; width: 90%; max-width: 600px;
+    border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    overflow: hidden;
+}
+.modal-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 24px; border-bottom: 1px solid #e5e7eb;
+}
+.modal-close-btn { background: none; border: none; font-size: 1.8rem; cursor: pointer; }
+.modal-body { padding: 24px; max-height: 60vh; overflow-y: auto; }
+
+/* Estilos para impresión del navegador */
+@media print {
+    body { background: white !important; }
+    .plan-sidebar, header[data-qs="navbar"], footer[data-qs="footer"], .modal-overlay, .btn { display: none !important; }
+    main.page-content, .plan-container { display: block !important; grid-template-columns: 1fr; }
+    .plan-document { box-shadow: none; border: 1px solid #ccc; padding: 0; }
+}
+
+
+/* --- ESTILOS MEJORADOS PARA LA EXPORTACIÓN A PDF --- */
+
+#pdf-export-container {
+    position: absolute;
+    top: 0;
+    left: -9999px; /* Lo mueve fuera de la pantalla para forzar el renderizado */
+    width: 11in;  /* Ancho similar a A3 para un mejor flujo de texto */
+    background: #fff;
+    /* Dejamos el padding para el JS que añade el header/footer */
+    padding: 0.8in 0.5in; 
+    box-sizing: border-box;
+    font-family: 'Helvetica', Arial, sans-serif;
+    color: #333;
+}
+
+/* Intenta evitar que una sección se corte entre páginas */
+#pdf-export-container .section {
+    page-break-inside: avoid;
+}
+
+#pdf-export-container .header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #2d3447;
+}
+
+#pdf-export-container .header h1 {
+    font-size: 24pt;
+    color: #1a202c;
+    margin: 0;
+    font-weight: bold;
+}
+
+#pdf-export-container .header .subtitle {
+    font-size: 12pt;
+    color: #718096;
+    margin-top: 5px;
+}
+
+#pdf-export-container .section h2 {
+    font-size: 16pt;
+    font-weight: bold;
+    color: #2d3447;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 8px;
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+#pdf-export-container .pdf-content {
+    background-color: #f7fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 3px solid #6366f1; /* Borde de acento */
+    padding: 12px 15px;
+    border-radius: 4px;
+    font-size: 11pt;
+    line-height: 1.6;
+    color: #4a5568;
+    word-wrap: break-word;
+}

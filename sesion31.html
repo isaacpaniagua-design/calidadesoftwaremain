@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <title>Sesión 31 - La Cultura de la Calidad</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+      body {
+        font-family: "Inter", sans-serif;
+      }
+
+      .slide {
+        display: none;
+        animation: slideIn 0.5s ease-in-out;
+      }
+
+      .slide.active {
+        display: block;
+      }
+
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateX(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+
+      @keyframes bounce {
+        0%,
+        20%,
+        50%,
+        80%,
+        100% {
+          transform: translateY(0);
+        }
+        40% {
+          transform: translateY(-10px);
+        }
+        60% {
+          transform: translateY(-5px);
+        }
+      }
+
+      @keyframes rotate {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes glow {
+        0%,
+        100% {
+          box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+        }
+        50% {
+          box-shadow: 0 0 30px rgba(59, 130, 246, 0.6);
+        }
+      }
+
+      @keyframes typewriter {
+        from {
+          width: 0;
+        }
+        to {
+          width: 100%;
+        }
+      }
+
+      @keyframes shimmer {
+        0% {
+          background-position: -200px 0;
+        }
+        100% {
+          background-position: calc(200px + 100%) 0;
+        }
+      }
+
+      @keyframes heartbeat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        25% {
+          transform: scale(1.1);
+        }
+        50% {
+          transform: scale(1);
+        }
+        75% {
+          transform: scale(1.05);
+        }
+      }
+
+      @keyframes wave {
+        0%,
+        100% {
+          transform: rotate(0deg);
+        }
+        25% {
+          transform: rotate(5deg);
+        }
+        75% {
+          transform: rotate(-5deg);
+        }
+      }
+
+      .float-animation {
+        animation: float 3s ease-in-out infinite;
+      }
+
+      .pulse-animation {
+        animation: pulse 2s infinite;
+      }
+
+      .bounce-animation {
+        animation: bounce 2s infinite;
+      }
+
+      .rotate-animation {
+        animation: rotate 4s linear infinite;
+      }
+
+      .glow-animation {
+        animation: glow 2s infinite;
+      }
+
+      .typewriter {
+        overflow: hidden;
+        white-space: nowrap;
+        animation: typewriter 3s steps(40, end);
+      }
+
+      .shimmer {
+        background: linear-gradient(
+          90deg,
+          #f0f0f0 25%,
+          #e0e0e0 50%,
+          #f0f0f0 75%
+        );
+        background-size: 200px 100%;
+        animation: shimmer 2s infinite;
+      }
+
+      .heartbeat-animation {
+        animation: heartbeat 2s infinite;
+      }
+
+      .wave-animation {
+        animation: wave 2s ease-in-out infinite;
+      }
+
+      .slide-bg-1 {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+
+      .slide-bg-2 {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      }
+
+      .slide-bg-3 {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      }
+
+      .slide-bg-4 {
+        background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+      }
+
+      .culture-element {
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .culture-element:hover {
+        transform: translateY(-5px) scale(1.02);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+      }
+
+      .principle-card {
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .principle-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      .debate-option {
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .debate-option:hover {
+        transform: scale(1.02);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .debate-option.selected {
+        transform: scale(1.05);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .quality-circle {
+        position: relative;
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .quality-orbit {
+        position: absolute;
+        border: 2px dashed rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        animation: rotate 10s linear infinite;
+      }
+
+      .orbit-1 {
+        width: 250px;
+        height: 250px;
+      }
+      .orbit-2 {
+        width: 300px;
+        height: 300px;
+        animation-duration: 15s;
+      }
+      .orbit-3 {
+        width: 350px;
+        height: 350px;
+        animation-duration: 20s;
+      }
+
+      .orbit-element {
+        position: absolute;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        animation: rotate 10s linear infinite reverse;
+      }
+
+      .progress-bar {
+        width: 100%;
+        height: 8px;
+        background: #e5e7eb;
+        border-radius: 4px;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        border-radius: 4px;
+        transition: width 1s ease;
+      }
+
+      .mindset-indicator {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .mindset-indicator::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+        animation: shimmer 2s infinite;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 min-h-screen">
+<!-- Navigation -->
+    <div class="fixed top-0 left-0 right-0 bg-white shadow-lg z-50 px-6 py-4">
+      <div class="flex justify-between items-center max-w-6xl mx-auto">
+        <div class="flex items-center space-x-4">
+          <h1 class="text-xl font-bold text-gray-800">
+            Sesión 31 - La Cultura de la Calidad
+          </h1>
+          <span
+            class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm font-medium"
+          >
+            Diapositiva <span id="currentSlide">1</span> de 4
+          </span>
+        </div>
+        <div class="flex space-x-2" hidden aria-hidden="true">
+          <button
+            onclick="previousSlide()"
+            id="prevBtn"
+            class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded-lg transition-colors"
+          >
+            ← Anterior
+          </button>
+          <button
+            onclick="nextSlide()"
+            id="nextBtn"
+            class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg transition-colors"
+          >
+            Siguiente →
+          </button>
+        </div>
+      </div>
+      <div class="w-full bg-gray-200 rounded-full h-2 mt-3">
+        <div
+          id="progressBar"
+          class="bg-purple-600 h-2 rounded-full transition-all duration-300"
+          style="width: 25%"
+        ></div>
+      </div>
+    </div>
+
+    <!-- Slides Container -->
+    <div class="pt-24 pb-8 px-6">
+      <div class="max-w-6xl mx-auto">
+        <!-- Slide 1: Título -->
+        <div class="slide active" id="slide1">
+          <div
+            class="slide-bg-1 rounded-3xl p-12 text-center text-white min-h-[600px] flex flex-col justify-center items-center"
+          >
+            <!-- Quality Culture Icons Animation -->
+            <div class="flex items-center justify-center mb-8">
+              <div class="text-6xl mr-6 heartbeat-animation">💎</div>
+              <div class="text-6xl mx-4 pulse-animation">🏆</div>
+              <div class="text-6xl mx-4 bounce-animation">🤝</div>
+              <div class="text-6xl mx-4 wave-animation">🎯</div>
+              <div class="text-6xl ml-6 glow-animation">✨</div>
+            </div>
+
+            <h1 class="text-6xl font-bold mb-6 leading-tight drop-shadow-lg">
+              <span class="text-purple-300">Cultura de la</span><br />
+              <span class="text-yellow-300 pulse-animation">Calidad</span>
+            </h1>
+
+            <h2 class="text-3xl font-semibold mb-8 text-purple-200">
+              Más allá de procesos y métricas
+            </h2>
+
+            <!-- Quality Culture Orbit -->
+            <div class="relative mb-8">
+              <div
+                class="quality-circle bg-white bg-opacity-20 backdrop-blur-sm"
+              >
+                <div class="text-4xl heartbeat-animation">🎯</div>
+
+                <!-- Orbiting Elements -->
+                <div class="quality-orbit orbit-1">
+                  <div
+                    class="orbit-element bg-yellow-400 text-white"
+                    style="top: -20px; left: 50%; transform: translateX(-50%)"
+                  >
+                    👥
+                  </div>
+                  <div
+                    class="orbit-element bg-blue-400 text-white"
+                    style="
+                      bottom: -20px;
+                      left: 50%;
+                      transform: translateX(-50%);
+                    "
+                  >
+                    📈
+                  </div>
+                  <div
+                    class="orbit-element bg-green-400 text-white"
+                    style="top: 50%; left: -20px; transform: translateY(-50%)"
+                  >
+                    🔄
+                  </div>
+                  <div
+                    class="orbit-element bg-red-400 text-white"
+                    style="top: 50%; right: -20px; transform: translateY(-50%)"
+                  >
+                    💡
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Culture Stats -->
+            <div class="grid grid-cols-4 gap-6 max-w-4xl mb-8">
+              <div
+                class="bg-white bg-opacity-10 rounded-lg p-4 culture-element"
+              >
+                <div class="text-3xl mb-2">🧠</div>
+                <div class="text-sm opacity-80">Enfoque</div>
+                <div class="text-2xl font-bold text-purple-300">Mentalidad</div>
+              </div>
+              <div
+                class="bg-white bg-opacity-10 rounded-lg p-4 culture-element"
+              >
+                <div class="text-3xl mb-2">👥</div>
+                <div class="text-sm opacity-80">Alcance</div>
+                <div class="text-2xl font-bold text-yellow-300">Todos</div>
+              </div>
+              <div
+                class="bg-white bg-opacity-10 rounded-lg p-4 culture-element"
+              >
+                <div class="text-3xl mb-2">🔄</div>
+                <div class="text-sm opacity-80">Proceso</div>
+                <div class="text-2xl font-bold text-blue-300">Continuo</div>
+              </div>
+              <div
+                class="bg-white bg-opacity-10 rounded-lg p-4 culture-element"
+              >
+                <div class="text-3xl mb-2">🎯</div>
+                <div class="text-sm opacity-80">Meta</div>
+                <div class="text-2xl font-bold text-green-300">Excelencia</div>
+              </div>
+            </div>
+
+            <div
+              class="bg-white bg-opacity-20 rounded-2xl p-6 max-w-3xl mindset-indicator"
+            >
+              <p class="text-xl font-medium text-purple-200 mb-2 typewriter">
+                "La calidad no es un accidente, es el resultado de una cultura"
+              </p>
+              <p class="text-lg opacity-90">
+                Transformando organizaciones desde adentro hacia afuera
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2: ¿Qué significa? -->
+        <div class="slide" id="slide2">
+          <div class="slide-bg-2 rounded-3xl p-12 min-h-[600px]">
+            <h2
+              class="text-4xl font-bold text-white mb-8 text-center drop-shadow-lg"
+            >
+              🤔 ¿Qué significa Cultura de la Calidad?
+            </h2>
+
+            <!-- Main Definition -->
+            <div class="bg-white bg-opacity-90 rounded-2xl p-8 mb-8">
+              <div class="text-center mb-6">
+                <div class="text-6xl mb-4 heartbeat-animation">💎</div>
+                <h3 class="text-3xl font-bold text-pink-800">
+                  Una Mentalidad Compartida
+                </h3>
+              </div>
+
+              <div class="bg-pink-50 rounded-2xl p-6 text-center">
+                <h4 class="text-2xl font-bold text-gray-800 mb-4">
+                  "La calidad no es un departamento, es una mentalidad
+                  compartida"
+                </h4>
+                <p class="text-lg text-gray-600">
+                  Cada persona en la organización es responsable de la calidad
+                </p>
+              </div>
+            </div>
+
+            <!-- Key Components -->
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+              <!-- Shared Responsibility -->
+              <div
+                class="culture-element bg-white bg-opacity-90 rounded-2xl p-6"
+                onclick="showCultureDetail('responsibility')"
+              >
+                <div class="text-center mb-6">
+                  <div class="text-5xl mb-4 pulse-animation">👥</div>
+                  <h3 class="text-2xl font-bold text-blue-600 mb-4">
+                    Responsabilidad Compartida
+                  </h3>
+                </div>
+
+                <div class="space-y-4">
+                  <div class="bg-blue-50 rounded-lg p-4">
+                    <h4 class="font-semibold text-blue-800 mb-2">
+                      🎯 Todos son responsables:
+                    </h4>
+                    <ul class="text-sm text-blue-600 space-y-1">
+                      <li>• Desarrolladores: código limpio y funcional</li>
+                      <li>• Testers: validación exhaustiva</li>
+                      <li>• Gerentes: recursos y apoyo</li>
+                      <li>• Clientes: retroalimentación clara</li>
+                    </ul>
+                  </div>
+
+                  <div class="bg-white rounded-lg p-4 border border-blue-200">
+                    <h5 class="font-semibold text-blue-700 mb-2">
+                      💡 Principio clave:
+                    </h5>
+                    <p class="text-sm text-blue-600">
+                      "No existe un departamento de calidad que arregle todo al
+                      final"
+                    </p>
+                  </div>
+
+                  <div class="progress-bar">
+                    <div
+                      class="progress-fill bg-blue-500"
+                      style="width: 85%"
+                    ></div>
+                  </div>
+                  <div class="text-center text-xs text-gray-600">
+                    Participación: Toda la organización
+                  </div>
+                </div>
+              </div>
+
+              <!-- Leadership -->
+              <div
+                class="culture-element bg-white bg-opacity-90 rounded-2xl p-6"
+                onclick="showCultureDetail('leadership')"
+              >
+                <div class="text-center mb-6">
+                  <div class="text-5xl mb-4 glow-animation">🏆</div>
+                  <h3 class="text-2xl font-bold text-purple-600 mb-4">
+                    Liderazgo Comprometido
+                  </h3>
+                </div>
+
+                <div class="space-y-4">
+                  <div class="bg-purple-50 rounded-lg p-4">
+                    <h4 class="font-semibold text-purple-800 mb-2">
+                      👑 Rol del liderazgo:
+                    </h4>
+                    <ul class="text-sm text-purple-600 space-y-1">
+                      <li>• Modelar comportamientos de calidad</li>
+                      <li>• Proporcionar recursos necesarios</li>
+                      <li>• Reconocer y recompensar calidad</li>
+                      <li>• Comunicar la visión de calidad</li>
+                    </ul>
+                  </div>
+
+                  <div class="bg-white rounded-lg p-4 border border-purple-200">
+                    <h5 class="font-semibold text-purple-700 mb-2">
+                      🎯 Impacto:
+                    </h5>
+                    <p class="text-sm text-purple-600">
+                      "El liderazgo define el tono y la prioridad de la calidad"
+                    </p>
+                  </div>
+
+                  <div class="progress-bar">
+                    <div
+                      class="progress-fill bg-purple-500"
+                      style="width: 90%"
+                    ></div>
+                  </div>
+                  <div class="text-center text-xs text-gray-600">
+                    Influencia: Crítica para el éxito
+                  </div>
+                </div>
+              </div>
+
+              <!-- Continuous Improvement -->
+              <div
+                class="culture-element bg-white bg-opacity-90 rounded-2xl p-6"
+                onclick="showCultureDetail('improvement')"
+              >
+                <div class="text-center mb-6">
+                  <div class="text-5xl mb-4 rotate-animation">🔄</div>
+                  <h3 class="text-2xl font-bold text-green-600 mb-4">
+                    Mejora Continua
+                  </h3>
+                </div>
+
+                <div class="space-y-4">
+                  <div class="bg-green-50 rounded-lg p-4">
+                    <h4 class="font-semibold text-green-800 mb-2">
+                      📈 Características:
+                    </h4>
+                    <ul class="text-sm text-green-600 space-y-1">
+                      <li>• Búsqueda constante de mejoras</li>
+                      <li>• Aprendizaje de errores</li>
+                      <li>• Innovación en procesos</li>
+                      <li>• Adaptación al cambio</li>
+                    </ul>
+                  </div>
+
+                  <div class="bg-white rounded-lg p-4 border border-green-200">
+                    <h5 class="font-semibold text-green-700 mb-2">
+                      🌱 Mentalidad:
+                    </h5>
+                    <p class="text-sm text-green-600">
+                      "Siempre hay una forma mejor de hacer las cosas"
+                    </p>
+                  </div>
+
+                  <div class="progress-bar">
+                    <div
+                      class="progress-fill bg-green-500"
+                      style="width: 100%"
+                    ></div>
+                  </div>
+                  <div class="text-center text-xs text-gray-600">
+                    Evolución: Constante y sostenida
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cultural Requirements -->
+            <div class="bg-white bg-opacity-90 rounded-2xl p-6">
+              <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">
+                🏗️ Requisitos para Construir la Cultura
+              </h3>
+
+              <div class="grid md:grid-cols-3 gap-6">
+                <div
+                  class="bg-gradient-to-br from-pink-50 to-red-50 rounded-lg p-4 text-center"
+                >
+                  <div class="text-3xl mb-2">👑</div>
+                  <h4 class="font-bold text-red-700 mb-2">Liderazgo</h4>
+                  <p class="text-sm text-red-600">
+                    Compromiso visible y constante desde la alta dirección
+                  </p>
+                </div>
+
+                <div
+                  class="bg-gradient-to-br from-blue-50 to-purple-50 rounded-lg p-4 text-center"
+                >
+                  <div class="text-3xl mb-2">🤝</div>
+                  <h4 class="font-bold text-purple-700 mb-2">Compromiso</h4>
+                  <p class="text-sm text-purple-600">
+                    Dedicación genuina de todos los niveles organizacionales
+                  </p>
+                </div>
+
+                <div
+                  class="bg-gradient-to-br from-green-50 to-teal-50 rounded-lg p-4 text-center"
+                >
+                  <div class="text-3xl mb-2">🔄</div>
+                  <h4 class="font-bold text-teal-700 mb-2">Mejora Continua</h4>
+                  <p class="text-sm text-teal-600">
+                    Proceso sistemático y sostenido de evolución
+                  </p>
+                </div>
+              </div>
+
+              <div class="mt-6 text-center">
+                <span
+                  class="bg-pink-100 text-pink-700 px-4 py-2 rounded-full text-sm font-medium"
+                >
+                  Fuente: Cantú - Desarrollo de una Cultura de Calidad
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3: Principios clave -->
+        <div class="slide" id="slide3">
+          <div class="slide-bg-3 rounded-3xl p-12 min-h-[600px]">
+            <h2
+              class="text-4xl font-bold text-white mb-8 text-center drop-shadow-lg"
+            >
+              🔑 Principios Clave de la Cultura de Calidad
+            </h2>
+
+            <!-- Principles Introduction -->
+            <div class="bg-white bg-opacity-90 rounded-2xl p-8 mb-8">
+              <div class="text-center mb-6">
+                <div class="text-6xl mb-4 bounce-animation">⚡</div>
+                <h3 class="text-3xl font-bold text-blue-800">
+                  Fundamentos Esenciales
+                </h3>
+                <p class="text-lg text-gray-600 mt-2">
+                  Los pilares que sostienen una verdadera cultura de calidad
+                </p>
+              </div>
+            </div>
+
+            <!-- Key Principles -->
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+              <!-- Prevention over Correction -->
+              <div
+                class="principle-card bg-white bg-opacity-90 rounded-2xl p-6"
+                onclick="showPrincipleDetail('prevention')"
+              >
+                <div class="text-center mb-6">
+                  <div class="text-5xl mb-4 pulse-animation">🛡️</div>
+                  <h3 class="text-2xl font-bold text-red-600 mb-4">
+                    Prevención antes que Corrección
+                  </h3>
+                </div>
+
+                <div class="space-y-4">
+                  <div class="bg-red-50 rounded-lg p-4">
+                    <h4 class="font-semibold text-red-800 mb-2">
+                      🎯 Filosofía:
+                    </h4>
+                    <p class="text-sm text-red-600 mb-3">
+                      "Es mejor prevenir errores que corregirlos después"
+                    </p>
+                    <ul class="text-sm text-red-600 space-y-1">
+                      <li>• Análisis de riesgos temprano</li>
+                      <li>• Revisiones de código preventivas</li>
+                      <li>• Pruebas desde el inicio</li>
+                      <li>• Capacitación proactiva</li>
+                    </ul>
+                  </div>
+
+                  <div class="bg-white rounded-lg p-4 border border-red-200">
+                    <h5 class="font-semibold text-red-700 mb-2">
+                      💰 Beneficio económico:
+                    </h5>
+                    <div class="space-y-2">
+                      <div class="flex justify-between text-sm">
+                        <span>Costo de prevención:</span>
+                        <span class="font-semibold text-green-600">$1</span>
+                      </div>
+                      <div class="flex justify-between text-sm">
+                        <span>Costo de corrección:</span>
+                        <span class="font-semibold text-red-600">$10-100</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div
+                    class="bg-gradient-to-r from-red-100 to-orange-100 rounded-lg p-3 text-center"
+                  >
+                    <div class="text-2xl mb-1">⚡</div>
+                    <div class="text-sm font-semibold text-red-700">
+                      Impacto: Reducción 80% defectos
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quality is Built, Not Inspected -->
+              <div
+                class="principle-card bg-white bg-opacity-90 rounded-2xl p-6"
+                onclick="showPrincipleDetail('built')"
+              >
+                <div class="text-center mb-6">
+                  <div class="text-5xl mb-4 glow-animation">🏗️</div>
+                  <h3 class="text-2xl font-bold text-blue-600 mb-4">
+                    La Calidad se Construye, no se Inspecciona
+                  </h3>
+                </div>
+
+                <div class="space-y-4">
+                  <div class="bg-blue-50 rounded-lg p-4">
+                    <h4 class="font-semibold text-blue-800 mb-2">
+                      🔨 Enfoque constructivo:
+                    </h4>
+                    <p class="text-sm text-blue-600 mb-3">
+                      "La calidad debe integrarse en cada paso del proceso"
+                    </p>
+                    <ul class="text-sm text-blue-600 space-y-1">
+                      <li>• Diseño con calidad desde el inicio</li>
+                      <li>• Estándares de codificación</li>
+                      <li>• Revisiones continuas</li>
+                      <li>• Automatización de pruebas</li>
+                    </ul>
+                  </div>
+
+                  <div class="bg-white rounded-lg p-4 border border-blue-200">
+                    <h5 class="font-semibold text-blue-700 mb-2">
+                      🚫 Lo que NO funciona:
+                    </h5>
+                    <ul class="text-sm text-blue-600 space-y-1">
+                      <li>• Inspección al final del proceso</li>
+                      <li>• "Arreglar" después de completar</li>
+                      <li>• Depender solo de testing</li>
+                      <li>• Calidad como responsabilidad externa</li>
+                    </ul>
+                  </div>
+
+                  <div
+                    class="bg-gradient-to-r from-blue-100 to-cyan-100 rounded-lg p-3 text-center"
+                  >
+                    <div class="text-2xl mb-1">🎯</div>
+                    <div class="text-sm font-semibold text-blue-700">
+                      Resultado: Calidad inherente
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Continuous Improvement (Kaizen) -->
+              <div
+                class="principle-card bg-white bg-opacity-90 rounded-2xl p-6"
+                onclick="showPrincipleDetail('kaizen')"
+              >
+                <div class="text-center mb-6">
+                  <div class="text-5xl mb-4 rotate-animation">🔄</div>
+                  <h3 class="text-2xl font-bold text-green-600 mb-4">
+                    Mejora Continua (Kaizen)
+                  </h3>
+                </div>
+
+                <div class="space-y-4">
+                  <div class="bg-green-50 rounded-lg p-4">
+                    <h4 class="font-semibold text-green-800 mb-2">
+                      🌱 Filosofía Kaizen:
+                    </h4>
+                    <p class="text-sm text-green-600 mb-3">
+                      "Pequeñas mejoras continuas generan grandes
+                      transformaciones"
+                    </p>
+                    <ul class="text-sm text-green-600 space-y-1">
+                      <li>• Mejoras incrementales diarias</li>
+                      <li>• Participación de todos</li>
+                      <li>• Eliminación de desperdicios</li>
+                      <li>• Aprendizaje constante</li>
+                    </ul>
+                  </div>
+
+                  <div class="bg-white rounded-lg p-4 border border-green-200">
+                    <h5 class="font-semibold text-green-700 mb-2">
+                      📊 Ciclo PDCA:
+                    </h5>
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                      <div class="bg-green-100 rounded p-2 text-center">
+                        <div class="font-semibold">Plan</div>
+                        <div>Planificar</div>
+                      </div>
+                      <div class="bg-blue-100 rounded p-2 text-center">
+                        <div class="font-semibold">Do</div>
+                        <div>Hacer</div>
+                      </div>
+                      <div class="bg-yellow-100 rounded p-2 text-center">
+                        <div class="font-semibold">Check</div>
+                        <div>Verificar</div>
+                      </div>
+                      <div class="bg-purple-100 rounded p-2 text-center">
+                        <div class="font-semibold">Act</div>
+                        <div>Actuar</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div
+                    class="bg-gradient-to-r from-green-100 to-teal-100 rounded-lg p-3 text-center"
+                  >
+                    <div class="text-2xl mb-1">📈</div>
+                    <div class="text-sm font-semibold text-green-700">
+                      Meta: Perfección gradual
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Principles Integration -->
+            <div class="bg-white bg-opacity-90 rounded-2xl p-6">
+              <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">
+                🔗 Integración de Principios
+              </h3>
+
+              <div
+                class="bg-gradient-to-r from-blue-50 via-purple-50 to-green-50 rounded-2xl p-6"
+              >
+                <div class="text-center mb-6">
+                  <div class="text-4xl mb-2">🎯</div>
+                  <h4 class="text-xl font-bold text-gray-800">
+                    Sinergia de Principios
+                  </h4>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-4 text-center">
+                  <div class="bg-white rounded-lg p-4 shadow-sm">
+                    <div class="text-2xl mb-2">🛡️➡️🏗️</div>
+                    <div class="text-sm font-semibold text-gray-700">
+                      Prevenir + Construir
+                    </div>
+                    <div class="text-xs text-gray-600">
+                      Calidad desde el diseño
+                    </div>
+                  </div>
+
+                  <div class="bg-white rounded-lg p-4 shadow-sm">
+                    <div class="text-2xl mb-2">🏗️➡️🔄</div>
+                    <div class="text-sm font-semibold text-gray-700">
+                      Construir + Mejorar
+                    </div>
+                    <div class="text-xs text-gray-600">Evolución constante</div>
+                  </div>
+
+                  <div class="bg-white rounded-lg p-4 shadow-sm">
+                    <div class="text-2xl mb-2">🔄➡️🛡️</div>
+                    <div class="text-sm font-semibold text-gray-700">
+                      Mejorar + Prevenir
+                    </div>
+                    <div class="text-xs text-gray-600">
+                      Aprendizaje proactivo
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-6 text-center">
+                  <div
+                    class="bg-white rounded-full px-6 py-3 inline-block shadow-sm"
+                  >
+                    <span class="text-lg font-bold text-gray-800">
+                      🎯 Resultado: Excelencia Sostenible
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 4: Actividad - Debate rápido -->
+        <div class="slide" id="slide4">
+          <div class="slide-bg-4 rounded-3xl p-12 min-h-[600px]">
+            <h2
+              class="text-4xl font-bold text-white mb-8 text-center drop-shadow-lg"
+            >
+              ⚡ Actividad - Debate Rápido (10 min)
+            </h2>
+
+            <!-- Debate Question -->
+            <div class="bg-white bg-opacity-90 rounded-2xl p-8 mb-8">
+              <div class="text-center mb-6">
+                <div class="text-6xl mb-4 pulse-animation">⚖️</div>
+                <h3 class="text-3xl font-bold text-green-800">
+                  Pregunta del Debate
+                </h3>
+              </div>
+
+              <div class="bg-green-50 rounded-2xl p-6 text-center mb-6">
+                <h4 class="text-2xl font-bold text-gray-800 mb-4">
+                  "¿Qué pesa más para lograr calidad: procesos documentados o
+                  actitud cultural del equipo?"
+                </h4>
+                <p class="text-lg text-gray-600">
+                  Considera la importancia relativa de la estructura vs. la
+                  mentalidad
+                </p>
+              </div>
+
+              <!-- Timer -->
+              <div class="text-center">
+                <div
+                  id="debateTimer"
+                  class="text-4xl font-bold text-green-600 mb-4"
+                >
+                  10:00
+                </div>
+                <button
+                  onclick="startDebateTimer()"
+                  class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg transition-colors"
+                >
+                  🚀 Iniciar Debate
+                </button>
+              </div>
+            </div>
+
+            <!-- Debate Options -->
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+              <!-- Team Processes -->
+              <div
+                class="debate-option bg-white bg-opacity-90 rounded-2xl p-6"
+                onclick="selectDebateOption('processes')"
+                id="processesTeam"
+              >
+                <div class="text-center mb-6">
+                  <div class="text-5xl mb-4 glow-animation">📋</div>
+                  <h3 class="text-2xl font-bold text-blue-600 mb-4">
+                    Equipo Procesos
+                  </h3>
+                  <div class="bg-blue-100 rounded-full px-4 py-2 inline-block">
+                    <span class="text-blue-800 font-semibold"
+                      >Los procesos documentados son fundamentales</span
+                    >
+                  </div>
+                </div>
+
+                <div class="space-y-4">
+                  <div
+                    class="bg-blue-50 border-l-4 border-blue-500 rounded-lg p-4"
+                  >
+                    <h4 class="font-semibold text-blue-800 mb-2">
+                      💪 Argumentos Fuertes:
+                    </h4>
+                    <ul class="text-sm text-blue-600 space-y-1">
+                      <li>• Consistencia y repetibilidad</li>
+                      <li>• Reducción de errores humanos</li>
+                      <li>• Facilita capacitación de nuevos miembros</li>
+                      <li>• Permite medición y mejora objetiva</li>
+                      <li>• Cumplimiento de estándares y certificaciones</li>
+                    </ul>
+                  </div>
+
+                  <div
+                    class="bg-blue-50 border-l-4 border-blue-500 rounded-lg p-4"
+                  >
+                    <h4 class="font-semibold text-blue-800 mb-2">
+                      📊 Evidencia:
+                    </h4>
+                    <ul class="text-sm text-blue-600 space-y-1">
+                      <li>• ISO 9001: estructura garantiza calidad</li>
+                      <li>• CMMI: procesos maduros = mejor rendimiento</li>
+                      <li>• Estudios muestran 40% menos defectos</li>
+                      <li>• Escalabilidad organizacional</li>
+                    </ul>
+                  </div>
+
+                  <div class="bg-white rounded-lg p-4 border border-blue-200">
+                    <h5 class="font-semibold text-blue-700 mb-2">
+                      🎯 Contraargumento:
+                    </h5>
+                    <p class="text-sm text-blue-600">
+                      "Sin procesos claros, la calidad depende de individuos
+                      específicos, creando riesgo organizacional"
+                    </p>
+                  </div>
+
+                  <div class="text-center">
+                    <div
+                      class="bg-blue-100 rounded-full px-4 py-2 inline-block"
+                    >
+                      <span class="text-blue-800 font-semibold text-sm"
+                        >🏗️ "La estructura crea la cultura"</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Team Culture -->
+              <div
+                class="debate-option bg-white bg-opacity-90 rounded-2xl p-6"
+                onclick="selectDebateOption('culture')"
+                id="cultureTeam"
+              >
+                <div class="text-center mb-6">
+                  <div class="text-5xl mb-4 heartbeat-animation">❤️</div>
+                  <h3 class="text-2xl font-bold text-purple-600 mb-4">
+                    Equipo Cultura
+                  </h3>
+                  <div
+                    class="bg-purple-100 rounded-full px-4 py-2 inline-block"
+                  >
+                    <span class="text-purple-800 font-semibold"
+                      >La actitud cultural es lo más importante</span
+                    >
+                  </div>
+                </div>
+
+                <div class="space-y-4">
+                  <div
+                    class="bg-purple-50 border-l-4 border-purple-500 rounded-lg p-4"
+                  >
+                    <h4 class="font-semibold text-purple-800 mb-2">
+                      💪 Argumentos Fuertes:
+                    </h4>
+                    <ul class="text-sm text-purple-600 space-y-1">
+                      <li>• Motivación intrínseca vs. cumplimiento forzado</li>
+                      <li>• Adaptabilidad y flexibilidad</li>
+                      <li>• Innovación y mejora espontánea</li>
+                      <li>• Compromiso genuino con la excelencia</li>
+                      <li>• Resiliencia ante cambios</li>
+                    </ul>
+                  </div>
+
+                  <div
+                    class="bg-purple-50 border-l-4 border-purple-500 rounded-lg p-4"
+                  >
+                    <h4 class="font-semibold text-purple-800 mb-2">
+                      🌟 Evidencia:
+                    </h4>
+                    <ul class="text-sm text-purple-600 space-y-1">
+                      <li>• Startups exitosas sin procesos formales</li>
+                      <li>• Equipos ágiles superan procesos rígidos</li>
+                      <li>• Cultura Toyota: personas antes que procesos</li>
+                      <li>
+                        • Satisfacción del cliente correlaciona con actitud
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div class="bg-white rounded-lg p-4 border border-purple-200">
+                    <h5 class="font-semibold text-purple-700 mb-2">
+                      🎯 Contraargumento:
+                    </h5>
+                    <p class="text-sm text-purple-600">
+                      "Los procesos sin la mentalidad correcta se convierten en
+                      burocracia que obstaculiza la calidad real"
+                    </p>
+                  </div>
+
+                  <div class="text-center">
+                    <div
+                      class="bg-purple-100 rounded-full px-4 py-2 inline-block"
+                    >
+                      <span class="text-purple-800 font-semibold text-sm"
+                        >💡 "La cultura impulsa la excelencia"</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Debate Structure -->
+            <div class="bg-white bg-opacity-90 rounded-2xl p-6">
+              <h3 class="text-xl font-bold text-gray-800 mb-4 text-center">
+                📋 Estructura del Debate Rápido
+              </h3>
+
+              <div class="grid md:grid-cols-4 gap-4 mb-6">
+                <div class="bg-green-50 rounded-lg p-4 text-center">
+                  <div class="text-2xl mb-2">1️⃣</div>
+                  <h4 class="font-semibold text-green-700 mb-1">
+                    Posición Inicial
+                  </h4>
+                  <p class="text-xs text-green-600">
+                    Cada equipo presenta su tesis (2 min)
+                  </p>
+                </div>
+
+                <div class="bg-blue-50 rounded-lg p-4 text-center">
+                  <div class="text-2xl mb-2">2️⃣</div>
+                  <h4 class="font-semibold text-blue-700 mb-1">
+                    Argumentación
+                  </h4>
+                  <p class="text-xs text-blue-600">
+                    Desarrollo de argumentos clave (3 min)
+                  </p>
+                </div>
+
+                <div class="bg-yellow-50 rounded-lg p-4 text-center">
+                  <div class="text-2xl mb-2">3️⃣</div>
+                  <h4 class="font-semibold text-yellow-700 mb-1">Refutación</h4>
+                  <p class="text-xs text-yellow-600">
+                    Contraargumentos directos (3 min)
+                  </p>
+                </div>
+
+                <div class="bg-purple-50 rounded-lg p-4 text-center">
+                  <div class="text-2xl mb-2">4️⃣</div>
+                  <h4 class="font-semibold text-purple-700 mb-1">Síntesis</h4>
+                  <p class="text-xs text-purple-600">
+                    Conclusión y votación (2 min)
+                  </p>
+                </div>
+              </div>
+
+              <!-- Evaluation Criteria -->
+              <div class="bg-gray-50 rounded-lg p-4">
+                <h4 class="font-bold text-gray-700 mb-3 text-center">
+                  🏆 Criterios de Evaluación:
+                </h4>
+                <div class="grid md:grid-cols-4 gap-4 text-sm text-center">
+                  <div>
+                    <div class="font-semibold text-gray-700">Claridad</div>
+                    <div class="text-gray-600">Argumentos comprensibles</div>
+                  </div>
+                  <div>
+                    <div class="font-semibold text-gray-700">Evidencia</div>
+                    <div class="text-gray-600">Ejemplos concretos</div>
+                  </div>
+                  <div>
+                    <div class="font-semibold text-gray-700">Lógica</div>
+                    <div class="text-gray-600">Coherencia interna</div>
+                  </div>
+                  <div>
+                    <div class="font-semibold text-gray-700">Aplicabilidad</div>
+                    <div class="text-gray-600">Relevancia práctica</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Synthesis Question -->
+              <div
+                class="mt-6 bg-gradient-to-r from-green-100 to-blue-100 rounded-lg p-4"
+              >
+                <h4 class="font-bold text-gray-700 mb-2 text-center">
+                  🤔 Pregunta de Síntesis:
+                </h4>
+                <p class="text-center text-gray-600 text-sm">
+                  "¿Es posible que ambos elementos sean complementarios en lugar
+                  de competir entre sí?"
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let currentSlideIndex = 0;
+      const totalSlides = 4;
+      let debateTimerInterval = null;
+      let debateTimeLeft = 600; // 10 minutes in seconds
+      let selectedDebateOption = null;
+
+      function showSlide(index) {
+        document.querySelectorAll(".slide").forEach((slide) => {
+          slide.classList.remove("active");
+        });
+
+        document.getElementById(`slide${index + 1}`).classList.add("active");
+
+        document.getElementById("currentSlide").textContent = index + 1;
+        document.getElementById("prevBtn").disabled = index === 0;
+        document.getElementById("nextBtn").disabled = index === totalSlides - 1;
+
+        const progress = ((index + 1) / totalSlides) * 100;
+        document.getElementById("progressBar").style.width = progress + "%";
+
+        if (index === 0) {
+          document
+            .getElementById("prevBtn")
+            .classList.add("opacity-50", "cursor-not-allowed");
+        } else {
+          document
+            .getElementById("prevBtn")
+            .classList.remove("opacity-50", "cursor-not-allowed");
+        }
+
+        if (index === totalSlides - 1) {
+          document
+            .getElementById("nextBtn")
+            .classList.add("opacity-50", "cursor-not-allowed");
+        } else {
+          document
+            .getElementById("nextBtn")
+            .classList.remove("opacity-50", "cursor-not-allowed");
+        }
+      }
+
+      function nextSlide() {
+        if (currentSlideIndex < totalSlides - 1) {
+          currentSlideIndex++;
+          showSlide(currentSlideIndex);
+        }
+      }
+
+      function previousSlide() {
+        if (currentSlideIndex > 0) {
+          currentSlideIndex--;
+          showSlide(currentSlideIndex);
+        }
+      }
+
+      function showCultureDetail(type) {
+        const details = {
+          responsibility:
+            "Responsabilidad Compartida: En una verdadera cultura de calidad, cada persona entiende que su trabajo impacta la calidad final. No existe un 'departamento de calidad' que arregle todo al final.",
+          leadership:
+            "Liderazgo Comprometido: Los líderes deben modelar los comportamientos de calidad que esperan ver. Su compromiso visible y constante es fundamental para establecer la cultura.",
+          improvement:
+            "Mejora Continua: La búsqueda constante de formas mejores de hacer las cosas. Cada error es una oportunidad de aprendizaje y cada proceso puede ser optimizado.",
+        };
+
+        alert(details[type] || "Detalles no disponibles.");
+      }
+
+      function showPrincipleDetail(type) {
+        const details = {
+          prevention:
+            "Prevención vs Corrección: Invertir en prevenir errores cuesta mucho menos que corregirlos después. Un error detectado en producción puede costar 100 veces más que uno detectado en diseño.",
+          built:
+            "Calidad Construida: La calidad debe ser inherente al proceso de desarrollo, no algo que se añade al final. Cada línea de código, cada decisión de diseño debe considerar la calidad.",
+          kaizen:
+            "Kaizen (Mejora Continua): Filosofía japonesa que promueve pequeñas mejoras constantes. La suma de muchas pequeñas mejoras genera transformaciones significativas a largo plazo.",
+        };
+
+        alert(details[type] || "Detalles no disponibles.");
+      }
+
+      function selectDebateOption(option) {
+        // Remove previous selection
+        document.querySelectorAll(".debate-option").forEach((el) => {
+          el.classList.remove("selected");
+        });
+
+        // Add selection to clicked option
+        const selectedElement = document.getElementById(
+          option === "processes" ? "processesTeam" : "cultureTeam"
+        );
+        selectedElement.classList.add("selected");
+
+        selectedDebateOption = option;
+
+        const messages = {
+          processes:
+            "¡Excelente elección! El equipo Procesos defenderá la importancia de la estructura y documentación para garantizar calidad.",
+          culture:
+            "¡Muy bien! El equipo Cultura argumentará que la mentalidad y actitud son más importantes que los procesos formales.",
+        };
+
+        setTimeout(() => {
+          alert(messages[option]);
+        }, 300);
+      }
+
+      function startDebateTimer() {
+        if (debateTimerInterval) {
+          clearInterval(debateTimerInterval);
+        }
+
+        debateTimeLeft = 600; // Reset to 10 minutes
+
+        debateTimerInterval = setInterval(() => {
+          debateTimeLeft--;
+
+          const minutes = Math.floor(debateTimeLeft / 60);
+          const seconds = debateTimeLeft % 60;
+
+          document.getElementById("debateTimer").textContent = `${minutes
+            .toString()
+            .padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`;
+
+          // Change color as time runs out
+          const timerElement = document.getElementById("debateTimer");
+          if (debateTimeLeft <= 120) {
+            // Last 2 minutes
+            timerElement.classList.remove("text-green-600");
+            timerElement.classList.add("text-red-600");
+          } else if (debateTimeLeft <= 300) {
+            // Last 5 minutes
+            timerElement.classList.remove("text-green-600");
+            timerElement.classList.add("text-yellow-600");
+          }
+
+          if (debateTimeLeft <= 0) {
+            clearInterval(debateTimerInterval);
+            alert(
+              "¡Tiempo de debate terminado! Procedan con la síntesis y reflexión final sobre la complementariedad de ambos enfoques."
+            );
+          }
+        }, 1000);
+      }
+
+      // Initialize
+      showSlide(0);
+
+      // Keyboard navigation
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") nextSlide();
+        if (e.key === "ArrowLeft") previousSlide();
+      });
+    </script>
+
+
+
+
+
+  <script defer src="js/back-home.js"></script>
+  <script defer src="js/nav-inject.js"></script>
+  
+<script type="module" src="js/layout.js"></script>
+</body>
+</html>

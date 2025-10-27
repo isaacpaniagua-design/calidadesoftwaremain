@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <title>Sesión 3: Calidad en el Mundo del Software</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        color: #333;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      .header {
+        text-align: center;
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .main-title {
+        font-size: 2.5em;
+        font-weight: bold;
+        color: #2d3748;
+        margin-bottom: 20px;
+      }
+
+      .subtitle {
+        font-size: 1.4em;
+        color: #4a5568;
+        margin-bottom: 25px;
+        font-style: italic;
+      }
+
+      .sources {
+        font-size: 1em;
+        color: #718096;
+        line-height: 1.5;
+      }
+
+      .engagement-section {
+        background: #fff3cd;
+        border-left: 5px solid #ffc107;
+        padding: 25px;
+        margin: 30px 0;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .engagement-title {
+        font-size: 1.3em;
+        font-weight: bold;
+        color: #856404;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+      }
+
+      .engagement-title::before {
+        content: "🤔";
+        margin-right: 10px;
+        font-size: 1.2em;
+      }
+
+      .content-section {
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        margin: 30px 0;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .section-title {
+        font-size: 2.2em;
+        font-weight: bold;
+        color: #2d3748;
+        margin-bottom: 30px;
+        text-align: center;
+      }
+
+      .characteristics-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        margin: 30px 0;
+      }
+
+      .characteristic-card {
+        background: linear-gradient(135deg, #4299e1, #3182ce);
+        color: white;
+        padding: 25px;
+        border-radius: 15px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .characteristic-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+        transition: left 0.5s;
+      }
+
+      .characteristic-card:hover::before {
+        left: 100%;
+      }
+
+      .characteristic-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+      }
+
+      .characteristic-card.intangible {
+        background: linear-gradient(135deg, #ed64a6, #d53f8c);
+      }
+
+      .characteristic-card.complex {
+        background: linear-gradient(135deg, #48bb78, #38a169);
+      }
+
+      .characteristic-card.deteriorate {
+        background: linear-gradient(135deg, #ed8936, #dd6b20);
+      }
+
+      .characteristic-card.malleable {
+        background: linear-gradient(135deg, #9f7aea, #805ad5);
+      }
+
+      .characteristic-title {
+        font-size: 1.5em;
+        font-weight: bold;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+      }
+
+      .characteristic-icon {
+        font-size: 1.8em;
+        margin-right: 10px;
+      }
+
+      .characteristic-description {
+        font-size: 1.1em;
+        line-height: 1.6;
+        margin-bottom: 15px;
+      }
+
+      .characteristic-details {
+        display: none;
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 2px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .characteristic-details.active {
+        display: block;
+        animation: fadeIn 0.5s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .implication-box {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 15px;
+        border-radius: 10px;
+        margin: 10px 0;
+      }
+
+      .implication-title {
+        font-weight: bold;
+        margin-bottom: 8px;
+      }
+
+      .discussion-prompt {
+        background: #e6f3ff;
+        border-left: 5px solid #0066cc;
+        padding: 25px;
+        border-radius: 10px;
+        margin: 30px 0;
+      }
+
+      .discussion-title {
+        font-size: 1.3em;
+        font-weight: bold;
+        color: #0066cc;
+        margin-bottom: 15px;
+      }
+
+      .quality-attributes {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        margin: 30px 0;
+      }
+
+      .attribute-card {
+        background: #f8f9fa;
+        border: 2px solid #e9ecef;
+        border-radius: 15px;
+        padding: 20px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .attribute-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        border-color: #667eea;
+      }
+
+      .attribute-card.functionality {
+        border-left: 5px solid #28a745;
+      }
+
+      .attribute-card.reliability {
+        border-left: 5px solid #dc3545;
+      }
+
+      .attribute-card.usability {
+        border-left: 5px solid #ffc107;
+      }
+
+      .attribute-card.performance {
+        border-left: 5px solid #17a2b8;
+      }
+
+      .attribute-card.security {
+        border-left: 5px solid #6f42c1;
+      }
+
+      .attribute-title {
+        font-size: 1.3em;
+        font-weight: bold;
+        color: #2d3748;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+      }
+
+      .attribute-icon {
+        font-size: 1.5em;
+        margin-right: 10px;
+      }
+
+      .attribute-description {
+        color: #4a5568;
+        margin-bottom: 15px;
+        line-height: 1.5;
+      }
+
+      .attribute-example {
+        display: none;
+        background: #e8f4fd;
+        padding: 15px;
+        border-radius: 8px;
+        border-left: 4px solid #4299e1;
+      }
+
+      .attribute-example.active {
+        display: block;
+        animation: slideIn 0.5s ease;
+      }
+
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateX(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .example-title {
+        font-weight: bold;
+        color: #2b6cb0;
+        margin-bottom: 8px;
+      }
+
+      .slide-navigation {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin: 20px 0;
+        flex-wrap: wrap;
+      }
+
+      .slide-nav-button {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-weight: bold;
+        font-size: 0.9em;
+      }
+
+      .slide-nav-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      .slide-nav-button.active {
+        background: linear-gradient(135deg, #48bb78, #38a169);
+        box-shadow: 0 5px 15px rgba(72, 187, 120, 0.4);
+      }
+
+      .slide {
+        animation: slideIn 0.5s ease;
+      }
+
+      .scenario-button {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        border-radius: 25px;
+        font-size: 1.1em;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin: 10px;
+      }
+
+      .scenario-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      .scenario-result {
+        display: none;
+        margin-top: 20px;
+        padding: 20px;
+        background: #f8f9fa;
+        border-radius: 10px;
+        border-left: 4px solid #28a745;
+      }
+
+      .scenario-result.active {
+        display: block;
+        animation: slideIn 0.5s ease;
+      }
+
+      /* Cause-Effect Styles */
+      .cause-effect-item {
+        display: flex;
+        align-items: center;
+        background: white;
+        border-radius: 15px;
+        padding: 20px;
+        margin: 20px 0;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      .cause-effect-item:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      .process-box,
+      .product-box {
+        flex: 1;
+        min-width: 200px;
+        padding: 15px;
+        border-radius: 10px;
+        text-align: center;
+      }
+
+      .process-box {
+        background: linear-gradient(135deg, #4299e1, #3182ce);
+        color: white;
+      }
+
+      .product-box {
+        background: linear-gradient(135deg, #48bb78, #38a169);
+        color: white;
+      }
+
+      .process-title,
+      .product-title {
+        font-size: 1.1em;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+
+      .process-description,
+      .product-description {
+        font-size: 1em;
+        line-height: 1.4;
+      }
+
+      .arrow {
+        font-size: 2em;
+        color: #667eea;
+        font-weight: bold;
+      }
+
+      .cause-effect-details {
+        display: none;
+        width: 100%;
+        margin-top: 15px;
+        padding: 15px;
+        background: #f7fafc;
+        border-radius: 8px;
+        border-left: 4px solid #4299e1;
+      }
+
+      .cause-effect-details.active {
+        display: block;
+        animation: fadeIn 0.5s ease;
+      }
+
+      .analogy-box {
+        background: linear-gradient(135deg, #ed8936, #dd6b20);
+        color: white;
+        padding: 25px;
+        border-radius: 15px;
+        margin: 30px 0;
+        text-align: center;
+      }
+
+      .analogy-title {
+        font-size: 1.3em;
+        font-weight: bold;
+        margin-bottom: 15px;
+      }
+
+      /* Case Study Styles */
+      .case-study-header {
+        text-align: center;
+        background: linear-gradient(135deg, #e53e3e, #c53030);
+        color: white;
+        padding: 30px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+      }
+
+      .case-title {
+        font-size: 2em;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+
+      .case-subtitle {
+        font-size: 1.2em;
+        opacity: 0.9;
+      }
+
+      .case-facts {
+        background: #f8f9fa;
+        padding: 25px;
+        border-radius: 15px;
+        margin: 20px 0;
+      }
+
+      .fact-item {
+        display: flex;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      .fact-item:last-child {
+        border-bottom: none;
+      }
+
+      .fact-label {
+        font-weight: bold;
+        color: #2d3748;
+        min-width: 100px;
+        margin-right: 15px;
+      }
+
+      .fact-value {
+        color: #4a5568;
+        flex: 1;
+      }
+
+      .technical-cause {
+        background: #fff5f5;
+        border-left: 5px solid #e53e3e;
+        padding: 25px;
+        border-radius: 10px;
+        margin: 30px 0;
+      }
+
+      .cause-title {
+        font-size: 1.4em;
+        font-weight: bold;
+        color: #c53030;
+        margin-bottom: 20px;
+      }
+
+      .cause-explanation {
+        color: #4a5568;
+        line-height: 1.6;
+      }
+
+      .debate-section {
+        margin: 30px 0;
+      }
+
+      .debate-title {
+        font-size: 1.5em;
+        font-weight: bold;
+        color: #2d3748;
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      .debate-options {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        margin: 30px 0;
+      }
+
+      .debate-option {
+        background: white;
+        border: 2px solid #e2e8f0;
+        border-radius: 15px;
+        padding: 20px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .debate-option:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        border-color: #667eea;
+      }
+
+      .argument-title {
+        font-size: 1.2em;
+        font-weight: bold;
+        color: #2d3748;
+        margin-bottom: 10px;
+      }
+
+      .argument-preview {
+        color: #718096;
+        font-style: italic;
+        margin-bottom: 15px;
+      }
+
+      .argument-details {
+        display: none;
+        margin-top: 15px;
+        padding-top: 15px;
+        border-top: 2px solid #e2e8f0;
+        color: #4a5568;
+        line-height: 1.5;
+      }
+
+      .argument-details.active {
+        display: block;
+        animation: fadeIn 0.5s ease;
+      }
+
+      .debate-conclusion {
+        background: #e6f3ff;
+        border-left: 5px solid #0066cc;
+        padding: 20px;
+        border-radius: 10px;
+        margin-top: 30px;
+      }
+
+      .conclusion-prompt {
+        color: #2b6cb0;
+        font-size: 1.1em;
+        text-align: center;
+      }
+
+      @media (max-width: 768px) {
+        .main-title {
+          font-size: 2em;
+        }
+
+        .subtitle {
+          font-size: 1.2em;
+        }
+
+        .characteristics-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .quality-attributes {
+          grid-template-columns: 1fr;
+        }
+
+        .container {
+          padding: 10px;
+        }
+
+        .slide-navigation {
+          gap: 10px;
+        }
+
+        .slide-nav-button {
+          padding: 10px 15px;
+          font-size: 0.8em;
+        }
+
+        .cause-effect-item {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .arrow {
+          transform: rotate(90deg);
+        }
+
+        .debate-options {
+          grid-template-columns: 1fr;
+        }
+
+        .case-title {
+          font-size: 1.5em;
+        }
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      .session-toolbar {
+        margin-bottom: 24px;
+      }
+
+      .session-toolbar-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+        padding: 1rem 1.5rem;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        box-shadow: 0 20px 40px rgba(67, 56, 202, 0.15);
+        backdrop-filter: blur(14px) saturate(120%);
+      }
+
+      .session-toolbar-info {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        color: #1a202c;
+      }
+
+      .session-toolbar-badge {
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 1rem;
+        color: #fff;
+        box-shadow: 0 12px 25px rgba(118, 75, 162, 0.35);
+      }
+
+      .session-toolbar-kicker {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #5a67d8;
+        font-weight: 600;
+        margin-bottom: 0.2rem;
+      }
+
+      .session-toolbar-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #1a202c;
+        margin: 0;
+      }
+
+      .slide-toolbar {
+        margin-top: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.35);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8),
+          0 10px 25px rgba(102, 126, 234, 0.2);
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+      }
+
+      .slide-toolbar::-webkit-scrollbar {
+        display: none;
+      }
+
+      .slide-tab {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.45rem 1.1rem;
+        border-radius: 9999px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        color: #3730a3;
+        background: rgba(255, 255, 255, 0.9);
+        border: 1px solid rgba(99, 102, 241, 0.2);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9),
+          0 6px 16px rgba(79, 70, 229, 0.15);
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease,
+          background 0.2s ease, color 0.2s ease;
+        white-space: nowrap;
+        scroll-snap-align: center;
+      }
+
+      .slide-tab:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 12px 24px rgba(79, 70, 229, 0.25);
+        background: rgba(255, 255, 255, 1);
+      }
+
+      .slide-tab:focus-visible {
+        outline: 2px solid rgba(99, 102, 241, 0.6);
+        outline-offset: 3px;
+      }
+
+      .slide-tab-active {
+        color: #fff;
+        background: linear-gradient(135deg, #4f46e5, #7c3aed);
+        border-color: transparent;
+        box-shadow: 0 16px 32px rgba(79, 70, 229, 0.35);
+      }
+
+      .slide-tab-active::after {
+        content: "";
+        position: absolute;
+        left: 20%;
+        right: 20%;
+        bottom: -6px;
+        height: 4px;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.8);
+      }
+
+      @media (max-width: 768px) {
+        .session-toolbar-card {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .slide-toolbar {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+
+    <main class="container" role="main">
+
+      <header class="session-toolbar" aria-label="Navegación de la sesión 3">
+        <div class="session-toolbar-card">
+          <div class="session-toolbar-info">
+            <div class="session-toolbar-badge">3</div>
+            <div>
+              <p class="session-toolbar-kicker">Sesión 3</p>
+              <h1 class="session-toolbar-title">Calidad en el Mundo del Software</h1>
+            </div>
+          </div>
+        </div>
+      </header>
+      <!-- Slide 1: Title -->
+      <div id="slide1" class="slide">
+        <div class="header">
+          <div class="main-title">Calidad en el Mundo del Software</div>
+          <div class="subtitle">
+            ¿Por qué un bug no es lo mismo que un tornillo defectuoso?
+          </div>
+          <div class="sources">
+            <strong>Fuentes:</strong><br />
+            "Ingeniería de Software" - Ian Sommerville<br />
+            "Ingeniería del software: un enfoque práctico" - Roger S. Pressman
+          </div>
+        </div>
+
+        <div class="engagement-section">
+          <div class="engagement-title">Pregunta Inicial</div>
+          <p>
+            <strong
+              >Piensen en las diferencias fundamentales entre fabricar un objeto
+              físico y construir software.</strong
+            >
+          </p>
+          <p>
+            ¿Qué hace que la calidad del software sea un desafío único comparado
+            con la manufactura tradicional?
+          </p>
+        </div>
+      </div>
+
+      <!-- Slide 2: Why Software is Different -->
+      <div id="slide2" class="slide hidden" aria-hidden="true">
+        <div class="content-section">
+          <div class="section-title">La Naturaleza Única del Software</div>
+
+          <div class="characteristics-grid">
+            <!-- Intangibility -->
+            <div
+              class="characteristic-card intangible"
+              onclick="toggleCharacteristic('intangible')"
+            >
+              <div class="characteristic-title">
+                <span class="characteristic-icon">👻</span>
+                Intangibilidad
+              </div>
+              <div class="characteristic-description">
+                El software no se puede tocar ni ver en un sentido físico. Sus
+                defectos son invisibles hasta que se manifiestan en la
+                ejecución.
+              </div>
+              <div id="intangible-details" class="characteristic-details">
+                <div class="implication-box">
+                  <div class="implication-title">
+                    🔍 Implicación en la Calidad:
+                  </div>
+                  No podemos aplicar inspección visual como en una línea de
+                  ensamblaje. La calidad debe ser inferida a través de pruebas,
+                  revisiones de código y análisis del comportamiento del
+                  sistema.
+                </div>
+              </div>
+            </div>
+
+            <!-- Complexity -->
+            <div
+              class="characteristic-card complex"
+              onclick="toggleCharacteristic('complex')"
+            >
+              <div class="characteristic-title">
+                <span class="characteristic-icon">🧩</span>
+                Complejidad Lógica
+              </div>
+              <div class="characteristic-description">
+                Incluso aplicaciones aparentemente sencillas pueden tener
+                millones de caminos lógicos. La complejidad no es visible
+                externamente.
+              </div>
+              <div id="complex-details" class="characteristic-details">
+                <div class="implication-box">
+                  <div class="implication-title">
+                    ⚡ Implicación en la Calidad:
+                  </div>
+                  Es imposible probar exhaustivamente todos los posibles estados
+                  y rutas de un software. La calidad se enfoca en gestionar esta
+                  complejidad a través de un buen diseño y estrategias de prueba
+                  inteligentes.
+                </div>
+              </div>
+            </div>
+
+            <!-- Deterioration -->
+            <div
+              class="characteristic-card deteriorate"
+              onclick="toggleCharacteristic('deteriorate')"
+            >
+              <div class="characteristic-title">
+                <span class="characteristic-icon">📉</span>
+                No se "desgasta", pero se "deteriora"
+              </div>
+              <div class="characteristic-description">
+                El software no sufre desgaste físico como un motor. Sin embargo,
+                su calidad se degrada con el tiempo si no se mantiene.
+              </div>
+              <div id="deteriorate-details" class="characteristic-details">
+                <div class="implication-box">
+                  <div class="implication-title">🔄 ¿Cómo se deteriora?</div>
+                  • Cada cambio (para corregir un error o añadir una función)
+                  aumenta la complejidad y el riesgo de introducir nuevos
+                  defectos (entropía del software)<br />
+                  • El entorno (SO, hardware, APIs) cambia, volviéndolo obsoleto
+                </div>
+              </div>
+            </div>
+
+            <!-- Malleability -->
+            <div
+              class="characteristic-card malleable"
+              onclick="toggleCharacteristic('malleable')"
+            >
+              <div class="characteristic-title">
+                <span class="characteristic-icon">🔧</span>
+                Maleabilidad Extrema
+              </div>
+              <div class="characteristic-description">
+                El software es "suave" (soft-ware), lo que significa que es
+                relativamente fácil de cambiar. Esto crea una expectativa
+                peligrosa en los clientes.
+              </div>
+              <div id="malleable-details" class="characteristic-details">
+                <div class="implication-box">
+                  <div class="implication-title">
+                    ⚠️ Implicación en la Calidad:
+                  </div>
+                  La presión por cambios constantes y rápidos puede llevar a
+                  soluciones apresuradas que degradan la arquitectura y la
+                  calidad a largo plazo. Un buen proceso de calidad debe
+                  gestionar estos cambios de forma controlada.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="discussion-prompt">
+            <div class="discussion-title">💭 Punto de Discusión</div>
+            <p>
+              <strong
+                >¿Por qué la "maleabilidad" del software es tanto una bendición
+                como una maldición para los ingenieros de software?</strong
+              >
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3: Product Quality -->
+      <div id="slide3" class="slide hidden" aria-hidden="true">
+        <div class="content-section">
+          <div class="section-title">
+            La Calidad que el Usuario Experimenta: Calidad de Producto
+          </div>
+
+          <div class="engagement-section">
+            <div class="engagement-title">Definición</div>
+            <p>
+              Se enfoca en las características del software entregado, evaluando
+              qué tan bien se comporta desde la perspectiva del usuario y su
+              cumplimiento con los requisitos funcionales y no funcionales.
+            </p>
+          </div>
+
+          <h3
+            style="
+              text-align: center;
+              margin: 30px 0;
+              font-size: 1.5em;
+              color: #2d3748;
+            "
+          >
+            Atributos Clave (Basados en el modelo ISO/IEC 25010)
+          </h3>
+
+          <div class="quality-attributes">
+            <!-- Functionality -->
+            <div
+              class="attribute-card functionality"
+              onclick="toggleAttribute('functionality')"
+            >
+              <div class="attribute-title">
+                <span class="attribute-icon">⚙️</span>
+                Funcionalidad
+              </div>
+              <div class="attribute-description">
+                ¿El software hace lo que se supone que debe hacer?
+              </div>
+              <div id="functionality-example" class="attribute-example">
+                <div class="example-title">Ejemplo:</div>
+                En una app de e-commerce, ¿el botón "Añadir al carrito"
+                realmente añade el producto al carrito?
+              </div>
+            </div>
+
+            <!-- Reliability -->
+            <div
+              class="attribute-card reliability"
+              onclick="toggleAttribute('reliability')"
+            >
+              <div class="attribute-title">
+                <span class="attribute-icon">🛡️</span>
+                Fiabilidad
+              </div>
+              <div class="attribute-description">
+                ¿Funciona de manera consistente y sin fallos en condiciones
+                normales?
+              </div>
+              <div id="reliability-example" class="attribute-example">
+                <div class="example-title">Ejemplo:</div>
+                ¿La aplicación se cierra inesperadamente mientras el usuario
+                está navegando por el catálogo?
+              </div>
+            </div>
+
+            <!-- Usability -->
+            <div
+              class="attribute-card usability"
+              onclick="toggleAttribute('usability')"
+            >
+              <div class="attribute-title">
+                <span class="attribute-icon">👤</span>
+                Usabilidad
+              </div>
+              <div class="attribute-description">
+                ¿Es fácil de aprender, de usar y estéticamente agradable para el
+                usuario?
+              </div>
+              <div id="usability-example" class="attribute-example">
+                <div class="example-title">Ejemplo:</div>
+                ¿Un nuevo usuario puede encontrar y completar el proceso de pago
+                sin necesidad de un manual?
+              </div>
+            </div>
+
+            <!-- Performance -->
+            <div
+              class="attribute-card performance"
+              onclick="toggleAttribute('performance')"
+            >
+              <div class="attribute-title">
+                <span class="attribute-icon">⚡</span>
+                Rendimiento (Eficiencia)
+              </div>
+              <div class="attribute-description">
+                ¿Es rápido y utiliza los recursos (CPU, memoria, red) de manera
+                eficiente?
+              </div>
+              <div id="performance-example" class="attribute-example">
+                <div class="example-title">Ejemplo:</div>
+                ¿Cuánto tarda en cargar la página principal con 100 productos?
+                ¿La app consume demasiada batería en el móvil?
+              </div>
+            </div>
+
+            <!-- Security -->
+            <div
+              class="attribute-card security"
+              onclick="toggleAttribute('security')"
+            >
+              <div class="attribute-title">
+                <span class="attribute-icon">🔒</span>
+                Seguridad
+              </div>
+              <div class="attribute-description">
+                ¿Protege la información contra accesos no autorizados y resiste
+                ataques?
+              </div>
+              <div id="security-example" class="attribute-example">
+                <div class="example-title">Ejemplo:</div>
+                ¿Las contraseñas de los usuarios se almacenan de forma cifrada
+                en la base de datos?
+              </div>
+            </div>
+          </div>
+
+          <div class="discussion-prompt">
+            <div class="discussion-title">🎵 Punto de Discusión - Spotify</div>
+            <p>
+              <strong
+                >Para una aplicación como Spotify, ¿cuáles dos atributos de
+                calidad de producto creen que son los MÁS importantes para su
+                éxito? ¿Por qué?</strong
+              >
+            </p>
+
+            <div
+              style="
+                display: flex;
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+                margin-top: 20px;
+              "
+            >
+              <button
+                class="scenario-button"
+                onclick="showSpotifyScenario('performance')"
+              >
+                ⚡ Rendimiento
+              </button>
+              <button
+                class="scenario-button"
+                onclick="showSpotifyScenario('usability')"
+              >
+                👤 Usabilidad
+              </button>
+              <button
+                class="scenario-button"
+                onclick="showSpotifyScenario('reliability')"
+              >
+                🛡️ Fiabilidad
+              </button>
+            </div>
+
+            <div id="spotify-performance" class="scenario-result">
+              <strong>✅ Excelente elección!</strong> El rendimiento es crítico
+              para Spotify porque:
+              <ul style="margin-top: 10px; padding-left: 20px">
+                <li>
+                  Los usuarios esperan que la música se reproduzca
+                  instantáneamente
+                </li>
+                <li>
+                  El buffering o la lentitud arruina completamente la
+                  experiencia musical
+                </li>
+                <li>
+                  Debe funcionar bien incluso con conexiones de red variables
+                </li>
+              </ul>
+            </div>
+
+            <div id="spotify-usability" class="scenario-result">
+              <strong>✅ Muy buena opción!</strong> La usabilidad es fundamental
+              porque:
+              <ul style="margin-top: 10px; padding-left: 20px">
+                <li>
+                  Los usuarios deben encontrar música fácilmente entre millones
+                  de canciones
+                </li>
+                <li>La interfaz debe ser intuitiva para todas las edades</li>
+                <li>
+                  La experiencia debe ser fluida entre dispositivos (móvil,
+                  desktop, auto)
+                </li>
+              </ul>
+            </div>
+
+            <div id="spotify-reliability" class="scenario-result">
+              <strong>✅ Absolutamente correcto!</strong> La fiabilidad es
+              esencial porque:
+              <ul style="margin-top: 10px; padding-left: 20px">
+                <li>
+                  La música no puede cortarse o fallar durante la reproducción
+                </li>
+                <li>
+                  Los usuarios confían en Spotify para sus momentos importantes
+                  (ejercicio, trabajo, relajación)
+                </li>
+                <li>
+                  Cualquier fallo interrumpe una experiencia muy personal y
+                  emocional
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 4: Process Quality -->
+      <div id="slide4" class="slide hidden" aria-hidden="true">
+        <div class="content-section">
+          <div class="section-title">
+            La Calidad Detrás de Escena: Calidad de Proceso
+          </div>
+
+          <div class="engagement-section">
+            <div class="engagement-title">Definición</div>
+            <p>
+              Se enfoca en la madurez, eficacia y consistencia de las
+              actividades, métodos y estándares utilizados para construir y
+              mantener el software.
+              <strong
+                >Un buen proceso no garantiza un buen producto, pero lo hace
+                repetible y predecible.</strong
+              >
+            </p>
+          </div>
+
+          <h3
+            style="
+              text-align: center;
+              margin: 30px 0;
+              font-size: 1.5em;
+              color: #2d3748;
+            "
+          >
+            Atributos Clave
+          </h3>
+
+          <div class="quality-attributes">
+            <!-- Predictability -->
+            <div
+              class="attribute-card functionality"
+              onclick="toggleAttribute('predictability')"
+            >
+              <div class="attribute-title">
+                <span class="attribute-icon">📊</span>
+                Predictibilidad
+              </div>
+              <div class="attribute-description">
+                ¿Qué tan buenas son nuestras estimaciones de tiempo y costo?
+                ¿Podemos cumplir consistentemente con las fechas de entrega?
+              </div>
+              <div id="predictability-example" class="attribute-example">
+                <div class="example-title">Ejemplo:</div>
+                Un equipo con un proceso de alta calidad puede predecir con un
+                margen de error bajo cuánto tiempo tomará desarrollar una nueva
+                funcionalidad.
+              </div>
+            </div>
+
+            <!-- Defect Detection -->
+            <div
+              class="attribute-card reliability"
+              onclick="toggleAttribute('defect-detection')"
+            >
+              <div class="attribute-title">
+                <span class="attribute-icon">🔍</span>
+                Eficacia en la Detección de Defectos
+              </div>
+              <div class="attribute-description">
+                ¿Qué tan temprano en el ciclo de vida encontramos los errores?
+              </div>
+              <div id="defect-detection-example" class="attribute-example">
+                <div class="example-title">Ejemplo:</div>
+                Un proceso eficaz encuentra la mayoría de los defectos durante
+                las revisiones de código y las pruebas unitarias, en lugar de
+                que los encuentre el cliente en producción.
+              </div>
+            </div>
+
+            <!-- Standards Adherence -->
+            <div
+              class="attribute-card usability"
+              onclick="toggleAttribute('standards')"
+            >
+              <div class="attribute-title">
+                <span class="attribute-icon">📋</span>
+                Adherencia a Estándares
+              </div>
+              <div class="attribute-description">
+                ¿El equipo sigue consistentemente las guías de estilo de
+                codificación, los procedimientos de gestión de cambios y los
+                estándares de documentación?
+              </div>
+              <div id="standards-example" class="attribute-example">
+                <div class="example-title">Ejemplo:</div>
+                Todos los desarrolladores formatean su código de la misma
+                manera, lo que facilita las revisiones y el mantenimiento.
+              </div>
+            </div>
+
+            <!-- Process Maintainability -->
+            <div
+              class="attribute-card performance"
+              onclick="toggleAttribute('maintainability')"
+            >
+              <div class="attribute-title">
+                <span class="attribute-icon">🔧</span>
+                Mantenibilidad del Proceso
+              </div>
+              <div class="attribute-description">
+                ¿Nuestra forma de trabajar es adaptable? ¿Podemos incorporar
+                nuevas herramientas o técnicas para mejorar?
+              </div>
+              <div id="maintainability-example" class="attribute-example">
+                <div class="example-title">Ejemplo:</div>
+                El equipo puede adoptar nuevas herramientas de testing o
+                metodologías ágiles sin disrumpir completamente su flujo de
+                trabajo.
+              </div>
+            </div>
+          </div>
+
+          <div class="discussion-prompt">
+            <div class="discussion-title">🏢 Punto de Discusión</div>
+            <p>
+              <strong
+                >¿Por qué una startup podría enfocarse más en la calidad de
+                producto al inicio, mientras que una gran corporación bancaria
+                podría obsesionarse con la calidad de proceso?</strong
+              >
+            </p>
+
+            <div
+              style="
+                display: flex;
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+                margin-top: 20px;
+              "
+            >
+              <button
+                class="scenario-button"
+                onclick="showProcessScenario('startup')"
+              >
+                🚀 Startup
+              </button>
+              <button
+                class="scenario-button"
+                onclick="showProcessScenario('bank')"
+              >
+                🏦 Banco
+              </button>
+            </div>
+
+            <div id="process-startup" class="scenario-result">
+              <strong>🚀 Startup - Enfoque en Producto:</strong>
+              <ul style="margin-top: 10px; padding-left: 20px">
+                <li>
+                  <strong>Supervivencia:</strong> Necesitan demostrar valor
+                  rápidamente para conseguir inversión
+                </li>
+                <li>
+                  <strong>Velocidad:</strong> El tiempo al mercado es crítico,
+                  los procesos pueden ralentizar
+                </li>
+                <li>
+                  <strong>Flexibilidad:</strong> Cambios constantes de dirección
+                  hacen que procesos rígidos sean contraproducentes
+                </li>
+                <li>
+                  <strong>Recursos limitados:</strong> No pueden permitirse
+                  procesos complejos con equipos pequeños
+                </li>
+              </ul>
+            </div>
+
+            <div id="process-bank" class="scenario-result">
+              <strong>🏦 Banco - Enfoque en Proceso:</strong>
+              <ul style="margin-top: 10px; padding-left: 20px">
+                <li>
+                  <strong>Regulación:</strong> Deben cumplir estrictas
+                  normativas financieras y auditorías
+                </li>
+                <li>
+                  <strong>Riesgo:</strong> Un error puede costar millones y
+                  dañar la confianza del cliente
+                </li>
+                <li>
+                  <strong>Escala:</strong> Cientos de desarrolladores necesitan
+                  coordinación y consistencia
+                </li>
+                <li>
+                  <strong>Estabilidad:</strong> Los sistemas financieros
+                  requieren predictibilidad y confiabilidad
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 5: Process to Product Connection -->
+      <div id="slide5" class="slide hidden" aria-hidden="true">
+        <div class="content-section">
+          <div class="section-title">
+            Causa y Efecto en la Calidad del Software
+          </div>
+
+          <div class="engagement-section">
+            <div class="engagement-title">
+              La Conexión Inevitable: Proceso → Producto
+            </div>
+            <p>
+              Cada decisión de proceso tiene un impacto directo en la calidad
+              del producto final.
+            </p>
+          </div>
+
+          <div class="cause-effect-container" style="margin: 30px 0">
+            <div
+              class="cause-effect-item"
+              onclick="toggleCauseEffect('peer-reviews')"
+            >
+              <div class="process-box">
+                <div class="process-title">🔍 PROCESO</div>
+                <div class="process-description">
+                  Implementar Revisiones de Código por Pares (Peer Reviews)
+                </div>
+              </div>
+              <div class="arrow">→</div>
+              <div class="product-box">
+                <div class="product-title">📦 PRODUCTO</div>
+                <div class="product-description">
+                  Código más legible, menos defectos, conocimiento compartido en
+                  el equipo
+                </div>
+              </div>
+              <div id="peer-reviews-details" class="cause-effect-details">
+                <strong>¿Por qué funciona?</strong> Cuatro ojos ven más que dos.
+                Las revisiones detectan errores lógicos, mejoran la legibilidad
+                y transfieren conocimiento entre desarrolladores.
+              </div>
+            </div>
+
+            <div class="cause-effect-item" onclick="toggleCauseEffect('ci-cd')">
+              <div class="process-box">
+                <div class="process-title">🔍 PROCESO</div>
+                <div class="process-description">
+                  Mantener un sistema de Integración Continua con pruebas
+                  automatizadas
+                </div>
+              </div>
+              <div class="arrow">→</div>
+              <div class="product-box">
+                <div class="product-title">📦 PRODUCTO</div>
+                <div class="product-description">
+                  Detección inmediata de regresiones, mayor fiabilidad de la
+                  build
+                </div>
+              </div>
+              <div id="ci-cd-details" class="cause-effect-details">
+                <strong>¿Por qué funciona?</strong> La automatización elimina
+                errores humanos y detecta problemas inmediatamente, antes de que
+                se acumulen y sean más difíciles de resolver.
+              </div>
+            </div>
+
+            <div
+              class="cause-effect-item"
+              onclick="toggleCauseEffect('prototyping')"
+            >
+              <div class="process-box">
+                <div class="process-title">🔍 PROCESO</div>
+                <div class="process-description">
+                  Realizar prototipado y pruebas de usabilidad con usuarios
+                  reales
+                </div>
+              </div>
+              <div class="arrow">→</div>
+              <div class="product-box">
+                <div class="product-title">📦 PRODUCTO</div>
+                <div class="product-description">
+                  Una interfaz más intuitiva y una mayor satisfacción del
+                  cliente
+                </div>
+              </div>
+              <div id="prototyping-details" class="cause-effect-details">
+                <strong>¿Por qué funciona?</strong> Los desarrolladores no son
+                usuarios típicos. Probar con usuarios reales revela problemas de
+                usabilidad que nunca habríamos imaginado.
+              </div>
+            </div>
+          </div>
+
+          <div class="analogy-box">
+            <div class="analogy-title">🍰 Analogía</div>
+            <p>
+              <em
+                >"Intentar lograr un producto de software de alta calidad con un
+                proceso de baja calidad es como intentar hornear un pastel
+                gourmet comprando ingredientes al azar, sin seguir una receta y
+                sin precalentar el horno. Podrías tener suerte una vez, pero
+                nunca podrás repetir el éxito."</em
+              >
+            </p>
+          </div>
+
+          <div class="conclusion-box">
+            <div class="conclusion-title">🔑 Conclusión Clave</div>
+            <p>
+              "Un proceso de alta calidad es la inversión más rentable para
+              lograr una calidad de producto sostenible y predecible."
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 6: Ariane 5 Case Study -->
+      <div id="slide6" class="slide hidden" aria-hidden="true">
+        <div class="content-section">
+          <div class="section-title">
+            Estudio de Caso: Cuando la Calidad Falla Espectacularmente
+          </div>
+
+          <div class="case-study-header">
+            <div class="case-title">🚀 Ariane 5, Vuelo 501</div>
+            <div class="case-subtitle">
+              El error de $370 millones de dólares
+            </div>
+          </div>
+
+          <div class="case-facts">
+            <div class="fact-item">
+              <span class="fact-label">📅 Fecha:</span>
+              <span class="fact-value">4 de junio de 1996</span>
+            </div>
+            <div class="fact-item">
+              <span class="fact-label">💥 Evento:</span>
+              <span class="fact-value"
+                >El cohete Ariane 5, en su vuelo inaugural, se autodestruyó 37
+                segundos después del despegue</span
+              >
+            </div>
+            <div class="fact-item">
+              <span class="fact-label">💰 Costo:</span>
+              <span class="fact-value"
+                >Aproximadamente $370 millones de dólares perdidos</span
+              >
+            </div>
+          </div>
+
+          <div class="technical-cause">
+            <div class="cause-title">🔧 Causa Raíz Técnica</div>
+            <div class="cause-explanation">
+              <p>
+                Un fragmento de código del sistema de navegación del
+                <strong>Ariane 4</strong> fue reutilizado en el
+                <strong>Ariane 5</strong>.
+              </p>
+              <br />
+              <p>
+                <strong>El problema:</strong> Una variable que medía la
+                velocidad horizontal era un número de
+                <em>64 bits en coma flotante</em>, pero fue convertida a un
+                <em>entero de 16 bits con signo</em>.
+              </p>
+              <br />
+              <p>
+                <strong>La falla:</strong> La velocidad del Ariane 5 era mucho
+                mayor que la del 4, lo que provocó un
+                <strong>desbordamiento de entero (integer overflow)</strong>. El
+                número era demasiado grande para caber en 16 bits, generando un
+                error no manejado que apagó el sistema de navegación primario y
+                el de respaldo (que ejecutaba el mismo software).
+              </p>
+            </div>
+          </div>
+
+          <div class="debate-section">
+            <div class="debate-title">⚖️ Pregunta para el Debate</div>
+            <p>
+              <strong>¿Fue esta una falla de PRODUCTO o de PROCESO?</strong>
+            </p>
+
+            <div class="debate-options">
+              <div
+                class="debate-option"
+                onclick="toggleDebateArgument('product')"
+              >
+                <div class="argument-title">
+                  📦 Argumento: "Falla de Producto"
+                </div>
+                <div class="argument-preview">
+                  El defecto estaba en el código...
+                </div>
+                <div id="product-argument" class="argument-details">
+                  <p>
+                    El defecto estaba en el código. La conversión de datos era
+                    incorrecta. Fue un bug, un problema técnico en el producto
+                    de software.
+                  </p>
+                  <ul style="margin-top: 10px; padding-left: 20px">
+                    <li>
+                      Error de programación: conversión incorrecta de tipos de
+                      datos
+                    </li>
+                    <li>Falta de validación de rangos en el código</li>
+                    <li>Bug técnico que causó el crash del sistema</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div
+                class="debate-option"
+                onclick="toggleDebateArgument('process')"
+              >
+                <div class="argument-title">
+                  🔍 Argumento: "Falla de Proceso"
+                </div>
+                <div class="argument-preview">
+                  ¿Por qué se reutilizó código sin analizar...
+                </div>
+                <div id="process-argument" class="argument-details">
+                  <p><strong>Las preguntas clave del proceso:</strong></p>
+                  <ul style="margin-top: 10px; padding-left: 20px">
+                    <li>
+                      ¿Por qué se reutilizó código sin analizar completamente su
+                      aplicabilidad en el nuevo entorno (un cohete más rápido)?
+                    </li>
+                    <li>
+                      ¿Por qué las especificaciones no consideraron el rango de
+                      valores de velocidad del nuevo cohete?
+                    </li>
+                    <li>
+                      ¿Por qué no se realizaron pruebas exhaustivas con los
+                      nuevos parámetros de vuelo?
+                    </li>
+                    <li>
+                      ¿Por qué el sistema de respaldo ejecutaba exactamente el
+                      mismo código defectuoso?
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="debate-conclusion">
+              <div class="conclusion-prompt">
+                <strong>💭 Para reflexionar:</strong> ¿Cuál argumento es más
+                convincente? ¿Puede ser ambos al mismo tiempo?
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <div class="qs-slide-fab">
+      <button
+        type="button"
+        class="qs-slide-fab__btn is-prev"
+        data-slide-direction="prev"
+        aria-label="Diapositiva anterior"
+      >
+        <span aria-hidden="true">←</span>
+      </button>
+      <button
+        type="button"
+        class="qs-slide-fab__btn is-next"
+        data-slide-direction="next"
+        aria-label="Diapositiva siguiente"
+      >
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
+    <script>
+      const slideButtons = Array.from(
+        document.querySelectorAll('.slide-toolbar .slide-tab')
+      );
+      const slides = Array.from(
+        document.querySelectorAll('main [id^="slide"]')
+      ).filter((element) => /^slide\d+$/i.test(element.id));
+      const mainContent = document.querySelector('main');
+      const fabButtons = Array.from(
+        document.querySelectorAll('.qs-slide-fab__btn')
+      );
+      const prevFab =
+        fabButtons.find((button) => button.dataset.slideDirection === 'prev') ||
+        null;
+      const nextFab =
+        fabButtons.find((button) => button.dataset.slideDirection === 'next') ||
+        null;
+      const totalSlides = Math.max(slides.length, slideButtons.length);
+      const prefersReducedMotion = (() => {
+        try {
+          return (
+            window.matchMedia &&
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          );
+        } catch (_) {
+          return false;
+        }
+      })();
+      let currentSlide = 1;
+
+      function updateFabState() {
+        if (!prevFab && !nextFab) return;
+        const isSingleSlide = totalSlides <= 1;
+        const atStart = isSingleSlide || currentSlide <= 1;
+        const atEnd = isSingleSlide || currentSlide >= totalSlides;
+
+        if (prevFab) {
+          prevFab.disabled = atStart;
+          prevFab.classList.toggle('is-disabled', atStart);
+          if (atStart) {
+            prevFab.setAttribute('aria-disabled', 'true');
+          } else {
+            prevFab.removeAttribute('aria-disabled');
+          }
+        }
+
+        if (nextFab) {
+          nextFab.disabled = atEnd;
+          nextFab.classList.toggle('is-disabled', atEnd);
+          if (atEnd) {
+            nextFab.setAttribute('aria-disabled', 'true');
+          } else {
+            nextFab.removeAttribute('aria-disabled');
+          }
+        }
+      }
+
+      function showSlide(slideNumber) {
+        if (totalSlides === 0) {
+          updateFabState();
+          return;
+        }
+
+        const targetSlide = Math.min(Math.max(slideNumber, 1), totalSlides);
+
+        slides.forEach((slide, index) => {
+          if (!slide) return;
+          const isActive = index + 1 === targetSlide;
+          slide.classList.toggle('hidden', !isActive);
+          slide.setAttribute('aria-hidden', isActive ? 'false' : 'true');
+        });
+
+        slideButtons.forEach((button, index) => {
+          const displayIndex = index + 1;
+          const isActive = displayIndex === targetSlide;
+          const slideElement = slides[index] ||
+            document.getElementById('slide' + displayIndex);
+
+          if (slideElement) {
+            slideElement.classList.toggle('hidden', !isActive);
+            slideElement.setAttribute('aria-hidden', isActive ? 'false' : 'true');
+          }
+
+          button.classList.toggle('slide-tab-active', isActive);
+          button.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          button.setAttribute('tabindex', isActive ? '0' : '-1');
+        });
+
+        const activeButton = document.getElementById(
+          'slide' + targetSlide + '-btn'
+        );
+
+        if (activeButton) {
+          const behavior = prefersReducedMotion ? 'auto' : 'smooth';
+          try {
+            requestAnimationFrame(() => {
+              activeButton.scrollIntoView({
+                behavior,
+                block: 'nearest',
+                inline: 'center',
+              });
+            });
+          } catch (_) {
+            if (!prefersReducedMotion) {
+              activeButton.scrollIntoView();
+            }
+          }
+        }
+
+        currentSlide = targetSlide;
+        updateFabState();
+
+        if (mainContent) {
+          const behavior = prefersReducedMotion ? 'auto' : 'smooth';
+          const rect = mainContent.getBoundingClientRect();
+          const scrollTop =
+            typeof window.scrollY === 'number'
+              ? window.scrollY
+              : window.pageYOffset || 0;
+
+          const resolveAnchorOffset = () => {
+            let computedOffset = 0;
+            try {
+              const docEl = document.documentElement;
+              if (docEl && typeof window.getComputedStyle === 'function') {
+                const value = window
+                  .getComputedStyle(docEl)
+                  .getPropertyValue('--anchor-offset');
+                const parsed = parseFloat(value);
+                if (!Number.isNaN(parsed) && Number.isFinite(parsed)) {
+                  computedOffset = Math.max(0, parsed);
+                }
+              }
+            } catch (_) {}
+
+            if (computedOffset) return computedOffset;
+
+            try {
+              const nav = document.querySelector('.qs-nav');
+              if (nav) {
+                const navRect = nav.getBoundingClientRect();
+                if (navRect && navRect.height) {
+                  computedOffset = Math.max(0, Math.round(navRect.height) + 12);
+                }
+              }
+            } catch (_) {}
+
+            return computedOffset;
+          };
+
+          const anchorOffset = resolveAnchorOffset();
+          const targetTop = Math.max(0, rect.top + scrollTop - anchorOffset);
+
+          if (typeof window.scrollTo === 'function') {
+            try {
+              window.scrollTo({ top: targetTop, behavior });
+            } catch (_) {
+              window.scrollTo(0, targetTop);
+            }
+          } else {
+            window.scrollTo(0, targetTop);
+          }
+        }
+      }
+
+      function nextSlide() {
+        if (totalSlides === 0) return;
+        showSlide(currentSlide + 1);
+      }
+
+      function previousSlide() {
+        if (totalSlides === 0) return;
+        showSlide(currentSlide - 1);
+      }
+
+      function goToSlide(slideNumber) {
+        showSlide(slideNumber);
+      }
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          previousSlide();
+        } else if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          nextSlide();
+        } else if (event.key === ' ' || event.key === 'Spacebar') {
+          event.preventDefault();
+          nextSlide();
+        } else if (/^[1-6]$/.test(event.key)) {
+          event.preventDefault();
+          showSlide(parseInt(event.key, 10));
+        }
+      });
+
+      slideButtons.forEach((button, index) => {
+        button.addEventListener('click', () => {
+          showSlide(index + 1);
+        });
+      });
+
+      fabButtons.forEach((button) => {
+        const direction = button.dataset.slideDirection;
+        if (direction === 'prev') {
+          button.addEventListener('click', () => {
+            previousSlide();
+          });
+        } else if (direction === 'next') {
+          button.addEventListener('click', () => {
+            nextSlide();
+          });
+        }
+      });
+
+      if (totalSlides > 0) {
+        showSlide(1);
+      } else {
+        updateFabState();
+      }
+
+      window.showSlide = showSlide;
+      window.nextSlide = nextSlide;
+      window.previousSlide = previousSlide;
+      window.goToSlide = goToSlide;
+
+      function toggleCharacteristic(characteristic) {
+        const details = document.getElementById(characteristic + '-details');
+        if (details) {
+          details.classList.toggle('active');
+        }
+      }
+
+      function toggleAttribute(attribute) {
+        const example = document.getElementById(attribute + '-example');
+        if (example) {
+          example.classList.toggle('active');
+        }
+      }
+
+      function showSpotifyScenario(type) {
+        document.querySelectorAll('.scenario-result').forEach((el) => {
+          el.classList.remove('active');
+        });
+        const target = document.getElementById('spotify-' + type);
+        if (target) {
+          target.classList.add('active');
+        }
+      }
+
+      function showProcessScenario(type) {
+        document.querySelectorAll('.scenario-result').forEach((el) => {
+          el.classList.remove('active');
+        });
+        const target = document.getElementById('process-' + type);
+        if (target) {
+          target.classList.add('active');
+        }
+      }
+
+      function toggleCauseEffect(item) {
+        const details = document.getElementById(item + '-details');
+        if (details) {
+          details.classList.toggle('active');
+        }
+      }
+
+      function toggleDebateArgument(type) {
+        const argument = document.getElementById(type + '-argument');
+        if (argument) {
+          argument.classList.toggle('active');
+        }
+      }
+
+      function resetAll() {
+        document.querySelectorAll('.characteristic-details').forEach((el) => {
+          el.classList.remove('active');
+        });
+        document.querySelectorAll('.attribute-example').forEach((el) => {
+          el.classList.remove('active');
+        });
+        document.querySelectorAll('.scenario-result').forEach((el) => {
+          el.classList.remove('active');
+        });
+        document.querySelectorAll('.cause-effect-details').forEach((el) => {
+          el.classList.remove('active');
+        });
+        document.querySelectorAll('.argument-details').forEach((el) => {
+          el.classList.remove('active');
+        });
+      }
+
+      document.addEventListener('click', (event) => {
+        if (event.target.tagName === 'BUTTON') {
+          event.target.style.transform = 'scale(0.95)';
+          setTimeout(() => {
+            event.target.style.transform = '';
+          }, 150);
+        }
+      });
+    </script>
+
+
+
+
+
+  <script defer src="js/back-home.js"></script>
+  <script defer src="js/nav-inject.js"></script>
+  
+<script type="module" src="js/layout.js"></script>
+</body>
+</html>

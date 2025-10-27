@@ -1,0 +1,219 @@
+/* ==========================================================================
+   CSS para el Dashboard Principal (/index.html)
+   ========================================================================== */
+
+/* --- Contenedor Principal del Dashboard --- */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--dashboard-grid-gap, clamp(28px, 4vw, 36px));
+  align-items: start;
+}
+
+/* ==================================================================
+   ESTILOS BASE UNIFICADOS PARA TODAS LAS TARJETAS DEL DASHBOARD
+   ================================================================== */
+.session-card,
+.student-uploads {
+  grid-column: span 12; /* Ocupa todo el ancho en móviles por defecto */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 20px 48px rgba(15, 23, 42, 0.12);
+  overflow: hidden;
+  isolation: isolate;
+  padding: 0;
+  transition: all var(--motion-duration) var(--motion-easing);
+}
+
+.session-card::before,
+.student-uploads::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(99, 102, 241, 0.08), transparent 60%);
+  opacity: 0.9;
+  pointer-events: none;
+  z-index: -1;
+}
+
+details[open].session-card,
+details[open].student-uploads {
+    box-shadow: 0 25px 55px rgba(15, 23, 42, 0.18);
+}
+
+.session-card > *,
+.student-uploads > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* --- Estilos para el <summary> de las tarjetas --- */
+.session-card__summary,
+.student-uploads__summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  cursor: pointer;
+  list-style: none;
+  margin: 0;
+  padding: clamp(1.5rem, 4vw, 2rem);
+  width: 100%;
+}
+
+.session-card__summary::-webkit-details-marker,
+.student-uploads__summary::-webkit-details-marker {
+  display: none;
+}
+
+/* --- Header dentro del <summary> --- */
+.session-card__header,
+.student-uploads__header {
+  display: grid;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.session-card__eyebrow,
+.student-uploads__eyebrow {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  color: var(--accent-hover);
+}
+
+.session-card h2,
+.student-uploads__title {
+  margin: 0;
+  font-size: clamp(1.6rem, 4vw, 2rem);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.session-card p,
+.student-uploads__description {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  max-width: 55ch;
+}
+
+/* --- Chevrón (flecha) --- */
+.session-card__chevron,
+.student-uploads__chevron {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft-stronger, rgba(99, 102, 241, 0.08));
+  color: var(--accent, #6366f1);
+  transition: transform var(--motion-duration-slow) var(--motion-easing-emphasized);
+}
+
+details[open] > summary .session-card__chevron,
+details[open] > summary .student-uploads__chevron {
+  transform: rotate(90deg);
+}
+
+.session-card__chevron::before,
+.student-uploads__chevron::before {
+  content: '→';
+  font-weight: bold;
+  font-size: 1.2rem;
+  transition: transform 0.25s ease;
+}
+
+/* --- Contenido del <body> de las tarjetas --- */
+.session-card__body,
+.student-uploads__body {
+  padding: 0 clamp(1.5rem, 4vw, 2rem) clamp(1.5rem, 4vw, 2rem);
+  border-top: 1px solid rgba(148, 163, 184, 0.24);
+  margin: 0;
+}
+
+/* --- Contenido Específico de Sesiones --- */
+.sessions-grid {
+  display: grid;
+  gap: clamp(18px, 3vw, 24px);
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  align-items: start;
+}
+
+.session-group {
+  display: grid;
+  gap: clamp(12px, 2vw, 16px);
+  padding: clamp(12px, 2vw, 18px);
+  border-radius: var(--radius-lg);
+  background: rgba(248, 250, 252, 0.82);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.session-group__header { display: flex; flex-direction: column; gap: 6px; }
+.session-group__badge {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(99, 102, 241, 0.12);
+  color: var(--accent-strong);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.session-group__title {
+  margin: 0;
+  font-size: clamp(1rem, 2.2vw, 1.1rem);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.session-group__list {
+  display: grid;
+  gap: clamp(6px, 1.6vw, 10px);
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+}
+.session-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 2vw, 14px);
+  border-radius: 18px;
+  background: rgba(248, 250, 252, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  color: var(--text-primary);
+  font-weight: 600;
+  text-decoration: none;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: all 0.25s ease;
+  font-size: clamp(0.85rem, 2vw, 0.95rem);
+}
+.session-btn:hover, .session-btn:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(99, 102, 241, 0.45);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.95);
+}
+
+/* --- AJUSTE DE ANCHOS EN ESCRITORIO --- */
+@media (min-width: 1080px) {
+  .session-card {
+    /* Ocupa 6 de 12 columnas (50%) */
+    grid-column: span 6;
+  }
+  .student-uploads {
+    /* Ocupa 6 de 12 columnas (50%) */
+    grid-column: span 6;
+  }
+  .session-group__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

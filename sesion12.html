@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sesión 12: Pruebas de Seguridad</title>
+    <link rel="stylesheet" href="css/layout.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+      body {
+        padding-top: calc(var(--nav-h, 60px) + 24px);
+        font-family: "Inter", sans-serif;
+        background: #764ba2;
+      }
+
+      .slide-transition {
+        transition: all 0.5s ease-in-out;
+      }
+
+      .gradient-bg {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+
+      .card-hover {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      .fade-in {
+        animation: fadeIn 0.8s ease-in;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .pulse-animation {
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+
+      .slide-counter {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 10px 15px;
+        border-radius: 20px;
+        font-weight: 600;
+        color: #374151;
+        z-index: 1000;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .highlight-box {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        border-radius: 1rem;
+        padding: 1.5rem;
+        margin: 1rem 0;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .security-icon {
+        width: 120px;
+        height: 120px;
+        background: linear-gradient(135deg, #dc2626, #991b1b);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 2rem;
+        color: white;
+        font-size: 3rem;
+        box-shadow: 0 8px 25px rgba(220, 38, 38, 0.3);
+      }
+
+      .shift-left-container {
+        background: white;
+        border-radius: 2rem;
+        padding: 3rem;
+        margin: 2rem 0;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .timeline-item {
+        background: white;
+        border-radius: 1rem;
+        padding: 2rem;
+        margin: 1rem 0;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        border-left: 6px solid;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        cursor: pointer;
+      }
+
+      .timeline-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      .old-way {
+        border-left-color: #ef4444;
+      }
+      .new-way {
+        border-left-color: #10b981;
+      }
+
+      .owasp-container {
+        background: white;
+        border-radius: 2rem;
+        padding: 3rem;
+        margin: 2rem 0;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .vulnerability-card {
+        background: white;
+        border-radius: 1rem;
+        padding: 2rem;
+        margin: 1.5rem 0;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        border: 3px solid;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        cursor: pointer;
+      }
+
+      .vulnerability-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+      }
+
+      .injection-card {
+        border-color: #dc2626;
+        background: linear-gradient(135deg, #fef2f2, #fee2e2);
+      }
+
+      .auth-card {
+        border-color: #f59e0b;
+        background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      }
+
+      .data-card {
+        border-color: #7c3aed;
+        background: linear-gradient(135deg, #faf5ff, #e9d5ff);
+      }
+
+      .code-example {
+        background: #1f2937;
+        color: #f9fafb;
+        padding: 1rem;
+        border-radius: 0.5rem;
+        font-family: "Courier New", monospace;
+        font-size: 0.9rem;
+        margin: 1rem 0;
+        border-left: 4px solid #ef4444;
+      }
+
+      .owasp-logo {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #1f2937, #374151);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem;
+        color: white;
+        font-weight: bold;
+        font-size: 1.2rem;
+      }
+
+      .fortress-animation {
+        animation: fortressGlow 3s ease-in-out infinite;
+      }
+
+      @keyframes fortressGlow {
+        0%,
+        100% {
+          box-shadow: 0 8px 25px rgba(220, 38, 38, 0.3);
+        }
+        50% {
+          box-shadow: 0 8px 35px rgba(220, 38, 38, 0.5);
+        }
+      }
+
+      .house-analogy {
+        background: linear-gradient(135deg, #059669, #047857);
+        border-radius: 1.5rem;
+        padding: 2rem;
+        margin: 2rem 0;
+        color: white;
+      }
+
+      .benefit-highlight {
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        border-radius: 1rem;
+        padding: 1.5rem;
+        margin: 1rem 0;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+
+      @media (max-width: 768px) {
+        .grid-responsive {
+          grid-template-columns: 1fr;
+          gap: 1rem;
+        }
+
+        .shift-left-container,
+        .owasp-container {
+          padding: 2rem 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body class="min-h-screen">
+    <!-- Slide Counter -->
+    <div class="slide-counter">
+      <span id="current-slide">1</span> / <span id="total-slides">3</span>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 py-8 pb-32">
+      <header class="session-toolbar" aria-label="Navegación de la sesión 12">
+        <div class="session-toolbar-card">
+          <div class="session-toolbar-info">
+            <div class="session-toolbar-badge">12</div>
+            <div>
+              <p class="session-toolbar-kicker">Sesión 12</p>
+              <h1 class="session-toolbar-title">Pruebas de Seguridad</h1>
+            </div>
+          </div>
+        </div>
+      </header>
+
+<!-- Slide 1: Título -->
+      <div id="slide1" class="slide-transition fade-in">
+        <div
+          class="gradient-bg rounded-2xl p-12 text-white text-center mb-8 card-hover"
+        >
+          <div class="max-w-4xl mx-auto">
+            <div class="security-icon fortress-animation">🏰</div>
+            <h1 class="text-5xl font-bold mb-6 pulse-animation">
+              Defendiendo la Fortaleza: Pruebas de Seguridad
+            </h1>
+            <h2 class="text-3xl font-semibold mb-8 opacity-90">
+              No es suficiente que el software funcione, debe funcionar de forma
+              segura
+            </h2>
+
+            <div class="highlight-box">
+              <div class="flex items-center justify-center mb-4">
+                <svg
+                  class="w-8 h-8 mr-3"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+                <h3 class="text-xl font-semibold">Filosofía de la Seguridad</h3>
+              </div>
+              <div class="text-lg opacity-90">
+                <p>"La seguridad no es un producto, es un proceso continuo"</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fuente -->
+        <div
+          class="bg-white bg-opacity-95 border-l-4 border-blue-500 p-6 rounded-r-lg shadow-lg"
+        >
+          <div class="flex items-start">
+            <svg
+              class="w-6 h-6 text-blue-500 mr-3 mt-1"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+            >
+              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <div>
+              <h4 class="text-lg font-semibold text-blue-800 mb-2">
+                Fuente base:
+              </h4>
+              <p class="text-blue-700 leading-relaxed">
+                <strong
+                  >"Software Quality Assurance: Integrating Testing, Security,
+                  and Audit"</strong
+                >
+                - Abu Sayed Mahfuz
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2: La Seguridad es un Atributo de Calidad -->
+      <div id="slide2" class="slide-transition hidden">
+        <div
+          class="bg-white bg-opacity-95 rounded-2xl shadow-xl p-8 mb-8 card-hover"
+        >
+          <div class="text-center mb-8">
+            <div class="text-6xl mb-4">🛡️</div>
+            <h2 class="text-4xl font-bold text-gray-800 mb-4">
+              La Seguridad es un Atributo de Calidad
+            </h2>
+            <h3 class="text-2xl text-red-600 font-semibold">
+              El Principio "Shift-Left Security"
+            </h3>
+          </div>
+
+          <!-- Introducción del Problema -->
+          <div
+            class="bg-gradient-to-r from-red-500 to-red-600 rounded-2xl p-8 text-white mb-8"
+          >
+            <div class="flex items-center justify-center mb-6">
+              <div class="text-4xl mr-4">⚠️</div>
+              <h3 class="text-2xl font-bold">El Problema Tradicional</h3>
+            </div>
+            <p class="text-xl text-center leading-relaxed opacity-95">
+              Durante años, la seguridad se consideraba una tarea para el
+              <strong>final del ciclo de desarrollo</strong>:
+              <em>"Primero hacemos que funcione, luego lo hacemos seguro"</em>.
+              Esta mentalidad es <strong>costosa y peligrosa</strong>.
+            </p>
+          </div>
+
+          <!-- Shift-Left Container -->
+          <div class="shift-left-container">
+            <div class="text-center mb-8">
+              <div class="text-4xl mb-4">⬅️</div>
+              <h3 class="text-3xl font-bold text-gray-800 mb-4">
+                El Enfoque Moderno: "Shift-Left Security"
+              </h3>
+              <p class="text-lg text-gray-600">
+                (Seguridad Desplazada a la Izquierda)
+              </p>
+            </div>
+
+            <!-- Concepto Principal -->
+            <div
+              class="bg-gradient-to-r from-green-500 to-emerald-600 rounded-2xl p-8 text-white mb-8"
+            >
+              <div class="flex items-center justify-center mb-6">
+                <div class="text-4xl mr-4">💡</div>
+                <h4 class="text-2xl font-bold">Concepto Fundamental</h4>
+              </div>
+              <p class="text-xl text-center leading-relaxed">
+                La seguridad
+                <strong>no es una capa que se añade al final</strong>, sino un
+                <strong>atributo de calidad fundamental</strong> que debe ser
+                diseñado, construido y verificado
+                <strong>desde el inicio</strong> del ciclo de vida del software.
+              </p>
+            </div>
+
+            <!-- Comparación Antes vs Ahora -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+              <div class="timeline-item old-way">
+                <div class="flex items-center mb-4">
+                  <div
+                    class="w-12 h-12 bg-red-500 rounded-full flex items-center justify-center mr-4"
+                  >
+                    <span class="text-white font-bold">❌</span>
+                  </div>
+                  <h4 class="text-xl font-bold text-red-800">
+                    Enfoque Tradicional
+                  </h4>
+                </div>
+                <div class="space-y-3">
+                  <p class="text-red-700">
+                    🔧 <strong>Desarrollo:</strong> "Hagamos que funcione"
+                  </p>
+                  <p class="text-red-700">
+                    🧪 <strong>Testing:</strong> "Probemos las funciones"
+                  </p>
+                  <p class="text-red-700">
+                    🔒 <strong>Seguridad:</strong> "Ahora hagámoslo seguro"
+                  </p>
+                  <p class="text-red-700">
+                    💸 <strong>Resultado:</strong> Costoso y riesgoso
+                  </p>
+                </div>
+              </div>
+
+              <div class="timeline-item new-way">
+                <div class="flex items-center mb-4">
+                  <div
+                    class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center mr-4"
+                  >
+                    <span class="text-white font-bold">✅</span>
+                  </div>
+                  <h4 class="text-xl font-bold text-green-800">
+                    Shift-Left Security
+                  </h4>
+                </div>
+                <div class="space-y-3">
+                  <p class="text-green-700">
+                    🎯 <strong>Diseño:</strong> "Diseñemos con seguridad"
+                  </p>
+                  <p class="text-green-700">
+                    🔧 <strong>Desarrollo:</strong> "Codifiquemos de forma
+                    segura"
+                  </p>
+                  <p class="text-green-700">
+                    🧪 <strong>Testing:</strong> "Probemos la seguridad"
+                  </p>
+                  <p class="text-green-700">
+                    💰 <strong>Resultado:</strong> Eficiente y robusto
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Analogía de la Casa -->
+            <div class="house-analogy">
+              <div class="flex items-center justify-center mb-6">
+                <div class="text-4xl mr-4">🏠</div>
+                <h4 class="text-2xl font-bold">Analogía de la Casa</h4>
+              </div>
+              <p class="text-xl text-center leading-relaxed mb-4">
+                No construyes una casa y luego piensas en cómo hacerla
+                <strong>resistente a los terremotos</strong>. Usas
+                <strong>materiales y diseños sismorresistentes</strong> desde
+                los cimientos.
+              </p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+                <div class="benefit-highlight">
+                  <div class="text-center">
+                    <div class="text-3xl mb-2">🏗️</div>
+                    <h5 class="font-bold text-lg mb-2">Desde los Cimientos</h5>
+                    <p class="text-sm opacity-90">
+                      Estructura sismorresistente integrada
+                    </p>
+                  </div>
+                </div>
+                <div class="benefit-highlight">
+                  <div class="text-center">
+                    <div class="text-3xl mb-2">🔧</div>
+                    <h5 class="font-bold text-lg mb-2">No Como Parche</h5>
+                    <p class="text-sm opacity-90">Refuerzos añadidos después</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Beneficios -->
+            <div
+              class="bg-gradient-to-r from-blue-500 to-indigo-600 rounded-2xl p-8 text-white"
+            >
+              <div class="flex items-center justify-center mb-6">
+                <div class="text-4xl mr-4">📈</div>
+                <h4 class="text-2xl font-bold">Beneficios del Shift-Left</h4>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="benefit-highlight">
+                  <div class="flex items-center mb-3">
+                    <div class="text-2xl mr-3">💰</div>
+                    <h5 class="font-bold text-lg">Costo-Efectivo</h5>
+                  </div>
+                  <p class="text-sm opacity-90">
+                    Es <strong>exponencialmente más barato</strong> corregir una
+                    vulnerabilidad en la fase de diseño que encontrarla en
+                    producción.
+                  </p>
+                </div>
+                <div class="benefit-highlight">
+                  <div class="flex items-center mb-3">
+                    <div class="text-2xl mr-3">🛡️</div>
+                    <h5 class="font-bold text-lg">Más Seguro</h5>
+                  </div>
+                  <p class="text-sm opacity-90">
+                    Previene brechas de seguridad en lugar de reaccionar después
+                    de que ocurran.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Conclusión -->
+          <div
+            class="bg-gradient-to-r from-purple-500 to-pink-600 rounded-2xl p-8 text-white"
+          >
+            <div class="flex items-center justify-center mb-4">
+              <div class="text-4xl mr-4">⚖️</div>
+              <h3 class="text-2xl font-bold">
+                La Seguridad Como Atributo de Calidad
+              </h3>
+            </div>
+            <p class="text-xl text-center leading-relaxed opacity-95">
+              La seguridad es una
+              <strong>característica no funcional</strong> tan importante como
+              el rendimiento o la usabilidad. Debe ser medida, probada y
+              garantizada.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3: OWASP Top 10 -->
+      <div id="slide3" class="slide-transition hidden">
+        <div
+          class="bg-white bg-opacity-95 rounded-2xl shadow-xl p-8 mb-8 card-hover"
+        >
+          <div class="text-center mb-8">
+            <div class="owasp-logo">OWASP</div>
+            <h2 class="text-4xl font-bold text-gray-800 mb-4">OWASP Top 10</h2>
+            <h3 class="text-2xl text-red-600 font-semibold">
+              Los "10 Más Buscados" de las Vulnerabilidades Web
+            </h3>
+          </div>
+
+          <!-- Introducción OWASP -->
+          <div
+            class="bg-gradient-to-r from-gray-700 to-gray-900 rounded-2xl p-8 text-white mb-8"
+          >
+            <div class="flex items-center justify-center mb-6">
+              <div class="text-4xl mr-4">🌐</div>
+              <h3 class="text-2xl font-bold">¿Qué es OWASP?</h3>
+            </div>
+            <p class="text-xl text-center leading-relaxed mb-6 opacity-95">
+              El <strong>OWASP</strong> (Open Web Application Security Project)
+              es una comunidad global sin fines de lucro que trabaja para
+              mejorar la seguridad del software.
+            </p>
+            <div class="bg-white bg-opacity-20 rounded-lg p-4">
+              <p class="text-lg text-center">
+                Su proyecto más famoso es el <strong>OWASP Top 10</strong>, un
+                documento que crea conciencia sobre los
+                <strong>riesgos de seguridad más críticos</strong> para las
+                aplicaciones web.
+              </p>
+            </div>
+          </div>
+
+          <!-- Container de Vulnerabilidades -->
+          <div class="owasp-container">
+            <div class="text-center mb-8">
+              <h3 class="text-2xl font-bold text-gray-800 mb-4">
+                Los 3 Riesgos Más Comunes y Peligrosos
+              </h3>
+              <p class="text-gray-600">
+                Haz clic en cada vulnerabilidad para explorar sus detalles
+              </p>
+            </div>
+
+            <!-- A01: Inyección -->
+            <div
+              class="vulnerability-card injection-card"
+              onclick="highlightVulnerability(this)"
+            >
+              <div class="flex items-start">
+                <div
+                  class="w-16 h-16 bg-red-500 rounded-xl flex items-center justify-center mr-6 flex-shrink-0"
+                >
+                  <span class="text-white font-bold text-lg">A01</span>
+                </div>
+                <div class="flex-1">
+                  <h4 class="text-2xl font-bold text-red-800 mb-3">
+                    💉 Inyección (Injection)
+                  </h4>
+
+                  <div class="space-y-4">
+                    <div class="bg-red-50 rounded-lg p-4">
+                      <h5 class="font-bold text-red-800 mb-2">🎯 ¿Qué es?</h5>
+                      <p class="text-red-700">
+                        Ocurre cuando un atacante envía
+                        <strong>datos maliciosos</strong> a una aplicación,
+                        engañándola para que ejecute
+                        <strong>comandos no intencionados</strong>. El ejemplo
+                        más clásico es la <strong>Inyección SQL</strong>, donde
+                        se manipulan las consultas a la base de datos para robar
+                        o corromper información.
+                      </p>
+                    </div>
+
+                    <div class="bg-red-100 rounded-lg p-4">
+                      <h5 class="font-bold text-red-800 mb-2">
+                        💻 Ejemplo simple:
+                      </h5>
+                      <div class="code-example">
+                        SELECT * FROM usuarios WHERE id = '1' OR '1'='1';
+                      </div>
+                      <p class="text-red-700 text-sm mt-2">
+                        ⚠️ Esta consulta maliciosa devolvería
+                        <strong>todos los usuarios</strong>
+                        de la base de datos, no solo el usuario con ID 1.
+                      </p>
+                    </div>
+
+                    <div class="bg-red-50 rounded-lg p-4">
+                      <h5 class="font-bold text-red-800 mb-2">🛡️ Impacto:</h5>
+                      <p class="text-red-700">
+                        Robo de datos, corrupción de información, acceso no
+                        autorizado a sistemas.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- A02: Autenticación Rota -->
+            <div
+              class="vulnerability-card auth-card"
+              onclick="highlightVulnerability(this)"
+            >
+              <div class="flex items-start">
+                <div
+                  class="w-16 h-16 bg-yellow-500 rounded-xl flex items-center justify-center mr-6 flex-shrink-0"
+                >
+                  <span class="text-white font-bold text-lg">A02</span>
+                </div>
+                <div class="flex-1">
+                  <h4 class="text-2xl font-bold text-yellow-800 mb-3">
+                    🔐 Autenticación Rota (Broken Authentication)
+                  </h4>
+
+                  <div class="space-y-4">
+                    <div class="bg-yellow-50 rounded-lg p-4">
+                      <h5 class="font-bold text-yellow-800 mb-2">
+                        🎯 ¿Qué es?
+                      </h5>
+                      <p class="text-yellow-700">
+                        Son
+                        <strong
+                          >fallas en las funciones relacionadas con la identidad
+                          del usuario</strong
+                        >. Permiten a los atacantes robar contraseñas, claves o
+                        tokens de sesión para
+                        <strong>hacerse pasar por otros usuarios</strong>.
+                      </p>
+                    </div>
+
+                    <div class="bg-yellow-100 rounded-lg p-4">
+                      <h5 class="font-bold text-yellow-800 mb-2">
+                        💻 Ejemplos comunes:
+                      </h5>
+                      <div class="space-y-2">
+                        <div class="flex items-center">
+                          <span class="text-yellow-600 mr-2">•</span>
+                          <p class="text-yellow-700">
+                            Permitir
+                            <strong>contraseñas débiles</strong> (123456,
+                            password)
+                          </p>
+                        </div>
+                        <div class="flex items-center">
+                          <span class="text-yellow-600 mr-2">•</span>
+                          <p class="text-yellow-700">
+                            No <strong>invalidar la sesión</strong> después de
+                            cerrar sesión
+                          </p>
+                        </div>
+                        <div class="flex items-center">
+                          <span class="text-yellow-600 mr-2">•</span>
+                          <p class="text-yellow-700">
+                            Enviar el <strong>ID de sesión en la URL</strong>
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="bg-yellow-50 rounded-lg p-4">
+                      <h5 class="font-bold text-yellow-800 mb-2">
+                        🛡️ Impacto:
+                      </h5>
+                      <p class="text-yellow-700">
+                        Suplantación de identidad, acceso no autorizado a
+                        cuentas de usuario.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- A04: Exposición de Datos Sensibles -->
+            <div
+              class="vulnerability-card data-card"
+              onclick="highlightVulnerability(this)"
+            >
+              <div class="flex items-start">
+                <div
+                  class="w-16 h-16 bg-purple-500 rounded-xl flex items-center justify-center mr-6 flex-shrink-0"
+                >
+                  <span class="text-white font-bold text-lg">A04</span>
+                </div>
+                <div class="flex-1">
+                  <h4 class="text-2xl font-bold text-purple-800 mb-3">
+                    📊 Exposición de Datos Sensibles (Sensitive Data Exposure)
+                  </h4>
+
+                  <div class="space-y-4">
+                    <div class="bg-purple-50 rounded-lg p-4">
+                      <h5 class="font-bold text-purple-800 mb-2">
+                        🎯 ¿Qué es?
+                      </h5>
+                      <p class="text-purple-700">
+                        Sucede cuando la aplicación
+                        <strong
+                          >no protege adecuadamente información sensible</strong
+                        >
+                        como números de tarjetas de crédito, contraseñas, o
+                        datos personales. Esta información puede ser robada si
+                        no está cifrada tanto en
+                        <strong>almacenamiento ("at-rest")</strong> como en
+                        <strong>tránsito ("in-transit")</strong>.
+                      </p>
+                    </div>
+
+                    <div class="bg-purple-100 rounded-lg p-4">
+                      <h5 class="font-bold text-purple-800 mb-2">
+                        💻 Ejemplo crítico:
+                      </h5>
+                      <div
+                        class="bg-gray-800 text-red-400 p-3 rounded font-mono text-sm"
+                      >
+                        ❌ Almacenar contraseñas como texto plano en la base de
+                        datos
+                      </div>
+                      <p class="text-purple-700 text-sm mt-2">
+                        ⚠️ Si alguien accede a la base de datos, puede ver
+                        <strong>todas las contraseñas</strong>
+                        directamente.
+                      </p>
+                    </div>
+
+                    <div class="bg-purple-50 rounded-lg p-4">
+                      <h5 class="font-bold text-purple-800 mb-2">
+                        🛡️ Impacto:
+                      </h5>
+                      <p class="text-purple-700">
+                        Robo de identidad, fraude financiero, violación de
+                        privacidad, multas regulatorias.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Conclusión -->
+          <div
+            class="bg-gradient-to-r from-red-500 to-pink-600 rounded-2xl p-8 text-white"
+          >
+            <div class="flex items-center justify-center mb-4">
+              <div class="text-4xl mr-4">🎯</div>
+              <h3 class="text-2xl font-bold">Conocer es Prevenir</h3>
+            </div>
+            <p class="text-xl text-center leading-relaxed opacity-95">
+              El <strong>OWASP Top 10</strong> es nuestra guía para entender las
+              amenazas más comunes. Conocer estas vulnerabilidades es el
+              <strong>primer paso para defenderse</strong> de ellas.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 4: Foro de Discusión -->
+      <div id="slide4" class="slide-transition hidden">
+        <div
+          class="bg-white bg-opacity-95 rounded-2xl shadow-xl p-8 mb-8 card-hover"
+        >
+          <div class="text-center mb-8">
+            <div class="text-6xl mb-4">💬</div>
+            <h2 class="text-4xl font-bold text-gray-800 mb-4">
+              Foro de Discusión
+            </h2>
+            <h3 class="text-3xl text-orange-600 font-semibold">
+              La Seguridad: ¿El Problema de Quién?
+            </h3>
+          </div>
+
+          <!-- Pregunta Principal -->
+          <div
+            class="bg-gradient-to-r from-orange-500 to-red-600 rounded-2xl p-8 text-white mb-8"
+          >
+            <div class="flex items-center justify-center mb-6">
+              <div class="text-4xl mr-4">❓</div>
+              <h3 class="text-2xl font-bold">Pregunta para el Debate</h3>
+            </div>
+            <div class="bg-white bg-opacity-20 rounded-xl p-6">
+              <p class="text-xl text-center leading-relaxed font-semibold">
+                "¿De quién es la
+                <strong>responsabilidad de la seguridad</strong> en un equipo de
+                desarrollo? ¿Del programador, del tester, de un especialista
+                externo? <strong>Justifica tu respuesta.</strong>"
+              </p>
+            </div>
+          </div>
+
+          <!-- Puntos para Reflexionar -->
+          <div
+            class="bg-gradient-to-r from-blue-500 to-indigo-600 rounded-2xl p-8 text-white mb-8"
+          >
+            <div class="flex items-center justify-center mb-6">
+              <div class="text-4xl mr-4">🤔</div>
+              <h3 class="text-2xl font-bold">Puntos para Reflexionar</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <!-- Pregunta 1 -->
+              <div
+                class="bg-white bg-opacity-20 rounded-xl p-6 hover:bg-opacity-30 transition-all duration-300 cursor-pointer"
+                onclick="highlightReflection(this)"
+              >
+                <div class="flex items-start mb-4">
+                  <div
+                    class="w-10 h-10 bg-yellow-500 rounded-full flex items-center justify-center mr-4 flex-shrink-0"
+                  >
+                    <span class="text-white font-bold">1</span>
+                  </div>
+                  <div>
+                    <h4 class="text-lg font-bold mb-2">👨‍💻 El Programador</h4>
+                    <p class="text-sm opacity-90">
+                      ¿Puede un programador escribir código
+                      <strong>sin pensar en la seguridad</strong>?
+                    </p>
+                  </div>
+                </div>
+                <div class="bg-white bg-opacity-10 rounded-lg p-3 mt-3">
+                  <p class="text-xs opacity-80">
+                    💭 Considera: ¿Es realista esperar que conozcan todas las
+                    vulnerabilidades?
+                  </p>
+                </div>
+              </div>
+
+              <!-- Pregunta 2 -->
+              <div
+                class="bg-white bg-opacity-20 rounded-xl p-6 hover:bg-opacity-30 transition-all duration-300 cursor-pointer"
+                onclick="highlightReflection(this)"
+              >
+                <div class="flex items-start mb-4">
+                  <div
+                    class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center mr-4 flex-shrink-0"
+                  >
+                    <span class="text-white font-bold">2</span>
+                  </div>
+                  <div>
+                    <h4 class="text-lg font-bold mb-2">🧪 El Tester de QA</h4>
+                    <p class="text-sm opacity-90">
+                      ¿Puede un tester de QA
+                      <strong>ignorar las vulnerabilidades</strong> y enfocarse
+                      solo en la funcionalidad?
+                    </p>
+                  </div>
+                </div>
+                <div class="bg-white bg-opacity-10 rounded-lg p-3 mt-3">
+                  <p class="text-xs opacity-80">
+                    💭 Considera: ¿Dónde termina el testing funcional y empieza
+                    el de seguridad?
+                  </p>
+                </div>
+              </div>
+
+              <!-- Pregunta 3 -->
+              <div
+                class="bg-white bg-opacity-20 rounded-xl p-6 hover:bg-opacity-30 transition-all duration-300 cursor-pointer"
+                onclick="highlightReflection(this)"
+              >
+                <div class="flex items-start mb-4">
+                  <div
+                    class="w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center mr-4 flex-shrink-0"
+                  >
+                    <span class="text-white font-bold">3</span>
+                  </div>
+                  <div>
+                    <h4 class="text-lg font-bold mb-2">
+                      🎓 Expertos en Seguridad
+                    </h4>
+                    <p class="text-sm opacity-90">
+                      ¿Es realista esperar que
+                      <strong>todos en el equipo sean expertos</strong> en
+                      seguridad?
+                    </p>
+                  </div>
+                </div>
+                <div class="bg-white bg-opacity-10 rounded-lg p-3 mt-3">
+                  <p class="text-xs opacity-80">
+                    💭 Considera: ¿Cuál es el nivel mínimo de conocimiento
+                    necesario?
+                  </p>
+                </div>
+              </div>
+
+              <!-- Pregunta 4 -->
+              <div
+                class="bg-white bg-opacity-20 rounded-xl p-6 hover:bg-opacity-30 transition-all duration-300 cursor-pointer"
+                onclick="highlightReflection(this)"
+              >
+                <div class="flex items-start mb-4">
+                  <div
+                    class="w-10 h-10 bg-red-500 rounded-full flex items-center justify-center mr-4 flex-shrink-0"
+                  >
+                    <span class="text-white font-bold">4</span>
+                  </div>
+                  <div>
+                    <h4 class="text-lg font-bold mb-2">
+                      ⬅️ Shift-Left Security
+                    </h4>
+                    <p class="text-sm opacity-90">
+                      ¿Cómo encaja el concepto
+                      <strong>"Shift-Left Security"</strong> en esta discusión?
+                    </p>
+                  </div>
+                </div>
+                <div class="bg-white bg-opacity-10 rounded-lg p-3 mt-3">
+                  <p class="text-xs opacity-80">
+                    💭 Considera: ¿Cambia esto la responsabilidad de cada rol?
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Escenarios para Debate -->
+          <div
+            class="bg-gradient-to-r from-green-500 to-teal-600 rounded-2xl p-8 text-white mb-8"
+          >
+            <div class="flex items-center justify-center mb-6">
+              <div class="text-4xl mr-4">🎭</div>
+              <h3 class="text-2xl font-bold">Escenarios para Considerar</h3>
+            </div>
+
+            <div class="space-y-4">
+              <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                <div class="flex items-start">
+                  <div class="text-2xl mr-3">🚨</div>
+                  <div>
+                    <h4 class="font-bold text-lg mb-2">
+                      Escenario 1: La Vulnerabilidad Encontrada
+                    </h4>
+                    <p class="text-sm opacity-90">
+                      Un tester encuentra una vulnerabilidad de inyección SQL
+                      durante las pruebas. ¿De quién es la "culpa"? ¿Del
+                      programador que la creó o del proceso que no la previno?
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                <div class="flex items-start">
+                  <div class="text-2xl mr-3">⏰</div>
+                  <div>
+                    <h4 class="font-bold text-lg mb-2">
+                      Escenario 2: Presión de Tiempo
+                    </h4>
+                    <p class="text-sm opacity-90">
+                      El equipo tiene una fecha límite muy ajustada. ¿Es
+                      aceptable "saltarse" las pruebas de seguridad para cumplir
+                      con la entrega?
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                <div class="flex items-start">
+                  <div class="text-2xl mr-3">💰</div>
+                  <div>
+                    <h4 class="font-bold text-lg mb-2">
+                      Escenario 3: Recursos Limitados
+                    </h4>
+                    <p class="text-sm opacity-90">
+                      Una startup pequeña no puede permitirse contratar un
+                      especialista en seguridad. ¿Cómo deben distribuir las
+                      responsabilidades de seguridad?
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Instrucciones para el Debate -->
+          <div
+            class="bg-gradient-to-r from-purple-500 to-pink-600 rounded-2xl p-8 text-white"
+          >
+            <div class="flex items-center justify-center mb-6">
+              <div class="text-4xl mr-4">🗣️</div>
+              <h3 class="text-2xl font-bold">Prepárense para el Debate</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                <h4 class="font-bold text-lg mb-3">📝 Antes de Participar:</h4>
+                <ul class="space-y-2 text-sm">
+                  <li class="flex items-center">
+                    <span class="mr-2">•</span>
+                    <span>Reflexiona sobre cada pregunta</span>
+                  </li>
+                  <li class="flex items-center">
+                    <span class="mr-2">•</span>
+                    <span>Piensa en ejemplos concretos</span>
+                  </li>
+                  <li class="flex items-center">
+                    <span class="mr-2">•</span>
+                    <span>Considera diferentes perspectivas</span>
+                  </li>
+                  <li class="flex items-center">
+                    <span class="mr-2">•</span>
+                    <span>Prepara argumentos sólidos</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                <h4 class="font-bold text-lg mb-3">🎯 Durante el Debate:</h4>
+                <ul class="space-y-2 text-sm">
+                  <li class="flex items-center">
+                    <span class="mr-2">•</span>
+                    <span>Escucha activamente a otros</span>
+                  </li>
+                  <li class="flex items-center">
+                    <span class="mr-2">•</span>
+                    <span>Respeta opiniones diferentes</span>
+                  </li>
+                  <li class="flex items-center">
+                    <span class="mr-2">•</span>
+                    <span>Usa ejemplos del mundo real</span>
+                  </li>
+                  <li class="flex items-center">
+                    <span class="mr-2">•</span>
+                    <span>Conecta con conceptos aprendidos</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="text-center mt-6">
+              <p class="text-xl font-semibold">
+                🎪 ¡Prepárense para compartir y debatir sus puntos de vista!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Navigation -->
+    <script>
+      let currentSlide = 1;
+      const totalSlides = 4;
+
+      function updateSlideCounter() {
+        document.getElementById("current-slide").textContent = currentSlide;
+        document.getElementById("total-slides").textContent = totalSlides;
+      }
+
+      function showSlide(slideNumber) {
+        // Hide all slides
+        for (let i = 1; i <= totalSlides; i++) {
+          document.getElementById("slide" + i).classList.add("hidden");
+        }
+
+        // Show selected slide
+        document
+          .getElementById("slide" + slideNumber)
+          .classList.remove("hidden");
+
+        currentSlide = slideNumber;
+        updateSlideCounter();
+        updateNavigationButtons();
+
+        // Auto-scroll to top when changing slides
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        });
+      }
+
+      function updateNavigationButtons() {
+        const navigation = document.querySelector(".navigation");
+        if (!navigation) {
+          return;
+        }
+
+        const prevButton = navigation.querySelector("button:first-child");
+        const nextButton = navigation.querySelector("button:last-child");
+
+        if (prevButton) {
+          prevButton.disabled = currentSlide === 1;
+        }
+        if (nextButton) {
+          nextButton.disabled = currentSlide === totalSlides;
+        }
+      }
+
+      function previousSlide() {
+        if (currentSlide > 1) {
+          showSlide(currentSlide - 1);
+        }
+      }
+
+      function nextSlide() {
+        if (currentSlide < totalSlides) {
+          showSlide(currentSlide + 1);
+        }
+      }
+
+      function resetAll() {
+        showSlide(1);
+      }
+
+      function highlightVulnerability(element) {
+        // Remove highlight from all vulnerability cards
+        const cards = document.querySelectorAll(".vulnerability-card");
+        cards.forEach((card) => {
+          card.style.transform = "translateY(0) scale(1)";
+          card.style.boxShadow = "0 4px 6px rgba(0, 0, 0, 0.1)";
+        });
+
+        // Highlight the clicked card
+        element.style.transform = "translateY(-8px) scale(1.02)";
+        element.style.boxShadow = "0 15px 40px rgba(0, 0, 0, 0.2)";
+
+        // Add a subtle pulse effect
+        element.style.animation = "none";
+        setTimeout(() => {
+          element.style.animation = "pulse 1s ease-in-out";
+        }, 10);
+      }
+
+      function highlightReflection(element) {
+        // Remove highlight from all reflection cards
+        const reflectionCards = document.querySelectorAll(
+          '[onclick="highlightReflection(this)"]'
+        );
+        reflectionCards.forEach((card) => {
+          card.style.transform = "scale(1)";
+          card.style.boxShadow = "none";
+          card.classList.remove("bg-opacity-30");
+          card.classList.add("bg-opacity-20");
+        });
+
+        // Highlight the clicked card
+        element.style.transform = "scale(1.05)";
+        element.style.boxShadow = "0 10px 30px rgba(0, 0, 0, 0.3)";
+        element.classList.remove("bg-opacity-20");
+        element.classList.add("bg-opacity-30");
+
+        // Add a subtle glow effect
+        element.style.animation = "none";
+        setTimeout(() => {
+          element.style.animation = "pulse 1.5s ease-in-out";
+        }, 10);
+      }
+
+      // Keyboard navigation
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") {
+          previousSlide();
+        } else if (e.key === "ArrowRight") {
+          nextSlide();
+        } else if (e.key === "Home") {
+          resetAll();
+        }
+      });
+
+      // Initialize
+      showSlide(1);
+    </script>
+
+
+
+
+
+  <script defer src="js/back-home.js"></script>
+  <script defer src="js/nav-inject.js"></script>
+  
+<script type="module" src="js/layout.js"></script>
+</body>
+</html>
